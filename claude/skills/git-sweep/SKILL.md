@@ -1,6 +1,6 @@
 ---
 name: git-sweep
-description: Sweep every git repo under ~/Documents/Code for unpushed commits or uncommitted changes, and fix them (push, or diff+commit+push). Use when asked to check the codebase for stale/unpushed work, or invokes /git-sweep.
+description: SUPERSEDED by /sync (~/.claude/skills/sync). Sweep every git repo under ~/Documents/Josh/Code for unpushed commits or uncommitted changes, and fix them (push, or diff+commit+push). Use when asked to check the codebase for stale/unpushed work, or invokes /git-sweep.
 ---
 
 # /git-sweep — repo-wide git hygiene

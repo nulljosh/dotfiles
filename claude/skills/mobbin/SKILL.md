@@ -43,3 +43,9 @@ same space. Write the gap matrix into the repo's own `roadmap.md` as a Landing s
 - Our own design system wins over copying: borrow the idea, never the brand, colours or wording.
 - No sound from QA (simulator audio plays on the Mac), no account creation, never type Joshua's passwords.
 - Report progress in one line per release as you go.
+
+## Headless web screenshots (this Mac)
+Web pages: `~/.claude/skills/mobbin/shot.swift` (offscreen WKWebView, occlusion off, non-persistent cache so CSS edits show).
+`swiftc -O shot.swift -o <scratch>/shot` (first compile can take ~10 min; later ~25 s), then
+`./shot <url> <prefix> <w> <h> <dark 0|1> <maxShots> [mobileUA 1]` → `<prefix>-N.png` per viewport.
+Serve the repo with `python3 -m http.server 8765` (masks don't load over file://). Tile shots with Pillow in a scratch venv.

@@ -109,3 +109,13 @@ for _a,_cats in {'duke':['Games','Artificial Intelligence'],'joshemon':['Games',
       url='https://%s.jaybulb.com/?ref=ph'%_a,github='https://github.com/nulljosh/'+_a,
       logo=RAW+_a+'/main/brand/icon-1024.png',gallery=[RAW+_a+'/main/launch/gallery/00-live.png'],
       cats=_cats,tags=[t.strip() for t in _top][:3],pricing='free',comment=kit(_a,'First comment (maker story):'),date='')
+
+# 2026-11-29: temida. Its kit uses plain headings, so read them directly.
+import os
+_t=open(os.path.expanduser('~/Documents/Code/temida/launch/producthunt.md')).read()
+APPS['temida']=dict(name='Temida',tagline='Keep your own court case organized, without a lawyer',
+  desc=re.search(r'Description \(\d+\): (.*)',_t).group(1).strip(),
+  url='https://temida.jaybulb.com/?ref=ph',github='https://github.com/nulljosh/temida',
+  logo=RAW+'temida/main/brand/icon-1024.png',gallery=[RAW+'temida/main/launch/gallery/01-hero.png'],
+  cats=['Legal tech','Productivity'],tags=['Productivity','Tech','Legal'],pricing='free',
+  comment=_t.split('## First comment',1)[1].strip(),date='')

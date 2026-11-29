@@ -4,9 +4,8 @@ import os,sys,time,json
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import ph_submit as ph
 from ph_apps import APPS
-JS="""(async function(){var d=document.querySelector('[role=dialog],dialog');var f=[...d.querySelectorAll('input[type=file]')][%d];
-var r=await fetch(%s);var b=await r.blob();var dt=new DataTransfer();dt.items.add(new File([b],'img.png',{type:b.type||'image/png'}));
-f.files=dt.files;f.dispatchEvent(new Event('change',{bubbles:true}));window.__phm='ok '+b.size})();1"""
+# ponytail: one line with try/catch; the old multi-line JS silently never ran (2026-11-29)
+JS="(async function(){try{var d=document.querySelector('[role=dialog],dialog');var f=[...d.querySelectorAll('input[type=file]')][%d];var r=await fetch(%s);var b=await r.blob();var dt=new DataTransfer();dt.items.add(new File([b],'img.png',{type:b.type||'image/png'}));f.files=dt.files;f.dispatchEvent(new Event('change',{bubbles:true}));window.__phm='ok '+b.size}catch(e){window.__phm='err '+e}})();1"
 def attach(app):
     a=APPS[app]
     if ph.js("document.querySelector('[role=dialog] input[type=file],dialog input[type=file]')?1:0") in (0,'0',None):

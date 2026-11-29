@@ -14,10 +14,10 @@ Joshua uses Safari. Open background tabs only (see /reddit for the osascript lin
 - Record which sign-in worked (not credentials) in `~/Documents/Josh/App Store/STATE.md`.
 
 ## Read
-- API (headless): `python3 ~/Documents/Josh/Code/dotfiles/claude/claude-skills/launch/producthunt.py list` with the Keychain item `producthunt-api` (a personal developer token from producthunt.com/v2/oauth/applications; Joshua makes it once while signed in, then `security add-generic-password -s producthunt-api -a nulljosh1 -w`, which prompts for it).
+- API (headless): `python3 ~/.claude/skills/launch/producthunt.py list` with the Keychain item `producthunt-api` (a personal developer token from producthunt.com/v2/oauth/applications; Joshua makes it once while signed in, then `security add-generic-password -s producthunt-api -a nulljosh1 -w`, which prompts for it).
 - No token: `https://www.producthunt.com/my/products` in a background tab → `get_page_text`. Slugs never change on rename (see the launch skill).
 
 ## Launch
 - Copy: `<app>/launch/producthunt.md` (name, tagline ≤60, description ≤260, topics, pricing, first comment). Check that the pricing line matches GTM.md before using it.
-- If the product page already exists, launch from it (no duplicate product). Fill fields with `mcp__safari__javascript` on that tab id, or with `launch/ph_submit.py` once `ph_apps.py` has the app; its paths assume Joshua's Mac, so fix `R=` here.
+- If the product page already exists, launch from it (no duplicate product). Fill fields with `mcp__safari__javascript` on that tab id, or with `~/.claude/skills/launch/ph_submit.py` once `ph_apps.py` has the app. Audit with `ph_audit.py <slug>...`, fix stale pages with `ph_fix.py`, and read the launch skill's 2026-11-26 lessons first (pricing can blank, logo prompt hangs, 8s waits).
 - **Stop before Schedule/Submit.** Joshua picks the day (12:01 a.m. PT) and clicks. Afterwards add `Post: <url> (date)` to producthunt.md and commit/push.

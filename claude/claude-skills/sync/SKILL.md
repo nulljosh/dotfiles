@@ -5,7 +5,7 @@ description: Sync every repo with GitHub — fetch, pull (rebase+autostash), pus
 
 # /sync — pull + push every repo
 
-Repos live in `~/Documents/Josh/Code/*` (plus `~/mcp-servers/*`, `_external/*`). Owner is `nulljosh`.
+Repos live in `~/Documents/Code/*` (plus `~/mcp-servers/*`, `_external/*`). Owner is `nulljosh`.
 
 1. **Run the script** (≈1 min, parallel fetch):
    ```

@@ -1,8 +1,8 @@
 #!/bin/bash
-# sync.sh — pull + push every repo under ~/Documents/Josh/Code (and ~/mcp-servers).
+# sync.sh — pull + push every repo under ~/Documents/Code (and ~/mcp-servers).
 # Usage: sync.sh [--clone] [repo ...]   (no names = all repos)
 # Pushes only to nulljosh remotes. Never commits — dirty repos are reported for review.
-ROOT=~/Documents/Josh/Code
+ROOT=~/Documents/Code
 OWNER=nulljosh
 CLONE=0; [ "$1" = "--clone" ] && { CLONE=1; shift; }
 

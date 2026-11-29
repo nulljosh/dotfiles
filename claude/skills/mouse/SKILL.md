@@ -7,12 +7,12 @@ description: Reconnect or re-pair Joshua's Bluetooth mouse (Incase Ergonomic Mou
 
 Joshua has no USB mouse and the keyboard (NuPhy Air96) is the only working input, so never ask him to click anything. Do it all from the shell, fast, no screenshot loops.
 
-Mouse: "Incase Ergonomic Mouse", address `dd-93-ad-cc-ca-29` (re-paired 2026-11-22, stale entries forgotten). It takes a new address on every re-pair, so `blueutil --paired | grep -i incase` first. Fastest fix: `open /Applications/Tether.app` (repo ~/Documents/Code/tether), which tries every paired mouse address at once and reconnects on drops. Never call `blueutil --connect` on several addresses in sequence: each dead one blocks ~15s.
+Mouse: "Incase Ergonomic Mouse", address `dd-93-ad-bd-c8-29` (re-paired 2026-11-26, stale entries forgotten). It takes a new address on every re-pair, so `blueutil --paired | grep -i incase` first. Fastest fix: `open /Applications/Tether.app` (repo ~/Documents/Code/tether), which tries every paired mouse address at once and reconnects on drops. Never call `blueutil --connect` on several addresses in sequence: each dead one blocks ~15s.
 
 ## 1. Already paired (normal case)
 ```
 blueutil --power 1
-blueutil --connect dd-93-ad-cc-ca-29
+blueutil --connect dd-93-ad-bd-c8-29
 sleep 4; blueutil --connected | grep -i incase
 ```
 If it connects, done. If not, have him toggle the mouse switch off/on, retry once. Still failing: the mouse changes address on re-pair, so the saved entries go stale. Forget every Incase row in Settings (ⓘ, Forget This Device, Forget Device; `blueutil --unpair` silently does nothing), then it shows under Nearby Devices: go to step 2.

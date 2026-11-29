@@ -116,6 +116,12 @@ PH keeps whatever name, URL and logo the product had at launch, so every rename 
 - Queue a batch with one shell loop of `python3 -u -c "...p.run('<app>')"`; `run` stops at "ready to schedule" and never schedules. Do not close the PH Safari window mid-run ("NO PH TAB").
 - Not on PH yet, kit written: elah, keyrate, costanza (`<app>/launch/producthunt.md`). Elah's kit is uncommitted (repo mid-merge).
 
+### Lessons from the 2026-11-29 audit
+- `/my/products` gives 31 launches against 32 App Store apps. Not on PH: elah, keyrate, costanza, temida. Costanza's draft is ready to schedule; elah and keyrate still need a logo, gallery image and launch tags. Nothing is scheduled or submitted; Joshua picks the day.
+- Audit with no args lists launches only, so visit `/edit` per slug to read pricing. The pricing script must reload and read `input[name=pricingType]:checked` before it reports success, since a save can silently leave it blank.
+- Kernel (bookrank), Sighting, Blackcomb and Plank were set to Free and verified after reload. sidewise-2 is retired and has no delete or archive control for makers; it stays until PH support removes it.
+- Held renames: voxprint stays Notate until Apple accepts Echo; curvely stays until the Pan/Conics name settles. The turing-3 page loads blank.
+
 ## Mechanics
 
 `python3 <skill-dir>/mech.py <app> <url> <tagline> <description>` does gallery, og.png,

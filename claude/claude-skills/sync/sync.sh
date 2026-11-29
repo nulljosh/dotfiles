@@ -37,7 +37,7 @@ for r in "${repos[@]}"; do
 done
 
 # 3. GitHub repos not cloned locally
-missing=$(comm -23 <(gh repo list $OWNER --limit 300 --no-archived --json name -q '.[].name' | sort) \
+missing=$(comm -23 <(gh repo list $OWNER --limit 300 --no-archived --source --json name -q '.[].name' | sort) \
                     <(ls "$ROOT" | sort))
 for m in $missing; do
   if [ $CLONE = 1 ]; then git clone -q "https://github.com/$OWNER/$m.git" "$ROOT/$m" && echo "CLONED    $m"

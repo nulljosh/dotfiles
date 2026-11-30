@@ -1,0 +1,10 @@
+# jmux: https://jmux.jaybulb.com
+# jmux reads ~/.config/ghostty/config first (theme, font, command), then this file; keys here win.
+# Same syntax as Ghostty.
+
+# Panes start fish (with the starship powerline prompt) when it's installed, zsh otherwise.
+command = /bin/zsh -lc "export PATH=$HOME/.local/bin:$PATH; command -v fish >/dev/null && exec fish; exec zsh -l"
+
+theme = Catppuccin Mocha
+font-family = Maple Mono NF
+font-size = 14

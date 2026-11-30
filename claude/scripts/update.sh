@@ -1,28 +1,29 @@
 #!/usr/bin/env bash
-# /update: every package manager at once, one summary. Lanes are independent; brew steps stay in order.
+# /update: brew first (it relinks rbenv, fnm, uv and rust), then every other updater at once.
+# Each lane prints the moment it finishes. Logs stay in ~/.claude/cache/update/ so a timeout loses nothing.
 export HOMEBREW_NO_ENV_HINTS=1
-command -v fnm >/dev/null && eval "$(fnm env --shell bash)"
-L=$(mktemp -d); trap 'rm -rf "$L"' EXIT
+L=~/.claude/cache/update; rm -rf "$L"; mkdir -p "$L"
 
-lane() { # lane <name> <shell snippet>
-  ( s=$SECONDS; bash -c "$2" >"$L/$1.log" 2>&1; echo $? >"$L/$1.rc"; echo $((SECONDS - s)) >"$L/$1.t" ) &
+run() { # run <name> <shell snippet>
+  local n=$1 s=$SECONDS rc m
+  bash -c "$2" >"$L/$n.log" 2>&1; rc=$?
+  [ "$rc" = 0 ] && m=ok || m="FAILED ($rc)"
+  { printf '\n== %s: %s, %ss\n' "$n" "$m" $((SECONDS - s))
+    case $n in
+      brew) grep -E '^==> Upgrading|^  [^ ]+ -> |^Warning|^Error' "$L/$n.log" | head -60 ;;
+      *)    tail -n "$([ "$rc" = 0 ] && echo 4 || echo 15)" "$L/$n.log" ;;
+    esac; } >"$L/$n.out"
+  cat "$L/$n.out" # ponytail: one cat per lane keeps parallel reports from interleaving
 }
 
-lane brew   'brew update && brew upgrade --greedy && brew autoremove && brew cleanup --prune=7 && { brew doctor; true; }'
-lane node   'npm update -g; fnm install --lts && fnm default lts-latest'
-lane ruby   'gem update --system && gem update; echo "ruby: $(rbenv version-name) now, $(rbenv install -l | grep -E "^[0-9]+\.[0-9]+\.[0-9]+$" | tail -1) available"'
-lane rust   'rustup update'
-lane uv     'uv self update && uv tool upgrade --all'
-lane claude 'claude update'
-lane macos  'softwareupdate -l 2>&1 | grep -E "^\* |No new software"'
-wait
+# A failed cask (sudo, no TTY) must not skip cleanup or doctor; the lane's status is the upgrade's.
+run brew 'brew update; brew upgrade --greedy; rc=$?; brew autoremove; brew cleanup --prune=7; brew doctor; exit $rc'
 
-for f in "$L"/*.rc; do
-  n=$(basename "$f" .rc); rc=$(<"$f")
-  [ "$rc" = 0 ] && m="ok" || m="FAILED ($rc)"
-  printf '\n== %s: %s, %ss\n' "$n" "$m" "$(<"$L/$n.t")"
-  case $n in
-    brew) grep -E '^==> Upgrading|^  [^ ]+ -> |^Warning|^Error' "$L/$n.log" | head -60 ;;
-    *)    tail -n "$([ "$rc" = 0 ] && echo 4 || echo 15)" "$L/$n.log" ;;
-  esac
-done
+command -v fnm >/dev/null && eval "$(fnm env --shell bash)"
+run node   'npm update -g; rc=$?; fnm install --lts && fnm default lts-latest || rc=1; exit $rc' &
+run ruby   'gem update --system && gem update; rc=$?; echo "ruby: $(rbenv version-name) now, $(rbenv install -l | grep -E "^[0-9]+\.[0-9]+\.[0-9]+$" | tail -1) available"; exit $rc' &
+run rust   'rustup update' &
+run uv     'uv self update && uv tool upgrade --all' &
+run claude 'claude update' &
+run macos  'softwareupdate -l 2>&1 | grep -E "^\* |No new software"' &
+wait

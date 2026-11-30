@@ -1,4 +1,4 @@
--- usage: mail.scpt list | read <subject bit>... | delete <subject bit>...
+-- usage: mail.scpt list | read <subject bit>... | archive <subject bit>... | delete <subject bit>...
 -- ponytail: last 4 days of INBOX/All Mail only, widen when a sweep needs older mail
 on run argv
   set cmd to item 1 of argv
@@ -25,6 +25,7 @@ on run argv
                   set out to out & c & linefeed & linefeed
                 end if
                 if cmd is "delete" then delete m
+                if cmd is "archive" then move m to mailbox "Archive" of a
               end if
             end repeat
           end if

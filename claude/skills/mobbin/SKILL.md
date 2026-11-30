@@ -20,6 +20,8 @@ Pick 8 to 12 apps: the direct rivals, the category leader, and one or two indie 
 reader: Ground News, Particle, SmartNews, Yahoo News, Flipboard, Feedly, Inoreader, Reeder, NetNewsWire, Unread; for
 podcasts: Pocket Casts, Overcast). If Joshua is logged in to Mobbin in Chrome, its flows are a bonus, not a requirement.
 
+**Mac apps:** fetch.py asks for iPhone shots (`entity=software`), which returns games or iOS apps for Mac-only names. For macOS apps query `entity=macSoftware` (same iTunes Search API, `screenshotUrls`, swap the size to `/1200x0w.jpg`) and drop results whose `trackName` isn't the app you meant. Rivals that aren't on the store (cmux, Ghostty, Warp): take the screenshots from their README with `gh api repos/<o>/<r>/readme --jq .download_url`, then curl the `docs/assets` images.
+
 ## 2. Read every sheet
 Open each `sheet-*.jpg` with Read (fetch.py may instead write one `<app>-N.jpg` per screenshot; read the best 1–2 per app). Note per app what a screen does that ours does not: features, layout, controls,
 density, empty states, onboarding, settings. Skip what needs data we cannot have, ads, social networks and paywalls.

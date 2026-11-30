@@ -27,7 +27,7 @@ def items(path):
         if m:
             text = re.sub(r"[*`]", "", m.group(2)).strip().rstrip(".")
             if len(text) > 5:
-                yield m.group(1) != " ", short_title(text), text, heading
+                yield m.group(1) == "x", short_title(text), text, heading
 
 
 def short_title(text, limit=70):
@@ -44,7 +44,10 @@ def short_title(text, limit=70):
 
 
 def main():
-    repo = pathlib.Path(sys.argv[1]).expanduser().resolve()
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if not args:
+        sys.exit(__doc__)
+    repo = pathlib.Path(args[0]).expanduser().resolve()
     dry = "--dry-run" in sys.argv
     rm = next((repo / n for n in ("roadmap.md", "ROADMAP.md", "docs/roadmap.md", "docs/ROADMAP.md") if (repo / n).exists()), None)
     if not rm:
@@ -56,19 +59,24 @@ def main():
     if sh("gh", "repo", "view", "--json", "name", cwd=repo).returncode:
         sys.exit(f"no gh remote for {repo}")
 
-    existing = {i["title"]: i for i in json.loads(
-        sh("gh", "issue", "list", "--state", "all", "--limit", "500",
-           "--json", "number,title,state", cwd=repo).stdout or "[]")}
+    r = sh("gh", "issue", "list", "--state", "all", "--limit", "500",
+           "--json", "number,title,state", cwd=repo)
+    if r.returncode:  # an empty list here would reopen every item as a duplicate
+        sys.exit(f"gh issue list failed for {repo}: {r.stderr.strip()[-160:]}")
+    existing = {i["title"]: i for i in json.loads(r.stdout or "[]")}
 
     made = closed = 0
     for done, title, full, heading in items(rm):
-        found = existing.get(title)
+        found = existing.get(title) or existing.get(full)  # older issues used the full text as title
         if done:
             if found and found["state"] == "OPEN":
                 print(f"close #{found['number']} {title}")
                 if not dry:
-                    sh("gh", "issue", "close", str(found["number"]),
-                       "-c", "shipped, checked off in roadmap.md", cwd=repo)
+                    r = sh("gh", "issue", "close", str(found["number"]),
+                           "-c", "shipped, checked off in roadmap.md", cwd=repo)
+                    if r.returncode:
+                        print(f"FAILED: {r.stderr.strip()[-160:]}")
+                        continue
                 closed += 1
             continue
         if found:

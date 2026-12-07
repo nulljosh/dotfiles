@@ -1,6 +1,6 @@
 ---
 name: joshuatree
-description: Build, benchmark, prepare releases, and plan hardware revenue for Joshua Tree. Use for Joshua Tree-specific workflows or the former jt-app, jt-bench, jt-ship and jt-monetization commands.
+description: Build, benchmark, prepare releases, sync its copies of our apps with their GitHub repos, and plan hardware revenue for Joshua Tree. Use for /jt-sync, "sync the apps", Joshua Tree-specific workflows or the former jt-app, jt-bench, jt-ship and jt-monetization commands.
 ---
 
 # Joshuatree
@@ -14,6 +14,7 @@ Headless checks only. Read the repo guidance and current ARM64/Pi docs before ma
 | Mode / former command | Instructions |
 |---|---|
 | `jt-app` | [Procedure](references/jt-app/PROCEDURE.md) |
+| `jt-sync` | [Procedure](references/jt-sync/PROCEDURE.md) |
 | `jt-bench` | [Procedure](references/jt-bench/PROCEDURE.md) |
 | `jt-ship` | [Procedure](references/jt-ship/PROCEDURE.md) |
 | `jt-monetization` | [Procedure](references/jt-monetization/PROCEDURE.md) |

@@ -1,8 +1,10 @@
 -- usage: mail.scpt list | read <subject bit>... | archive <subject bit>... | delete <subject bit>...
--- ponytail: last 4 days of INBOX/All Mail only, widen when a sweep needs older mail
+-- ponytail: INBOX/All Mail only. list and delete see 4 days, read and archive see 30
 on run argv
   set cmd to item 1 of argv
   set pats to rest of argv
+  set span to 4
+  if cmd is in {"read", "archive"} then set span to 30
   tell application "Mail"
     set out to ""
     repeat with a in accounts
@@ -10,7 +12,7 @@ on run argv
         repeat with mb in mailboxes of a
           if name of mb is in {"INBOX", "All Mail"} then
             -- snapshot first: walking the live query breaks once a delete shifts the indexes
-            set ms to (messages of mb whose date received > ((current date) - 4 * days))
+            set ms to (messages of mb whose date received > ((current date) - span * days))
             repeat with m in ms
               set s to subject of m
               set hit to (cmd is "list")

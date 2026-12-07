@@ -15,6 +15,7 @@ Account: Joshua Trommel. Source texts live in `~/Documents/Code/noema/docs/OEIS-
 ## 2. Edit rules (editors reject on these)
 - Every comment self-contained: no "this list", no "the above". Name the thing.
 - Consecutive comments by us are one block with one signature at the end: `- Joshua Trommel, Mon DD YYYY`.
+- New terms on an existing sequence need an EXTENSIONS line too: `a(22)-a(34) from _Joshua Trommel_, Mon DD YYYY` (`%E` in internal format).
 - Extend DATA to the full proven term count, replace the b-file when terms grow, keep the b-file link text `Table of n, a(n) for n = 1..N`.
 - Disclose AI help in the Discussion box, and say how results were checked (second program, rerun from blank).
 - Keyword `more` stays unless the sequence is complete. Do not add `changed` by hand.

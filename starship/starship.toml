@@ -1,6 +1,8 @@
 # Catppuccin Mocha powerline prompt (requires a Nerd Font for the separators)
 
 add_newline = false
+scan_timeout = 1000
+command_timeout = 2000
 
 format = """
 [](fg:#89b4fa)\

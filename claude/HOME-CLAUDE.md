@@ -25,6 +25,6 @@ All project work lives under the code folder above; see its `CLAUDE.md`. A proje
 Plain natural English. No jargon, no AI voice ("delve", "leverage", "seamlessly", "it's not just X, it's Y"), no em dashes, no emojis. Journal: few, big entries, one per few months; merge new work into the current period's entry.
 
 ## Skills
-- `~/.agents/skills/` (from `dotfiles/claude/skills`) is the shared Claude and Codex store and the source of truth; `~/.claude/skills/` links into it. Retired skills go to `skills-archive/`, never both.
-- `/codex-sync`: `~/.agents/skills/codex-sync/SKILL.md`.
+- `~/.agents/skills/` (from `dotfiles/claude/skills`) is the skill store and the source of truth; `~/.claude/skills/` links into it. Retired skills go to `skills-archive/`, never both.
+- CLAUDE.md only. No AGENTS.md (we don't use Codex).
 - Apple Notes and Mail: `~/.agents/skills/inbox-ingest/SKILL.md` (`ingest`, `notes-cleanup`, `journal`; read only the requested procedure). Mail alone: `mail-ingest`. Quit Notes and Mail after any sweep.

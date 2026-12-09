@@ -37,7 +37,7 @@ Photographed book chapters in iCloud → `summary.md` + `chapter.pdf` (full page
 
 **3b. Merge the full book PDF.** Join every `chapter_dir/chapter.pdf` (sorted the same way as the summaries) into `<book_folder>/<slug>.pdf`: `magick`/`pdfunite chapter1.pdf chapter2.pdf ... <slug>.pdf` (`pdfunite` from poppler if installed, else `python3 -c` with `pypdf`). That file is the entire book; the summary is just the readable layer on top. Keep the chapter PDFs so a new chapter only needs a re-merge. Stays in iCloud, never committed to the repo.
 
-**4. Sync to Supabase (auth required since 2026-08-19).** Summaries are private, per-account rows in the shared spark project (`tjsxsqlxjmanwvmywwvw`, table `bookrank_summaries`, owner-only RLS) — no longer committed, `summaries/` is gitignored and history purged, the repo is a staging dir only. Owner: trommatic@icloud.com.
+**4. Sync to Supabase (auth required since 2026-08-19).** Summaries are private, per-account rows in the shared spark project (`tjsxsqlxjmanwvmywwvw`, table `bookrank_summaries`, owner-only RLS) — no longer committed, `summaries/` is gitignored and history purged, the repo is a staging dir only. Owner: Joshua's personal account.
 ```bash
 cd ~/Documents/Code/bookrank
 ./sync-summaries.sh                                   # iCloud <book>-summary.md -> summaries/<slug>.md (shrink-guarded)

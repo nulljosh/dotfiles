@@ -26,7 +26,7 @@ Shared prep for either platform:
 1. Load Chrome tools if deferred:
    `ToolSearch("select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__read_page,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__form_input,mcp__claude-in-chrome__find,mcp__claude-in-chrome__file_upload,mcp__claude-in-chrome__javascript_tool")`
 2. Also ask whether to use their email on the listing (ask once, then reuse
-   it — trommatic@icloud.com for this user).
+   it).
 3. Navigate to `https://<city-subdomain>.craigslist.org/` (e.g.
    `vancouver`), then follow the real "post to classifieds" link
    (`https://www.craigslist.org/post/<code>`, `code` from that link — for

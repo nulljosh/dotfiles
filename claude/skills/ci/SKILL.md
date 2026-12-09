@@ -69,7 +69,7 @@ For each change:
 2. **Switching tools:** run old and new on the same commit and diff the results (see the table below). In the PR, list what the new tool misses. If it misses a lint rule or a check, either keep the old tool scoped to only what it uniquely covers, or find an equivalent. Never drop it, because checks only stay or grow.
 3. Push and measure real runs: `audit.py --branch ci/<change> --runs 10 --compare <before.json>`. Five or more runs give a believable p50. Get p95 from main after the change lands. A re-run for measurement is fine. A re-run to turn red into green is a retry, so don't do it.
 4. The PR body says what changed, which bucket it targets, a before/after table from real runs, what the new tool misses, and anything deferred to the list.
-5. Landing: if the repo's AGENTS.md says PRs need approval (joshuatree's does), stop at the open PR and stack the next one on it. Otherwise follow Joshua's always-ship rule: merge once green, through the merge queue once it exists, then measure again before the next change.
+5. Landing: if the repo's AGENTS.md or CLAUDE.md says PRs need approval, stop at the open PR and stack the next one on it (joshuatree: AGENTS.md was deleted 2026-11-29; its CLAUDE.md says merge on green CI, one PR at a time, and its check.yml runs on pull_request only). Otherwise follow Joshua's always-ship rule: merge once green, through the merge queue once it exists, then measure again before the next change.
 
 | Switch | Compare on the same commit |
 |---|---|

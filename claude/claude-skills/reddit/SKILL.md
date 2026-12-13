@@ -8,7 +8,9 @@ description: Joshua's Reddit — help him sign in (find the account, reset or so
 Joshua uses Safari. Work headless where you can. When a page is needed, open it as a **background tab** (`osascript -e 'tell application "Safari" to tell front window to make new tab at end of tabs with properties {URL:"…"}'`), read it by explicit tab id (`mcp__safari__tabs_list` then `get_page_text`/`javascript` with `tab`), and close your tabs when done.
 
 ## Sign in (help, never type)
-- Likely username: **u/nulljosh** (found in repos; unconfirmed). curl to reddit.com gets 403, so confirm in a Safari tab.
+- Account: **u/LongAnimator189**, made 2024-06, 1 karma (2026-12-13). Sign in with Continue with Apple. u/nulljosh doesn't exist.
+- r/macapps: promo goes in the monthly App Pile thread in its Problem, Comparison, Pricing format, one per developer per 30 days. Get about 10 karma without links first.
+- Rules: `/about/rules.json` returns HTML on old.reddit. Read the sidebar (`/r/<sub>/about.json`, `description`) and `/r/<sub>/about/sticky.json`.
 - Order: (1) iPhone/Mac Passwords app, search "reddit"; on Dad's Mac (Ventura) `open "x-apple.systempreferences:com.apple.Passwords-Settings.extension"`. (2) "Continue with Google/Apple" on reddit.com/login if the account was made that way. (3) Reset: open https://www.reddit.com/password in a background tab; Joshua enters the username/email and the link goes to his inbox.
 - Once signed in, old.reddit.com shares the session.
 - Record the confirmed username, and whether login is Google, Apple or password (never the password), in `~/Documents/Josh/App Store/STATE.md`.

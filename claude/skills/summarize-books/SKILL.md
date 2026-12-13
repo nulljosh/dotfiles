@@ -17,6 +17,7 @@ Every book gets a summary in Claude's own words. No word-for-word transcription.
 
 ## Steps
 
+0. **Organize the folders first** (Joshua, 2026-12-13). Move every book out of `Organize/` up to the top level, one folder per book, named by its title with no trailing space. Use `mv -n`, never overwrite, then remove the empty `Organize/`. Do this before looking for work, or new books get missed.
 1. **No PDF yet?** Check legit free sources and tell Joshua if one exists: Open Library / Internet Archive borrow, Project Gutenberg and Standard Ebooks, the author's or publisher's site (No Starch, O'Reilly, Manning sell DRM-free PDFs; OpenStax and arXiv are free). Never search for, fetch or link pirate copies or shadow libraries. Joshua supplies the PDF; where it came from is his call.
 2. **Text layer?** `pdffonts book.pdf | sed -n 3p` prints a font row only if there is text. An image-only PDF: import it in the iPhone or Mac app (on-device OCR), or OCR pages here with `ocr.sh` after `pdftoppm -r 150 -jpeg`.
 3. **Split by chapter, locally.** Read the contents (`pdftotext -f 5 -l 12 book.pdf -`), find where chapter 1 starts for the offset, then `pdftotext -f <start> -l <end> book.pdf <scratch>/chN.txt` per chapter. Zero tokens so far.

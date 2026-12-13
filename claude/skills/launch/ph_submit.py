@@ -141,11 +141,13 @@ def run(key):
     # media
     # ponytail: Media dialog now ends in "Save media"; URL paste never saved, so ph_media sets the file inputs
     import ph_media; ph_media.attach(key)
-    # links
-    click('Add links',False); time.sleep(2); click('Add link'); time.sleep(1)
-    setval('input[name=url]',a['github'],"(document.querySelector('[role=dialog],dialog'))"); click('Done'); time.sleep(2)
-    # categories
-    click('Add product categories',False); time.sleep(2); print(' cats',pick(a['cats'])); click('Done'); time.sleep(2)
+    # links (2026-12-13: the button is "Manage links"; a new row arrives holding "https://", so select it before typing)
+    js("[...document.querySelectorAll('button')].find(b=>/^(Manage|Add) links/.test(b.innerText.trim())).click();1"); time.sleep(3)
+    D="document.querySelector('[role=dialog],dialog')"
+    if js(D+".querySelectorAll('input[type=url]').length") in ('1','1.0'): click('Add link'); time.sleep(1.5)
+    print(' link',js("(function(){var i=%s.querySelectorAll('input[type=url]')[1];if(!i)return 'nf';i.focus();i.select();document.execCommand('insertText',false,%s);return i.value})()"%(D,json.dumps(a['github']))))
+    if a.get('oss',True): js("(function(){var c=%s.querySelector('input[name=openSource]');c&&!c.checked&&c.click();return 1})()"%D)
+    time.sleep(1); click('Done'); time.sleep(3)
     # pricing
     click('Add pricing',False); time.sleep(2); js("var r=document.querySelector('[role=dialog] input[value=%s],dialog input[value=%s]');r&&r.click();1"%(a['pricing'],a['pricing'])); time.sleep(1); js("(function(){var d=document.querySelector('[role=dialog],dialog');var b=[...d.querySelectorAll('button')].find(x=>x.innerText.trim()=='Done');b&&b.click();return 1})()"); time.sleep(2)
     # tags

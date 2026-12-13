@@ -93,7 +93,7 @@ APPS.update({
 
 # 2026-11-26: seven small web apps, kits written by one Haiku. labs ones live under labs/main/<app>/, numen and noema are own repos.
 _WEB={'dream':('labs',['Artificial Intelligence','Wellness']),'homeqi':('labs',['Lifestyle','Real Estate']),'numen':(None,['Math','Productivity']),
- 'weather':('labs',['Weather','Lifestyle']),'fieldbook':('labs',['Education','Science']),'hormuz':('labs',['News','Finance']),'noema':(None,['Science','Education'])}
+ 'stormy':(None,['Weather','Lifestyle']),'fieldbook':('labs',['Education','Science']),'hormuz':('labs',['News','Finance']),'noema':(None,['Science','Education'])}
 for _a,(_repo,_cats) in _WEB.items():
     _top=kit(_a,'Topics (3):').replace('\n',' ').split(',')
     _raw=RAW+(('labs/main/'+_a) if _repo else (_a+'/main'))
@@ -119,3 +119,11 @@ APPS['temida']=dict(name='Temida',tagline='Keep your own court case organized, w
   logo=RAW+'temida/main/brand/icon-1024.png',gallery=[RAW+'temida/main/launch/gallery/01-hero.png'],
   cats=['Legal tech','Productivity'],tags=['Productivity','Tech','Legal'],pricing='free',
   comment=_t.split('## First comment',1)[1].strip(),date='')
+
+# 2026-12-13: jmux, own repo.
+APPS['jmux']=dict(name='jmux',tagline=kit('jmux','Tagline (<=60 chars):'),desc=kit('jmux','Description (<=260 chars):'),
+  url='https://jmux.jaybulb.com/?ref=ph',github='https://github.com/nulljosh/jmux',
+  logo=RAW+'jmux/main/site/brand/icon-ios-1024.png',
+  gallery=[RAW+'jmux/main/launch/gallery/'+g for g in ['01-hero.png','02-iphone.png','03-tasks.png','04-simulator.png','05-vault.png']],
+  cats=['Terminals','Developer Tools'],tags=['Developer Tools','Mac','Open Source'],pricing='free',
+  comment=kit('jmux','First comment (maker story):'),date='Dec 14')

@@ -15,7 +15,8 @@ set -q HOMEBREW_PREFIX; and fish_add_path $HOMEBREW_PREFIX/opt/ruby/bin
 fish_add_path $HOME/.rbenv/shims
 fish_add_path $HOME/.bun/bin
 fish_add_path $HOME/.local/bin
-fish_add_path $HOME/.local/bin
+# brew shellenv puts its bin first; --move keeps ~/.local/bin (uv's python3) ahead of it
+fish_add_path --path --move $HOME/.local/bin
 fish_add_path $HOME/bin
 
 # === Environment ===

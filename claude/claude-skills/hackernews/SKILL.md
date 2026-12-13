@@ -6,7 +6,7 @@ description: Joshua's Hacker News — find or create his account, read karma and
 # /hackernews
 
 ## Account
-- No HN user exists as nulljosh, nulljosh1, jaybulb or joshtrommel (checked 2026-11-24 via the public API). Ask Joshua his handle once; if he has none, he makes one at https://news.ycombinator.com/login (username + password, email optional; he types them). Record the handle (not the password) in `~/Documents/Josh/App Store/STATE.md`.
+- **nulljosh**, made 2026-11-24, karma 1 (checked 2026-12-13). Too new for Show HN.
 - Lost password: the reset only works if an email was set on the account (https://news.ycombinator.com/forgot).
 
 ## Read (headless, no login)

@@ -9,7 +9,7 @@ Joshua uses Safari. Open background tabs only (see /reddit for the osascript lin
 
 ## Sign in (help, never type)
 - Maker profile: **@nulljosh1** (same handle as his X account).
-- Product Hunt sign-in is social or email: try **Continue with X (@nulljosh1)** first, then Google/Apple. An email code goes to his inbox. https://www.producthunt.com/login in a background tab.
+- Product Hunt sign-in is social or email: **Continue with Apple** is the one he uses (2026-12-13), then X (@nulljosh1). An email code goes to his inbox. https://www.producthunt.com/login in a background tab.
 - Cloudflare "Just a moment…" is a browser check. Let it finish in Safari; curl and headless can't pass it.
 - Record which sign-in worked (not credentials) in `~/Documents/Josh/App Store/STATE.md`.
 
@@ -19,5 +19,13 @@ Joshua uses Safari. Open background tabs only (see /reddit for the osascript lin
 
 ## Launch
 - Copy: `<app>/launch/producthunt.md` (name, tagline ≤60, description ≤260, topics, pricing, first comment). Check that the pricing line matches GTM.md before using it.
-- If the product page already exists, launch from it (no duplicate product). Fill fields with `mcp__safari__javascript` on that tab id, or with `~/.claude/skills/launch/ph_submit.py` once `ph_apps.py` has the app. Audit with `ph_audit.py <slug>...`, fix stale pages with `ph_fix.py`, and read the launch skill's 2026-11-26 lessons first (pricing can blank, logo prompt hangs, 8s waits).
-- **Stop before Schedule/Submit.** Joshua picks the day (12:01 a.m. PT) and clicks. Afterwards add `Post: <url> (date)` to producthunt.md and commit/push.
+- If the product page already exists, launch from it (no duplicate product).
+- New launch, checked 2026-12-13 with jmux:
+  1. Test the download as a stranger gets it: quarantine flag on, then `spctl -a -vv -t exec <app>` must say `accepted`. jmux's did not, so it was notarized first (`jmux/scripts/notarize.sh`).
+  2. Push the logo and gallery images to GitHub. Add the app to `launch/ph_apps.py`, with `date=''`.
+  3. `cd ~/.claude/skills/launch && python3 -c "import ph_submit as p; p.run('<app>')"` fills the draft and stops. One script on the tab at a time. It takes a few minutes, so run it in the background.
+  4. Read the draft back: first comment whole, GitHub link there, role is "I made this", "All 7 required items done".
+  5. There is no launch-now. The earliest date is tomorrow, 12:01 a.m. PT, and it can be moved later. Set `date` to the tile's text (`Dec 14`), then `p.finish('<app>')`.
+  6. "Add product categories" only shows up after scheduling. The driver doesn't fill it.
+- Audit with `ph_audit.py <slug>...`, fix stale pages with `ph_fix.py`, and read the launch skill's 2026-11-26 lessons first (pricing can blank, logo prompt hangs, 8s waits).
+- **Stop before Schedule/Submit** unless Joshua has told you to launch this app. Scheduled is not live: say which one it is. Afterwards add `Post: <url> (date)` to producthunt.md, commit and push, and close the Product Hunt tabs.

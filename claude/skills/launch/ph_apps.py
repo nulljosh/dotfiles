@@ -91,15 +91,15 @@ APPS.update({
   comment=kit('elah','First comment (maker story):'),date=''),
 })
 
-# 2026-11-26: seven small web apps, kits written by one Haiku. labs ones live under labs/main/<app>/, numen and noema are own repos.
+# 2026-11-26: seven small web apps, kits written by one Haiku. labs ones live under labs/main/<app>/, numen and ergot are own repos.
 _WEB={'dream':('labs',['Artificial Intelligence','Wellness']),'homeqi':('labs',['Lifestyle','Real Estate']),'numen':(None,['Math','Productivity']),
- 'stormy':(None,['Weather','Lifestyle']),'fieldbook':('labs',['Education','Science']),'hormuz':('labs',['News','Finance']),'noema':(None,['Science','Education'])}
+ 'stormy':(None,['Weather','Lifestyle']),'fieldbook':('labs',['Education','Science']),'hormuz':('labs',['News','Finance']),'ergot':(None,['Science','Education'])}
 for _a,(_repo,_cats) in _WEB.items():
     _top=kit(_a,'Topics (3):').replace('\n',' ').split(',')
     _raw=RAW+(('labs/main/'+_a) if _repo else (_a+'/main'))
     APPS[_a]=dict(name=kit(_a,'Name (<=40 chars):'),tagline=kit(_a,'Tagline (<=60 chars):'),desc=kit(_a,'Description (<=260 chars):'),
       url='https://%s.jaybulb.com/?ref=ph'%_a,github=('https://github.com/nulljosh/labs/tree/main/'+_a) if _repo else 'https://github.com/nulljosh/'+_a,
-      logo=_raw+'/brand/icon-1024.png' if _a!='noema' else 'https://noema.jaybulb.com/apple-touch-icon.png',gallery=[_raw+'/launch/gallery/00-live.png'],
+      logo=_raw+'/brand/icon-1024.png',gallery=[_raw+'/launch/gallery/00-live.png'],
       cats=_cats,tags=[t.strip() for t in _top][:3],pricing='free',comment=kit(_a,'First comment (maker story):'),date='')
 
 # 2026-11-26: big projects, own repos. Logos for joshemon and mirage rendered from icon.svg.

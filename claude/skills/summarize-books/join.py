@@ -16,7 +16,7 @@ def order(p):
 def numbers(text):
     """Printed page numbers sit at the edge of a line near the top or bottom of the page."""
     lines = [l.strip() for l in text.splitlines() if l.strip()]
-    hits = (re.match(r"(\d{1,3})(?=\s|$)", l) or re.search(r"(?:^|\s)(\d{1,3})$", l) for l in lines[:4] + lines[-4:])
+    hits = (re.match(r"(\d{1,3})(?=\s|$)", l) or re.search(r"(?:^|\s)(\d{1,3})$", l) for l in lines[:4] + lines[4:][-4:])
     return "/".join(m[1] for m in hits if m) or "?"
 
 

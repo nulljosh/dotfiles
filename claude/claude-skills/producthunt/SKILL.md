@@ -14,7 +14,7 @@ Joshua uses Safari. Open background tabs only (see /reddit for the osascript lin
 - Record which sign-in worked (not credentials) in `~/Documents/Josh/App Store/STATE.md`.
 
 ## Read
-- API (headless): `python3 ~/.claude/skills/launch/producthunt.py list` with the Keychain item `producthunt-api` (a personal developer token from producthunt.com/v2/oauth/applications; Joshua makes it once while signed in, then `security add-generic-password -s producthunt-api -a nulljosh1 -w`, which prompts for it).
+- API (headless): `python3 ~/Documents/Josh/Code/dotfiles/claude/skills/launch/producthunt.py list` with the Keychain item `producthunt-api` (a personal developer token from producthunt.com/v2/oauth/applications; Joshua makes it once while signed in, then `security add-generic-password -s producthunt-api -a nulljosh1 -w`, which prompts for it).
 - No token: `https://www.producthunt.com/my/products` in a background tab → `get_page_text`. Slugs never change on rename (see the launch skill).
 
 ## Launch
@@ -23,9 +23,17 @@ Joshua uses Safari. Open background tabs only (see /reddit for the osascript lin
 - New launch, checked 2026-12-13 with jmux:
   1. Test the download as a stranger gets it: quarantine flag on, then `spctl -a -vv -t exec <app>` must say `accepted`. jmux's did not, so it was notarized first (`jmux/scripts/notarize.sh`).
   2. Push the logo and gallery images to GitHub. Add the app to `launch/ph_apps.py`, with `date=''`.
-  3. `cd ~/.claude/skills/launch && python3 -c "import ph_submit as p; p.run('<app>')"` fills the draft and stops. One script on the tab at a time. It takes a few minutes, so run it in the background.
+  3. `cd ~/Documents/Josh/Code/dotfiles/claude/skills/launch && python3 -c "import ph_submit as p; p.run('<app>')"` fills the draft and stops. One script on the tab at a time. It takes a few minutes, so run it in the background.
   4. Read the draft back: first comment whole, GitHub link there, role is "I made this", "All 7 required items done".
   5. There is no launch-now. The earliest date is tomorrow, 12:01 a.m. PT, and it can be moved later. Set `date` to the tile's text (`Dec 14`), then `p.finish('<app>')`.
   6. "Add product categories" only shows up after scheduling. The driver doesn't fill it.
 - Audit with `ph_audit.py <slug>...`, fix stale pages with `ph_fix.py`, and read the launch skill's 2026-11-26 lessons first (pricing can blank, logo prompt hangs, 8s waits).
 - **Stop before Schedule/Submit** unless Joshua has told you to launch this app. Scheduled is not live: say which one it is. Afterwards add `Post: <url> (date)` to producthunt.md, commit and push, and close the Product Hunt tabs.
+
+## Refresh a live listing (2026-12-15, Temida)
+- There are two copies: the product page (`/products/<slug>/edit`) and the launch post (`/posts/<slug>/edit`, where link previews come from). Update both.
+- Setting the file inputs from the page works (fetch from raw.githubusercontent.com, then a DataTransfer). Use the commit hash in the URL: `main` can serve an old 404 for minutes.
+- Add gallery pictures one at a time. Several at once land in the order they finish, so the biggest ends up last.
+- Background Safari tabs almost stop their timers. Drive each step with its own osascript call instead of one long loop in the page.
+- On the post, Save media, then Save changes. The media panel can stay on screen after it has saved; the header says "Changes saved". Never touch Delete launch.
+- Pricing showed blank after a save: click Free again and save once more.

@@ -25,6 +25,7 @@ Joshua uses Safari. Open background tabs only (see /reddit for the osascript lin
   2. Push the logo and gallery images to GitHub. Add the app to `launch/ph_apps.py`, with `date=''`.
   3. `cd ~/Documents/Josh/Code/dotfiles/claude/skills/launch && python3 -c "import ph_submit as p; p.run('<app>')"` fills the draft and stops. One script on the tab at a time. It takes a few minutes, so run it in the background.
   4. Read the draft back: first comment whole, GitHub link there, role is "I made this", "All 7 required items done".
+     If it stops at "media dialog never opened" (2026-12-15), the draft is kept: click Add images, run `ph_media.py <app>`, then do the links, price, tags and comment steps. Don't start a second draft.
   5. There is no launch-now. The earliest date is tomorrow, 12:01 a.m. PT, and it can be moved later. Set `date` to the tile's text (`Dec 14`), then `p.finish('<app>')`.
   6. "Add product categories" only shows up after scheduling. The driver doesn't fill it.
 - Audit with `ph_audit.py <slug>...`, fix stale pages with `ph_fix.py`, and read the launch skill's 2026-11-26 lessons first (pricing can blank, logo prompt hangs, 8s waits).

@@ -13,15 +13,15 @@ Claude opens pages, reads balances and checks results. Joshua signs in, types an
 ## Steps
 1. Run `mcp__safari__tabs_list` and reuse a Twilio tab if one is open, else `tabs_create`. Tab ids are positions and shift when he closes a tab, so list again and match the Twilio URL before every read, click or close.
    `https://console.twilio.com/us1/billing/manage-billing/billing-overview`
-2. `get_page_text` on that tab. A login form means he is signed out: say "Sign in to Twilio in the open tab" once and stop. Don't poll.
+2. `get_page_text` on that tab (it redirects to `1console.twilio.com`; sign-in also asks for a texted code). A login form means he is signed out: say "Sign in to Twilio in the open tab" once and stop. Don't poll.
 3. Signed in: read the balance, auto-recharge state and any failed payment. Twilio may bill in USD, so report the currency shown.
-4. If a recharge failed, the card comes first: he updates it under payment methods. Then he adds funds. Say the amount before he pays; default $20.
+4. If a recharge failed, the card comes first: he updates it under payment methods. Then he adds funds. Say the amount before he pays. Twilio's minimum is $20 USD, so a "ten bucks" request can't go through: tell him, don't round up.
 5. After he says it's paid, reload the page and read the balance again. Report old and new. Don't call it done until the new number shows.
 6. Check auto-recharge is still on. A failed charge can leave it off.
 7. Close the tab you opened.
 
 ## Is there enough to call?
-A five minute call is about 25 cents and a text about a cent (`secretary/docs/USAGE.md`). A low balance is not an empty one: if a few dollars are left, calls still work.
+A five minute call is about 25 cents and a text about a cent (`secretary/docs/USAGE.md`). A low balance is not an empty one: if a few dollars are left, calls still work. Say so once and drop the top-up unless he wants it.
 
 ## Notes
 - This repo is public. Keep balances, card digits, the account SID and tokens out of it.

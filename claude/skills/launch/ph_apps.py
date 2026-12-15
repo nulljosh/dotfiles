@@ -1,5 +1,5 @@
-import re
-R='/Users/joshua/Documents/Code/'
+import re,os
+R=next(p for p in (os.path.expanduser('~/Documents/Code/'),os.path.expanduser('~/Documents/Josh/Code/')) if os.path.isdir(p))   # Mac mini, iMac
 def sections(path):
     return open(R+path).read()
 mb=sections('mailbag/launch/producthunt.md')
@@ -71,6 +71,7 @@ APPS.update({
 
 # 2026-11-26: costanza, keyrate, elah. Copy comes from each launch/producthunt.md; dates are Joshua's to pick, so none here.
 def kit(app,head):
+    if not os.path.exists(R+app+'/launch/producthunt.md'): return ''   # not cloned on this Mac
     t=sections(app+'/launch/producthunt.md')
     return re.split(r'\n\n[A-Z][^\n]*:\n',t.split(head+'\n',1)[1]+'\n\nEnd:\n')[0].strip()
 APPS.update({
@@ -112,7 +113,7 @@ for _a,_cats in {'duke':['Games','Artificial Intelligence'],'joshemon':['Games',
 
 # 2026-11-29: temida. Its kit uses plain headings, so read them directly.
 import os
-_t=open(os.path.expanduser('~/Documents/Code/temida/launch/producthunt.md')).read()
+_t=sections('temida/launch/producthunt.md')
 APPS['temida']=dict(name='Temida',tagline='Keep your own court case organized, without a lawyer',
   desc=re.search(r'Description \(\d+\): (.*)',_t).group(1).strip(),
   url='https://temida.jaybulb.com/?ref=ph',github='https://github.com/nulljosh/temida',
@@ -127,3 +128,11 @@ APPS['jmux']=dict(name='jmux',tagline=kit('jmux','Tagline (<=60 chars):'),desc=k
   gallery=[RAW+'jmux/main/launch/gallery/'+g for g in ['01-hero.png','02-iphone.png','03-tasks.png','04-simulator.png','05-vault.png']],
   cats=['Terminals','Developer Tools'],tags=['Developer Tools','Mac','Open Source'],pricing='free',
   comment=kit('jmux','First comment (maker story):'),date='Dec 14')
+
+# 2026-12-15: flamingo, own repo. Launched at 10.0.
+APPS['flamingo']=dict(name='Flamingo',tagline=kit('flamingo','Tagline (<=60 chars):'),desc=kit('flamingo','Description (<=260 chars):'),
+  url='https://flamingo.jaybulb.com/?ref=ph',github='https://github.com/nulljosh/flamingo',
+  logo=RAW+'flamingo/main/apple/Flamingo/Assets.xcassets/AppIcon.appiconset/icon-1024.png',
+  gallery=[RAW+'flamingo/main/launch/gallery/'+g for g in ['01-map.png','02-hundred.png','03-together.png','04-search.png','05-phone.png']],
+  cats=['Games','Maps and GPS'],tags=['Games','Maps','Open Source'],pricing='free',
+  comment=kit('flamingo','First comment (maker story):'),date='')

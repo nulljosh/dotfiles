@@ -135,4 +135,4 @@ APPS['flamingo']=dict(name='Flamingo',tagline=kit('flamingo','Tagline (<=60 char
   logo=RAW+'flamingo/main/apple/Flamingo/Assets.xcassets/AppIcon.appiconset/icon-1024.png',
   gallery=[RAW+'flamingo/main/launch/gallery/'+g for g in ['01-map.png','02-hundred.png','03-together.png','04-search.png','05-phone.png']],
   cats=['Games','Maps and GPS'],tags=['Games','Maps','Open Source'],pricing='free',
-  comment=kit('flamingo','First comment (maker story):'),date='')
+  comment=kit('flamingo','First comment (maker story):'),date='Dec 16')

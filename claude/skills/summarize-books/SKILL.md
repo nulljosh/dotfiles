@@ -18,7 +18,8 @@ Every book gets a summary in Claude's own words. No word-for-word transcription.
 ## Steps
 
 0. **Organize the folders first** (Joshua, 2026-12-13). Move every book out of `Organize/` up to the top level, one folder per book, named by its title with no trailing space. Use `mv -n`, never overwrite, then remove the empty `Organize/`. Do this before looking for work, or new books get missed.
-1. **No PDF yet?** Check legit free sources and tell Joshua if one exists: Open Library / Internet Archive borrow, Project Gutenberg and Standard Ebooks, the author's or publisher's site (No Starch, O'Reilly, Manning sell DRM-free PDFs; OpenStax and arXiv are free). Never search for, fetch or link pirate copies or shadow libraries. Joshua supplies the PDF; where it came from is his call.
+1. **Given a link, a file or a list?** A file: copy it into the book's folder and go to step 2. A link: save it there only if it is a free source named below, or a book Joshua says he owns. A list of titles, or "find the missing ones" (`kernel/docs/summary-gaps.md`): run the check below for each and answer with one line per book, found or not.
+   **No PDF yet?** Check legit free sources and tell Joshua if one exists: Open Library / Internet Archive borrow, Project Gutenberg and Standard Ebooks, the author's or publisher's site (No Starch, O'Reilly, Manning sell DRM-free PDFs; OpenStax and arXiv are free). Never search for, fetch or link pirate copies or shadow libraries. Joshua supplies the PDF; where it came from is his call.
 2. **Text layer?** `pdffonts book.pdf | sed -n 3p` prints a font row only if there is text. An image-only PDF: import it in the iPhone or Mac app (on-device OCR), or turn it into pages with `pdftoppm -r 150 -jpeg` and run `ocr.sh` on that folder.
 3. **Split by chapter, locally.** Read the contents (`pdftotext -f 5 -l 12 book.pdf -`), find where chapter 1 starts for the offset, then `pdftotext -f <start> -l <end> book.pdf <scratch>/chN.txt` per chapter. Zero tokens so far.
 4. **Summarize one chapter file at a time** into `~/Documents/Code/kernel/summaries/<book-slug>.md`, appending after each so nothing piles up in context. Long books go to one Haiku subagent with this exact brief.
@@ -27,7 +28,7 @@ Every book gets a summary in Claude's own words. No word-for-word transcription.
 
 ## Photos, when there is no PDF
 
-PDF first. Photos are the fallback for a book with no PDF (Joshua, 2026-11-16). If a folder has the PDF, its photos are not read.
+PDF first. Photos are the fallback for a book with no PDF (Joshua, 2026-11-16). If a folder has the PDF, its photos are not read: once the PDF opens and has every page, move that book's HEIC scans to the Trash (`trash`, or Finder), never `rm`.
 
 1. OCR everything in one go, before summarizing anything: `sh ocr.sh "<Books folder>" <scratch>/ocr`. It uses Apple's Vision on this Mac, costs no tokens, finds the right rotation, skips pages already done, and ends with a list of weak pages. Never read page photos one by one as images, and never go back to tesseract, which garbles curved pages.
 2. Open only the weak pages as images (`sips -Z 1400 -s format jpeg`). Blank pages and part openers are normal there.

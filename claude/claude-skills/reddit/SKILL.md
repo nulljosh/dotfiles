@@ -18,6 +18,12 @@ Joshua uses Safari. Work headless where you can. When a page is needed, open it 
 ## Read (once signed in)
 In a background tab: `fetch('/user/<name>/about.json').then(r=>r.json())` → karma and account age. `/user/<name>/submitted.json` → posts with score and comments. For each launch draft, check the sub's rules at `/r/<sub>/about/rules.json` and the pinned self-promo thread.
 
+## Answer comments (bot.py)
+- `python3 ~/.claude/skills/reddit/bot.py` finds unanswered comments on his posts (last 30 days) and drafts replies in his voice, from the post and the linked public repo's README and `docs/guide.md`. Nothing is posted.
+- Show him the drafts. `bot.py post [id ...]` sends them, 15 seconds apart. Edit text in `~/.local/share/reddit-bot/drafts.json`.
+- "No reply" with a missing fact: look it up in the app's code, write the reply into the drafts file, then post it.
+- Needs Safari signed in to old.reddit.com. Run by hand, never on a schedule.
+
 ## Post
 - Drafts: `<app>/launch/reddit/<sub>.md` (`Title:` line, then `Body:`). Rules and sub choice: the launch skill's `reddit.md`.
 - Prefill: `https://old.reddit.com/r/<sub>/submit?selftext=true&title=<urlenc>&text=<urlenc>` as a background tab. **Joshua clicks Post.** Flair-required subs (r/iOSProgramming "Show and Tell") need him to pick the flair.

@@ -19,11 +19,13 @@ run() { # run <name> <shell snippet>
 # A failed cask (sudo, no TTY) must not skip cleanup or doctor; the lane's status is the upgrade's.
 run brew 'brew update; brew upgrade --greedy; rc=$?; brew autoremove; brew cleanup --prune=7; brew doctor; exit $rc'
 
+# Non-login shells miss these, and then gem is the system one and rustup is not found.
+export PATH="$HOME/.rbenv/shims:$HOME/.cargo/bin:$PATH"
 command -v fnm >/dev/null && eval "$(fnm env --shell bash)"
 run node   'npm update -g; rc=$?; fnm install --lts && fnm default lts-latest || rc=1; exit $rc' &
-run ruby   'gem update --system && gem update; rc=$?; echo "ruby: $(rbenv version-name) now, $(rbenv install -l | grep -E "^[0-9]+\.[0-9]+\.[0-9]+$" | tail -1) available"; exit $rc' &
+run ruby   'gem update --system --no-document && gem update --no-document; rc=$?; /opt/homebrew/bin/gem update --no-document || rc=1; echo "ruby: $(rbenv version-name) now, $(rbenv install -l | grep -E "^[0-9]+\.[0-9]+\.[0-9]+$" | tail -1) available"; exit $rc' &
 run rust   'rustup update' &
-run uv     'uv self update && uv tool upgrade --all' &
+run uv     'uv tool upgrade --all' &
 run claude 'claude update' &
 run macos  'softwareupdate -l 2>&1 | grep -E "^\* |No new software"' &
 wait

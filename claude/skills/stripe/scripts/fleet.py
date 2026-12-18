@@ -78,7 +78,7 @@ def main():
         left += not ready
         web = "-" if trial is None else f"{trial}d trial"
         print(f"{'ready' if ready else 'TODO ':5}  {name:15} {repo or '?':10} app={'yes' if kit else 'no ':3} web={web:9} store: {note}", flush=True)
-    print(f"\n{left} to do. Free on purpose: {', '.join(sorted(EXEMPT))}. 'ready' does not cover the $1 check; see labs/GTM.md for that.")
+    print(f"\n{left} to do. Free on purpose: {', '.join(sorted(EXEMPT))}. 'ready' does not cover the real payment check; see labs/GTM.md for that.")
 
 
 if __name__ == "__main__":

@@ -66,7 +66,7 @@ def shared_billing():
 def main():
     only = {a.lower() for a in sys.argv[1:]}
     apps = {a["attributes"]["name"]: a["id"] for a in asc("apps", "list", "--paginate")["data"]}
-    order = [n for n in REPOS if n in apps] + [n for n in apps if n not in REPOS and n not in EXEMPT]
+    order = [n for n in REPOS if n in apps and n not in EXEMPT] + [n for n in apps if n not in REPOS and n not in EXEMPT]
     left = 0
     for name in order:
         repo = REPOS.get(name)

@@ -31,13 +31,13 @@ A={
 'gastown':('Gastown','Raise the Steam Clock.','Gastown is a small colony game set in Vancouver. Gather, build, raise the Steam Clock.','#312e81',s('gastown',1,2),6782618198),
 'bugle':('Bugle','Every feed, one timeline.','Bugle puts all your news in one timeline and shows how left, center and right covered the same story.','#0b57c2',s('bugle',1,2),6787759999),
 'eponym':('Eponym','Where words come from.','Eponym is a dictionary that follows every word back to where it came from.','#44403c',s('eponym',1,2,3),6794988021),
-'pan':('Conics','Type an equation, watch it draw.','Conics is a graphing calculator. Type an equation, watch it draw.','#0c4a6e',s('pan',1),6794988370),
+'pan':('Pan','Type an equation, watch it draw.','Pan is a graphing calculator. Type an equation, watch it draw.','#0c4a6e',s('pan',1),6794988370),
 'talli':('Talli','Your BC benefits, counted.','On BC disability or income assistance? Talli shows when your money lands and how much.','#1e40af',s('talli',1,2),6782366555),
 'airwell':('Airwell','A quiet minute for your breath.','Airwell is a breathing app where the circle is the timer. Nothing to count.','#0f2942',s('airwell',1,2,3),6810806058),
-'echo':('Notate','Say it once, read it back.','Notate turns speech into text on your phone. Nothing gets uploaded.','#0369a1',s('echo',1,3),6782604262),
+'echo':('Echo','Say it once, read it back.','Echo turns speech into text on your phone. Nothing gets uploaded.','#0369a1',['repo/echo-crop1.jpg','repo/echo-crop3.jpg'],6782604262),
 'nimble':('Nimble','Ask anything. Get the answer.','Ask Nimble a question, get one sentence back, with its source.','#a16207',s('nimble',2,3,4),6807858746),
-'plain':('Plaintxt','A plain text editor.','Plaintxt is a plain text editor. Open a file, type, save.','#1e3a5f',s('plain',1,3),6809841903),
-'coda':('Quotestreak','Name the movie from the line.','Here is the line. Name the movie. Quotestreak keeps score.','#18181b',s('coda',1,2,3),6804394619),
+'plain':('Plain','Open a file, type, save.','Plain is a text editor. Open a file, type, save.','#1e3a5f',s('plain',1,3),6809841903),
+'coda':('Coda','Name the movie from the line.','Here is the line. Name the movie. Coda keeps score.','#18181b',['repo/coda-crop2.jpg','repo/coda-crop3.jpg'],6804394619),
 'epiphany':('Epiphany','Everything in your world.','Epiphany puts your markets, your city and the news on one screen.','#0f3d5e',s('epiphany',1,2,3),6779522175),
 }
 if __name__=='__main__':

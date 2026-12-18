@@ -12,8 +12,8 @@ Handle: **@nulljosh1**, signed in to Safari on Dad's Mac. Tool: `python3 -u ~/.c
 - **Always a picture:** the 16:9 card from `/publish` (`cards.py`), or a GIF. Four raw phone screenshots get cropped badly.
 - **Link the website** (`https://<app>.jaybulb.com`), not the App Store.
 - **No prices.** Every app is going free with a 3-day trial, then Pro, and old prices go stale in the feed.
-- Use the name people will see on the store. Look at each screenshot first: some still show an old name or private numbers.
-- Pace: all of them in a day when he says so, 45 s apart (the script does this). Free accounts get 50 posts and 200 replies a day, split into half-hour windows. Otherwise 2 a day, hours apart: posts from one account compete with each other.
+- Use the app's current name, from its website title. The App Store still says Notate (Echo), Plaintxt (Plain), Quotestreak (Coda), Conics (Pan), Thinkpond (Melete) and Curbfind (Scrounger); Joshua calls those the old names. Crop them out of screenshots, and leave out private numbers.
+- Pace: all of them in a day when he says so, 8 s apart (the script does this, about 20 s a tweet; it stops if X refuses one). Free accounts get 50 posts and 200 replies a day, split into half-hour windows. Otherwise 2 a day, hours apart: posts from one account compete with each other.
 - Never the same text twice.
 
 ## Style (how indie developers post, researched 2026-12-18)

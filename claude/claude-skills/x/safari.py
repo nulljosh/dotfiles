@@ -76,11 +76,11 @@ def profile(pages=1):
     return got
 
 BOX = "var b=document.querySelector('[data-testid=tweetTextarea_0]'),p=document.querySelector('[data-testid=tweetButton]');"
-def post(app, text, image):
+def post(app, text, image, live):
     if app in log["posted"]: print("skip", app, log["posted"][app]); return
     if not image or not os.path.exists(image): sys.exit(f"{app}: no picture")
-    for i, o in profile().items():
-        if o["t"][:40] == text[:40] and i not in log["deleted"]:
+    for i, o in live.items():
+        if o["t"][:40] == text[:40]:
             log["posted"][app] = f"https://x.com/{ME}/status/{i}"; save(); print("already live", app); return
     go("https://x.com/intent/post?text=" + urllib.parse.quote(text, safe=""))
     got = wait(BOX + "return b&&p&&b.innerText.length>20?b.innerText:null")
@@ -128,7 +128,11 @@ if __name__ == "__main__":
         for i, o in profile(12).items(): print(i, "pic" if o["pic"] else "---", o["t"][:100].replace("\n", " "))
     elif a[0] == "post":
         P = json.load(open(a[1]))
-        for app in a[2:] or P: post(app, P[app]["text"], P[app].get("image")); time.sleep(45)   # X caps posts per half hour
+        old = {i for h in log["backup"].values() for i in h} | set(log["deleted"])   # stale ones don't count as live
+        live = {i: o for i, o in profile(3).items() if i not in old}                 # one look is enough: the log covers this run
+        for app in a[2:] or P:
+            if app in log["posted"]: print("skip", app); continue
+            post(app, P[app]["text"], P[app].get("image"), live); time.sleep(8)
     elif a[0] == "backup": [backup(h) for h in a[1:]]
     elif a[0] == "delete":
         for h in a[1:]:

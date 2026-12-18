@@ -32,7 +32,7 @@ Joshua uses Safari. Open background tabs only (see /reddit for the osascript lin
 - **Stop before Schedule/Submit** unless Joshua has told you to launch this app. Scheduled is not live: say which one it is. Afterwards add `Post: <url> (date)` to producthunt.md, commit and push, and close the Product Hunt tabs.
 
 ## Sweep for stale pages (2026-12-18)
-All 32 live App Store apps are on Product Hunt, so the usual job is fixing pages, not launching. Slugs keep the first name: voxprint=Notate, bookrank=Kernel, curvely=Conics, inkpress=Bugle, quotestreak=Coda, wordroot=Eponym, lexly=Patois, sparkjar=Melete, nyc-survive=Gastown, blockframe=Davey, curbfind=Scrounger, healstack=Machaon, horula=Tocks, hermes-8=Cyllene, flamingo-7=Flamingo.
+All 32 live App Store apps are on Product Hunt, so the usual job is fixing pages, not launching. Slugs keep the first name: voxprint=Echo, bookrank=Kernel, curvely=Pan, inkpress=Bugle, quotestreak=Coda, plaintxt-2=Plain, wordroot=Eponym, lexly=Patois, sparkjar=Melete, nyc-survive=Gastown, blockframe=Davey, curbfind=Scrounger, healstack=Machaon, horula=Tocks, hermes-8=Cyllene, flamingo-7=Flamingo.
 1. `ph_audit.py <slug>...` (launch skill) reads each edit page. It only reads, and it works in a background tab.
 2. Compare name, text and price with the App Store (`itunes.apple.com/lookup?id=`) and the live site. Look for old names, "no subscription", "$0.99 once" and a blank price.
 3. Put the fixes in `REN` and `PRICING` in `ph_fix.py`, run it, then **read every page back**. A save can leave the price blank.

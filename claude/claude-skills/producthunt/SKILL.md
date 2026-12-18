@@ -39,6 +39,7 @@ All 32 live App Store apps are on Product Hunt, so the usual job is fixing pages
 - Leave prices out of the text. One tab in his one window, never a new window.
 
 ## Refresh a live listing (2026-12-15, Temida)
+- Logos go stale with every icon change: `ph_logo.py <slug>=<512px png>` uploads through the file field and reloads to confirm.
 - There are two copies: the product page (`/products/<slug>/edit`) and the launch post (`/posts/<slug>/edit`, where link previews come from). Update both.
 - Setting the file inputs from the page works (fetch from raw.githubusercontent.com, then a DataTransfer). Use the commit hash in the URL: `main` can serve an old 404 for minutes.
 - Add gallery pictures one at a time. Several at once land in the order they finish, so the biggest ends up last.

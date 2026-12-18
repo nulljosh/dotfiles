@@ -22,6 +22,18 @@ REN={
 'curbfind':dict(name='Scrounger',tagline='A faster way to browse local classifieds',site='https://scrounger.jaybulb.com',desc='A faster way to browse Craigslist and local classifieds. Pick a city and search. Free on the web and the App Store.',logo=RAW+'scrounger/main/brand/icon-1024.png'),
 'sidewise-2':dict(name='Sidewise',tagline='Retired. Bugle replaced it.',site='https://sidewise.jaybulb.com',desc='Sidewise was retired on October 28, 2026 and removed from sale. Bugle, an RSS reader with every feed in one timeline, replaced it.',logo=None),
 }
+# 2026-12-18 sweep: store names, no prices in the text (every app is going free with a trial), blank pricing set
+REN.update({
+'voxprint':dict(name='Notate',tagline='Speech to text that never leaves your device',site='https://notate.jaybulb.com',desc='Whisper transcription that runs entirely on your iPhone, Apple Watch or Mac. It works offline from the first launch, and the word being heard lights up as you talk. Summaries with action items, search across every recording, export as text, Markdown or SRT.',logo=None),
+'curvely':dict(name='Conics',tagline='A graphing calculator that stays on your device',site='https://pan.jaybulb.com',desc='Type an equation, watch it draw. Plot several at once, pan and zoom, and watch the math move. No account, no ads, nothing leaves your device. On the web, iPhone and Mac.',logo=None),
+'wordroot':dict(name='Eponym',tagline='Look up a word and follow it back to its root',site='https://eponym.jaybulb.com',desc='A dictionary that shows where words come from. Clean definitions plus the full etymology chain, Old English to Latin to Proto-Indo-European. On the web, iPhone and Mac.',logo=None),
+'blockframe':dict(name='Davey',tagline='Describe a screen. It takes shape.',site='https://davey.jaybulb.com',desc='A design tool for people and agents. Describe a screen in a sentence and it takes shape on a real canvas. Text underneath, so it pastes anywhere. Free on the web.',logo=None),
+'talli-2':dict(name='Talli',tagline='See when your BC benefits land, and how much',site='https://talli.jaybulb.com',desc='For people on BC disability and income assistance. Talli signs in to your own BC Self-Serve account and puts your next payment, paydays, messages and benefit status on one screen. Not affiliated with the Government of British Columbia.',logo=None),
+'mailbag':dict(name='Mailbag',tagline='Inbox zero, one button',site='https://mailbag.jaybulb.com/?ref=ph',desc='Press one button and receipts, travel, newsletters, promotions and junk each go to a folder. Mail from people goes to your archive. Nothing is deleted, and you see the list before anything moves. Works with Gmail and iCloud Mail.',logo=None),
+'nimble-answers':dict(name='Nimble Answers',tagline='Ask a question. Get one sentence back.',site='https://nimble.jaybulb.com',desc='Nimble skips the ten blue links. Type a question and get one sentence back, with its source. Math, units and graphs work offline on your device. No account, no tracking.',logo=None),
+'doorstock':dict(name='Doorstock',tagline='Offline inventory and job tracking for garage door techs',site='https://doorstock.jaybulb.com',desc='Doorstock tracks parts, low-stock alerts and jobs from lead to paid for garage door installers and small trade contractors. No account, no sign-in, no network requests. Everything stays on your device.',logo=None),
+})
+PRICING.update({'co-stanza':'free','keyrate':'free','elah':'free','temida':'free','mailbag':'free'})
 def set_logo(url):
     r=ph.js("(function(){var bs=[...document.querySelectorAll('button')].filter(b=>b.innerText.trim()=='Paste a URL');bs[0].click();return 'c'})()",5)
     if r is None: ph.sysev(url); time.sleep(5); return 'prompt'

@@ -55,7 +55,9 @@ A real charge is only needed when the shared billing itself changes, or for an a
 
 ## Verify in the app (StoreKit)
 
-First a purchase test inside the app, copied from `echo/StoreTests/BuyTests.swift` (an `SKTestSession` in a unit test hosted by the app). A UI test cannot do it: its test store never reaches the app, which shows Apple's copy of the plans. Use a UI test only for the picture and to check that the plans open from Settings and stay open: put `.sheet` on the button, never on a `Section`, where it closes itself.
+Run `assets/PaywallTests.swift`, a UI test that buys in the real app from the app's `.storekit` file: buy unlocks, a restart keeps it, expiry locks. It needs iOS 26.2 and `CODE_SIGN_IDENTITY=-`. A purchase test hosted inside the app hangs. Put `.sheet` on the button, never on a `Section`, where it closes itself.
+
+**Then open the "paywall" picture and look at it before merging.** The test only reads words: Keyrate passed with white text on a white sheet (2026-12-18), because the sheet took its colour from the button that opened it. Two reruns that are not bugs: "not acquired by Runner" and "Timed out while launching application".
 
 Sandbox or TestFlight purchase: no real money, same code. Check: trial offered, buy unlocks, relaunch keeps it, restore works, expiry locks, an old build's user stays unlocked. A real App Store buy is only possible once the version is live, so do that then and note it as pending until it is done.
 

@@ -2,6 +2,7 @@
 # plans.sh <app id> <bundle>.pro "<Name> Pro" "<description>" "<review note>" [group id, when it already exists]
 # Makes the yearly and monthly plans with a 3-day free trial. Safe to run again: existing plans are reconciled, not doubled.
 set -u
+export ASC_TIMEOUT=${ASC_TIMEOUT:-120s}   # Apple can take over a minute to copy a trial to every country
 T="$(cat ${0:A:h}/../assets/territories.txt)"
 get(){ python3 -c "
 import json,sys

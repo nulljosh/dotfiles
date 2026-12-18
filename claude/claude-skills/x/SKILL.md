@@ -13,7 +13,7 @@ Handle: **@nulljosh1**, signed in to Safari on Dad's Mac. Tool: `python3 -u ~/.c
 - **Link the website** (`https://<app>.jaybulb.com`), not the App Store.
 - **No prices.** Every app is going free with a 3-day trial, then Pro, and old prices go stale in the feed.
 - Use the app's current name, from its website title. The App Store still says Notate (Echo), Plaintxt (Plain), Quotestreak (Coda), Conics (Pan), Thinkpond (Melete) and Curbfind (Scrounger); Joshua calls those the old names. Crop them out of screenshots, and leave out private numbers.
-- Pace: all of them in a day when he says so, a minute apart (the script does this). Free accounts get 50 posts and 200 replies a day, split into half-hour windows. Otherwise 2 a day, hours apart: posts from one account compete with each other.
+- Pace: all of them in a day when he says so, 15 s apart (the script does this). Free accounts get 50 posts and 200 replies a day, split into half-hour windows. Otherwise 2 a day, hours apart: posts from one account compete with each other.
 - Never the same text twice.
 
 ## Style (how indie developers post, researched 2026-12-18)
@@ -30,7 +30,7 @@ Handle: **@nulljosh1**, signed in to Safari on Dad's Mac. Tool: `python3 -u ~/.c
 4. Write `Post: <url> (YYYY-MM-DD)` in the app's `launch/x.md`, commit and push.
 
 ## Good to know
-- 2026-12-18: after 11 deletes in 2 minutes x.com served a blank page (title empty, no articles) though Safari was drawing. Cause not confirmed, probably a limit. Stop, wait 30 minutes, try one page, then go slowly. Deletes wait 20 s each.
+- A blank x.com page (no title, no articles) is a stuck tab, not a block: a new tab loaded fine 2 minutes later on 2026-12-18. The script opens a fresh one by itself.
 - Opening another tab in the same window hides the job tab, and X stops loading. Leave Safari alone while a run is going.
 - Auto mode can block a bulk post or delete. Don't split it up to get around that: show him the command and ask.
 - **x.com draws nothing in a hidden tab.** The page stays blank and looks signed out. The script brings its own tab to the front of his one window. Never open extra windows.

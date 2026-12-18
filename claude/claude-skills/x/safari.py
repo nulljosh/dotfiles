@@ -88,6 +88,9 @@ def post(app, text, image, live):
             log["posted"][app] = f"https://x.com/{ME}/status/{i}"; save(); print("already live", app); return
     go("https://x.com/intent/post?text=" + urllib.parse.quote(text, safe=""))
     got = wait(BOX + "return b&&p&&b.innerText.length>20?b.innerText:null")
+    if not got:   # stuck tab: nothing typed or sent yet, so a retry is safe
+        fresh(); go("https://x.com/intent/post?text=" + urllib.parse.quote(text, safe=""))
+        got = wait(BOX + "return b&&p&&b.innerText.length>20?b.innerText:null")
     if not got or got.split() != text.split(): sys.exit(f"{app}: composer has {got!r}")
     data = base64.b64encode(open(image, "rb").read()).decode()
     kind = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "gif": "image/gif"}[image.rsplit(".", 1)[1].lower()]

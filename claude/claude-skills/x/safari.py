@@ -71,10 +71,12 @@ return {l:l?l.getAttribute('href'):'',t:x?x.innerText:'',pic:!!a.querySelector('
 def arts(): return wait("var r=(function(){%s})();return r.length?r:null" % ARTS) or []
 def tid(link): return link.split("/")[3]
 def profile(pages=1, again=True):
-    go("https://x.com/" + ME); time.sleep(2); got = {}
+    go("https://x.com/" + ME); time.sleep(2); got = {}; end = 0
     for _ in range(pages):
         for o in arts(): got[tid(o["l"])] = o
-        js("window.scrollBy(0,1400);return 1"); time.sleep(1)
+        y = js("var y=scrollY;window.scrollBy(0,900);return [y,scrollY]"); time.sleep(1)
+        if y and y[0] == y[1] and got: end += 1
+        if end > 3: break   # really at the bottom
     if not got and again: fresh(); return profile(pages, False)
     if not got: sys.exit("profile did not load; signed out?")
     return got
@@ -135,7 +137,7 @@ if __name__ == "__main__":
     if not a: sys.exit(__doc__)
     tab()
     if a[0] == "list":
-        for i, o in profile(12).items(): print(i, "pic" if o["pic"] else "---", o["t"][:100].replace("\n", " "))
+        for i, o in profile(80).items(): print(i, "pic" if o["pic"] else "---", o["t"][:100].replace("\n", " "))
     elif a[0] == "post":
         P = json.load(open(a[1]))
         old = {i for h in log["backup"].values() for i in h} | set(log["deleted"])   # stale ones don't count as live

@@ -30,6 +30,7 @@ Handle: **@nulljosh1**, signed in to Safari on Dad's Mac. Tool: `python3 -u ~/.c
 4. The script records every link in `~/.local/share/x-post/log.json`, and that is the record. For a single app, also put `Post: <url> (YYYY-MM-DD)` in its `launch/x.md`. Skip that after a bulk run: 30 pushes would start 30 builds.
 
 ## Good to know
+- If he still sees deleted tweets, open the exact links signed in and run `list` (it scrolls to the bottom). If they're gone there, his phone app is showing its cache: force-quit it.
 - A blank x.com page (no title, no articles) is a stuck tab, not a block: a new tab loaded fine 2 minutes later on 2026-12-18. The script opens a fresh one by itself.
 - Opening another tab in the same window hides the job tab, and X stops loading. Leave Safari alone while a run is going.
 - Auto mode can block a bulk post or delete. Don't split it up to get around that: show him the command and ask.

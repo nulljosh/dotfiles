@@ -154,7 +154,7 @@ struct ProRow: View {
 extension View {
     /// The plans as a sheet.
     func proPlans(_ shown: Binding<Bool>) -> some View {
-        sheet(isPresented: shown) { if #available(iOS 17, macOS 14, *) { ProPlansView() } }
+        sheet(isPresented: shown) { if #available(iOS 17, macOS 14, *) { ProPlansView().foregroundStyle(Color.primary) } }   // or a white button label makes the whole sheet white
     }
 }
 

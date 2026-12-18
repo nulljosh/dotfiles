@@ -31,7 +31,7 @@ Work in **one Safari window with tabs**, headless where possible. Run X, Product
 
 ## 5. Check and report
 - Open each new link, check the picture is there, and check Reddit didn't remove the post.
-- Write `Post: <url> (date)` into each app's launch files, commit and push.
+- Links: X is logged in `~/.local/share/x-post/log.json`. Add a `Post: <url> (date)` line to an app's launch files only when you post that app by itself.
 - Report in one or two lines: what's up on each channel, what's left and why.
 
 ## Rules

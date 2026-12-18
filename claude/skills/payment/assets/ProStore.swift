@@ -1,7 +1,7 @@
 import StoreKit
 import SwiftUI
 
-/// Pro subscription: free download, 3-day trial, then monthly or yearly. From the `stripe` skill.
+/// Pro subscription: free download, 3-day trial, then monthly or yearly. From the `payment` skill.
 /// Set the two constants per app. Works back to iOS 16 and macOS 13.
 @MainActor
 final class ProStore: ObservableObject {

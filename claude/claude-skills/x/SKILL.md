@@ -27,7 +27,7 @@ Handle: **@nulljosh1**, signed in to Safari on Dad's Mac. Tool: `python3 -u ~/.c
 1. `safari.py list`: what is live, and which posts have no picture.
 2. `safari.py post FILE.json [app ...]` (the current set is `~/.local/share/x-post/tweets.json`): `{"app": {"text": "...", "image": "/abs/card.jpg"}}`. It skips apps already in the log or on the profile.
 3. Stale post? Post the new one first, then `backup ID` (read what it lists), then `delete ID`. X can't edit old posts. Ask before deleting anything he didn't call stale.
-4. Write `Post: <url> (YYYY-MM-DD)` in the app's `launch/x.md`, commit and push.
+4. The script records every link in `~/.local/share/x-post/log.json`, and that is the record. For a single app, also put `Post: <url> (YYYY-MM-DD)` in its `launch/x.md`. Skip that after a bulk run: 30 pushes would start 30 builds.
 
 ## Good to know
 - A blank x.com page (no title, no articles) is a stuck tab, not a block: a new tab loaded fine 2 minutes later on 2026-12-18. The script opens a fresh one by itself.

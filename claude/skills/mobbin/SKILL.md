@@ -46,6 +46,11 @@ same space. Write the gap matrix into the repo's own `roadmap.md` as a Landing s
 - No sound from QA (simulator audio plays on the Mac), no account creation, never type Joshua's passwords.
 - Report progress in one line per release as you go.
 
+## Native app screenshots (simulators are broken on this Mac)
+Photograph both apps on GitHub's Macs: copy turing's `.github/workflows/apps.yml`, `scripts/mac-shots.sh` and `ios/UITests/Shots.swift`
+(scripted answers, light and dark, `gh run download <run> -n mac-shots`). Packages that need Swift 6.3 (mlx-swift) need `macos-26`.
+Start the "before" run first, it queues 5 to 15 minutes; don't push the branch again until it ends, a push cancels it.
+
 ## Headless web screenshots (this Mac)
 Web pages: `~/.claude/skills/mobbin/shot.swift` (offscreen WKWebView, occlusion off, non-persistent cache so CSS edits show).
 `swiftc -O shot.swift -o <scratch>/shot` (first compile can take ~10 min; later ~25 s), then

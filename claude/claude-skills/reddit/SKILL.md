@@ -21,6 +21,8 @@ In a background tab: `fetch('/user/<name>/about.json').then(r=>r.json())` → ka
 ## Answer comments (bot.py)
 - `python3 ~/.claude/skills/reddit/bot.py` finds unanswered comments on his posts (last 30 days) and drafts replies in his voice, from the post and the linked public repo's README and `docs/guide.md`. Nothing is posted.
 - Show him the drafts. `bot.py post [id ...]` sends them, 15 seconds apart. Edit text in `~/.local/share/reddit-bot/drafts.json`.
+- Check each draft against his earlier replies in the thread and the app's code. If an earlier reply was wrong, say so in the new one (2026-12-18: jmux and node_modules).
+- To show him a reply, open its thread on old.reddit.com (`<post link><comment id>/?context=3`), not GitHub.
 - "No reply" with a missing fact: look it up in the app's code, write the reply into the drafts file, then post it.
 - Needs Safari signed in to old.reddit.com. Run by hand, never on a schedule.
 

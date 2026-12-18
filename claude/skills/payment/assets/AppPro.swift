@@ -111,6 +111,7 @@ struct ProPlansView: View {
                     .font(.footnote)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)   // or a tall list of points cuts it to one line
             }
             .padding(24)
         }

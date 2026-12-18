@@ -9,7 +9,8 @@ No app named = every live App Store app. Each channel's rules are in its own ski
 
 ## 1. Truth
 - Live apps: `asc apps list`, then `https://itunes.apple.com/lookup?country=ca&id=<ids>`. No result means not live, so don't post it.
-- The lookup has the current name, description and screenshots. Its price can lag, so use `asc pricing current --app ID`.
+- Names come from the website title, not the store: listings lag behind renames (store says Notate, the app is Echo).
+- The lookup has the live description and screenshots. Its price can lag, so use `asc pricing current --app ID`.
 - Old drafts (`launch/x.md`, `launch/reddit/`) are often out of date. Check every claim against the store.
 
 ## 2. What's missing or stale

@@ -12,7 +12,7 @@ description: Give an App Store app the standard paid setup (free download, 3-day
 - Free to download. Pro is **$1.99 a month or $14.99 a year, with a 3-day free trial**, once per person. Same price on both rails. Joshua can name another price for an app; write it in that app's MONEY.md. Kernel is $4.99 / $39.99 and stays there.
 - The core of each app stays free and useful. Pro is the extras. A small app with nothing worth paying for monthly is a finding to report, not something to wrap in a paywall (Apple 3.1.2 wants ongoing value).
 - Anyone who had the app before the paid version keeps everything.
-- Stay free: Temida, Sighting, Elah, Blackcomb, Plaintxt, Doorstock.
+- Stay free: Temida, Sighting, Elah, Blackcomb, Plaintxt, Doorstock, Flamingo, Talli, Scrounger, Coda (the last four: decided 2026-12-18).
 
 ## Joshua's own account has Pro everywhere
 

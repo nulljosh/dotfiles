@@ -39,6 +39,9 @@ A={
 'plain':('Plain','Open a file, type, save.','Plain is a text editor. Open a file, type, save.','#1e3a5f',s('plain',1,3),6809841903),
 'coda':('Coda','Name the movie from the line.','Here is the line. Name the movie. Coda keeps score.','#18181b',['repo/coda-crop2.jpg','repo/coda-crop3.jpg'],6804394619),
 'epiphany':('Epiphany','Everything in your world.','Epiphany puts your markets, your city and the news on one screen.','#0f3d5e',s('epiphany',1,2,3),6779522175),
+# not on the App Store: id 0, and put the icon at cards/<app>-icon.jpg first
+'joshuatree':('Joshua Tree','A computer built from scratch.','Joshua Tree is an operating system I wrote from the boot code up. No Linux underneath. It runs on a Raspberry Pi 4, and you can try it in your browser.','#3b4f8f',['repo/joshuatree-windows.png'],0),
+'turing':('Turing','Samantha, a small AI that lives on your Mac.','Turing is Samantha, a small AI that lives on your Mac. She opens apps, sets reminders and finds files, and she asks before she sends or deletes anything.','#3a3f4a',['repo/turing-term-c.png'],0),
 }
 if __name__=='__main__':
     L={r['trackId']:r for r in json.load(urllib.request.urlopen('https://itunes.apple.com/lookup?country=ca&id='+','.join(str(v[5]) for v in A.values())))['results']}
@@ -47,7 +50,7 @@ if __name__=='__main__':
     with sync_playwright() as p:
         b=p.chromium.launch(channel='chrome',headless=True); pg=b.new_page(viewport={'width':1600,'height':900})
         for a in want:
-            n,t,tw,bg,im,i=A[a]; icon=L[i]['artworkUrl512']
+            n,t,tw,bg,im,i=A[a]; icon=i and L[i]['artworkUrl512']
             ic=D+f'cards/{a}-icon.jpg'
             if not os.path.exists(ic): open(ic,'wb').write(urllib.request.urlopen(icon).read())
             import subprocess

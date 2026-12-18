@@ -9,9 +9,11 @@ import json, os, re, sys, urllib.error, urllib.request
 from playwright.sync_api import sync_playwright
 
 API = "https://api.jaybulb.com"
+# Apps with their own accounts: (site, sign-in path). Same email and password file, with "username" for these.
+OWN = {"melete": ("https://melete.jaybulb.com", "/api/auth/login")}
 def call(method, path, body=None, token=None):
     h = {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0", **({"Authorization": "Bearer " + token} if token else {})}
-    r = urllib.request.Request(API + path, method=method, headers=h, data=json.dumps(body).encode() if body is not None else None)
+    r = urllib.request.Request(path if path.startswith("https:") else API + path, method=method, headers=h, data=json.dumps(body).encode() if body is not None else None)
     try:
         with urllib.request.urlopen(r, timeout=30) as x: return x.status, json.loads(x.read() or b"{}")
     except urllib.error.HTTPError as e: return e.code, {"error": e.read()[:200].decode("utf-8", "replace")}
@@ -27,11 +29,19 @@ def check(ok, what):
 
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", headless=True)
+    shared = token
     for app in sys.argv[1:]:
-        s, st = call("GET", f"/pro/{app}", token=token)
+        status, checkout, token = f"/pro/{app}", f"/pro/{app}/checkout", shared
+        if app in OWN:
+            site, login = OWN[app]
+            s, o = call("POST", site + login, {"username": acct["username"], "password": acct["pw"]})
+            if s != 200: check(False, f"{app}: sign in {s} {o}"); continue
+            token, status, checkout = o["token"], site + "/api/stripe?action=status", site + "/api/stripe?action=checkout"
+        s, st = call("GET", status, token=token)
+        st.setdefault("pro", st.get("isPro"))
         check(s == 200 and st.get("pro") is False, f"{app}: an ordinary account has no Pro {st}")
         for plan, price, trial in (("monthly", "1.99", False), ("yearly", "14.99", False), ("monthly", "1.99", True)):
-            s, c = call("POST", f"/pro/{app}/checkout", {"plan": plan, "trial": trial}, token)
+            s, c = call("POST", checkout, {"plan": plan, "trial": trial}, token)
             if s != 200 or not re.match(r"https://(checkout|buy)\.stripe\.com/|https://[a-z.]*jaybulb\.com/c/pay/", c.get("url", "")):
                 check(False, f"{app} {plan}: checkout {s} {c}"); continue
             g = b.new_context(locale="en-US").new_page(); g.goto(c["url"], wait_until="domcontentloaded"); seen = ""

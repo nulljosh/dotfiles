@@ -53,6 +53,9 @@ def wait(code, n=40):
         if v and not (isinstance(v, dict) and v.get("err")): return v
         time.sleep(.6)
 def go(url): js("setTimeout(function(){location.href=%s},50);return 1" % json.dumps(url)); time.sleep(3)
+def fresh():
+    """The job tab can get stuck on a blank page; a new one loads fine."""
+    osa(FIND % 'set w2 to make new tab at end of tabs of w with properties {URL:"https://x.com/%s"}\nclose t\nset current tab of w to last tab of w\ndelay 6\ndo JavaScript "window.name=\'claude-x-job\'" in last tab of w\nreturn "ok"' % ME)
 def tab():
     if js("return 1") == 1: front(); return
     osa('''tell application "Safari"
@@ -67,11 +70,12 @@ ARTS = """return [].slice.call(document.querySelectorAll('article')).map(functio
 return {l:l?l.getAttribute('href'):'',t:x?x.innerText:'',pic:!!a.querySelector('[data-testid=tweetPhoto],[data-testid=videoPlayer]')}}).filter(function(o){return o.l.toLowerCase().indexOf('/%s/status/')==0})""" % ME
 def arts(): return wait("var r=(function(){%s})();return r.length?r:null" % ARTS) or []
 def tid(link): return link.split("/")[3]
-def profile(pages=1):
+def profile(pages=1, again=True):
     go("https://x.com/" + ME); time.sleep(2); got = {}
     for _ in range(pages):
         for o in arts(): got[tid(o["l"])] = o
         js("window.scrollBy(0,1400);return 1"); time.sleep(1)
+    if not got and again: fresh(); return profile(pages, False)
     if not got: sys.exit("profile did not load; signed out?")
     return got
 
@@ -114,14 +118,14 @@ def delete(i):
     a = "var a=[].slice.call(document.querySelectorAll('article')).filter(function(a){var t=a.querySelector('time');return t&&t.closest('a')&&t.closest('a').getAttribute('href').split('/')[3]=='%s'})[0];" % i
     ready = a + "return a&&a.querySelector('[data-testid=caret]')?1:null"
     if not wait(ready):   # another tab came to the front, or X was slow: load it once more
-        front(); go(f"https://x.com/{ME}/status/{i}")
+        fresh(); go(f"https://x.com/{ME}/status/{i}")
         if not wait(ready): sys.exit("cannot open " + i)
     js(a + "a.querySelector('[data-testid=caret]').click();return 1")
     if not wait("var m=[].slice.call(document.querySelectorAll('[role=menuitem]')).filter(function(e){return e.innerText.trim()=='Delete'})[0];if(!m)return null;m.click();return 1", 12): sys.exit("no Delete in the menu for " + i)
     if not wait("var b=document.querySelector('[data-testid=confirmationSheetConfirm]');if(!b||b.innerText.trim()!='Delete')return null;b.click();return 1", 12): sys.exit("no confirm for " + i)
     r = wait("var o=document.querySelector('[data-testid=toast]');return o?o.innerText:null", 15)
     if not r or "deleted" not in r: sys.exit(f"{i}: no 'deleted' message ({r!r}); check it by hand")
-    log["deleted"][i] = time.strftime("%Y-%m-%d"); save(); print("deleted", i, flush=True); time.sleep(20)
+    log["deleted"][i] = time.strftime("%Y-%m-%d"); save(); print("deleted", i, flush=True); time.sleep(4)
 
 if __name__ == "__main__":
     a = sys.argv[1:]
@@ -135,7 +139,7 @@ if __name__ == "__main__":
         live = {i: o for i, o in profile(3).items() if i not in old}                 # one look is enough: the log covers this run
         for app in a[2:] or P:
             if app in log["posted"]: print("skip", app); continue
-            post(app, P[app]["text"], P[app].get("image"), live); time.sleep(60)   # X went blank on 2026-12-18 after a fast run of deletes
+            post(app, P[app]["text"], P[app].get("image"), live); time.sleep(15)
     elif a[0] == "backup": [backup(h) for h in a[1:]]
     elif a[0] == "delete":
         for h in a[1:]:

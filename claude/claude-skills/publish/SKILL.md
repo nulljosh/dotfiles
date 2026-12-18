@@ -38,3 +38,5 @@ Work in **one Safari window with tabs**, headless where possible. Run X, Product
 - Posting needs Joshua's ask in this chat. "Do all of them" covers the whole run.
 - If he changes the format mid-run, stop the job first, then redo what already went out.
 - Deleting: only posts he called stale, always backed up first.
+- Icons: the store's icon can lag too. Before making a card, put the app's `brand/icon-1024.png` at `~/.local/share/x-post/cards/<app>-icon.jpg`; `cards.py` keeps it. Product Hunt logos: `ph_logo.py <slug>=<icon.png>` (launch skill), background tab, no prompts.
+- Website previews: check `og:image` on every site in the same run (missing, relative URL, old name in the picture). `cards/<app>.jpg` scaled to 1200x675 and cropped to 1200x630 works. Add `?v=2` so old copies aren't reused. Before deploying, compare the live page with the repo: a push deploys nothing on most sites, and main can hold work that isn't meant to be live (Kernel's server change waits for App Review, see its handoff).

@@ -1,6 +1,6 @@
 ---
 name: reddit
-description: Joshua's Reddit — help him sign in (find the account, reset or social sign-in, never type passwords), read his account (karma, age, posts, comments, which subs allow promo), and post launch drafts (prefilled submit forms, he clicks Post). Use for /reddit, "post on reddit", "reddit login", "my karma", "which subreddits", or posting an app's launch/reddit/*.md drafts.
+description: Joshua's Reddit — help him sign in (find the account, reset or social sign-in, never type passwords), read his account (karma, age, posts, comments, which subs allow promo), post launch drafts or an all-apps roundup, and check the post survived the spam filter. Use for /reddit, "post on reddit", "reddit login", "my karma", "which subreddits", or posting an app's launch/reddit/*.md drafts.
 ---
 
 # /reddit
@@ -8,7 +8,7 @@ description: Joshua's Reddit — help him sign in (find the account, reset or so
 Joshua uses Safari. Work headless where you can. When a page is needed, open it as a **background tab** (`osascript -e 'tell application "Safari" to tell front window to make new tab at end of tabs with properties {URL:"…"}'`), read it by explicit tab id (`mcp__safari__tabs_list` then `get_page_text`/`javascript` with `tab`), and close your tabs when done.
 
 ## Sign in (help, never type)
-- Account: **u/LongAnimator189**, made 2024-06, 1 karma (2026-12-13). Sign in with Continue with Apple. u/nulljosh doesn't exist.
+- Account: **u/LongAnimator189**, made 2024-06, 3 karma (2026-12-18). Sign in with Continue with Apple. u/nulljosh doesn't exist.
 - r/macapps: promo goes in the monthly App Pile thread in its Problem, Comparison, Pricing format, one per developer per 30 days. Get about 10 karma without links first.
 - Rules: `/about/rules.json` returns HTML on old.reddit. Read the sidebar (`/r/<sub>/about.json`, `description`) and `/r/<sub>/about/sticky.json`.
 - Order: (1) iPhone/Mac Passwords app, search "reddit"; on Dad's Mac (Ventura) `open "x-apple.systempreferences:com.apple.Passwords-Settings.extension"`. (2) "Continue with Google/Apple" on reddit.com/login if the account was made that way. (3) Reset: open https://www.reddit.com/password in a background tab; Joshua enters the username/email and the link goes to his inbox.
@@ -27,6 +27,20 @@ In a background tab: `fetch('/user/<name>/about.json').then(r=>r.json())` → ka
 - Needs Safari signed in to old.reddit.com. Run by hand, never on a schedule.
 
 ## Post
-- Drafts: `<app>/launch/reddit/<sub>.md` (`Title:` line, then `Body:`). Rules and sub choice: the launch skill's `reddit.md`.
-- Prefill: `https://old.reddit.com/r/<sub>/submit?selftext=true&title=<urlenc>&text=<urlenc>` as a background tab. **Joshua clicks Post.** Flair-required subs (r/iOSProgramming "Show and Tell") need him to pick the flair.
-- At most 3 subs per run, never the same body twice, one app per day. After posting, write `Post: <url> (YYYY-MM-DD)` at the top of that draft and commit/push the app repo.
+Posting is fine once Joshua asks for it in chat (2026-12-18). Otherwise draft and stop.
+
+- **Check the gate first.** With 3 karma only r/SideProject (and r/IndieBiz, title tag `[INTRO]`) is open to him:
+  | Sub | Gate (read 2026-12-18) |
+  |---|---|
+  | r/SideProject | none |
+  | r/IndieBiz | text post, `[INTRO]` or `[OFFER]` in the title |
+  | r/iosapps | 300 karma, one per 30 days, **no AI-written posts**, no games. Below that: App Shelf Megathread |
+  | r/macapps | 200 karma and post approval, one per 30 days. Below that: App Pile thread, in his own words |
+  | r/apps | bans accounts made to advertise your app. Skip |
+- **Many apps = one post, not many.** On 2026-10-19 he posted two apps to r/SideProject the same day and Reddit's filter removed both. The 32-app roundup with one link to his App Store page (2026-12-18) was still up minutes later.
+- One app: write it as a story (what annoyed you, what you built, one question at the end), one link last. Drafts: `<app>/launch/reddit/<sub>.md`.
+- **Submit** from a background old.reddit.com tab in his one window: synchronous XHR to `/api/submit` with `uh` = the `modhash` from `/api/me.json` (same pattern as `SEND` in bot.py). First check the account name and that no post with that title exists.
+- **Then check it survived:** `/comments/<id>.json` → `removed_by_category` must be null. Check again a few hours later. If removed, don't repost; message the mods.
+- After posting, answer every comment the same day, then only comment for 2 to 4 weeks before promoting again. That builds the karma the other subs ask for.
+- Never the same body twice. At least a few days between posts in one sub. Afterwards write `Post: <url> (YYYY-MM-DD)` on the draft and commit.
+- To change a post, `/api/editusertext` with `thing_id=t3_<id>`. Titles can't be edited.

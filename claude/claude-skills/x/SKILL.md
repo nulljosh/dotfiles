@@ -1,25 +1,41 @@
 ---
 name: x
-description: Joshua's X/Twitter (@nulljosh1) — check sign-in, read his posts and their stats, and post app launches from <app>/launch/x.md (prefilled compose, then click Post since he's signed in). Also the sign-in route for Product Hunt. Use for /x, /twitter, "tweet", "post on X", "my X stats", or posting an app's launch/x.md.
+description: Joshua's X/Twitter (@nulljosh1) — list his posts, post apps with a picture card and website link, delete and repost stale tweets (old names, old prices, no picture), all through the signed-in Safari tab with safari.py. Use for /x, /twitter, "tweet", "post on X", "fix the tweets", "refresh stale posts", "my X stats". For X, Product Hunt and Reddit together use /publish.
 ---
 
 # /x
 
-**Joshua wants this headless: never make him look at Safari.** Background tabs still pop the window, and navigating the active tab is worse. **Headless path:** `python3 ~/.claude/skills/x/post.py --thread <app>/launch/x.md` (or `"text" --reply-to ID`), with keys in Keychain `x-nulljosh1` (stored by `keys.sh`; `--whoami` checks the account). The keys in joshuatree's GitHub secrets belong to the Joshua Tree release-bot account: never use them for promo. With no keys yet, ask before any Safari step and batch everything into one window. Check the live profile before posting: an x.md without a `Post:` line doesn't prove it was never posted (Nimble got duplicated 2026-11-24).
+Handle: **@nulljosh1**, signed in to Safari on Dad's Mac. Tool: `python3 -u ~/.claude/skills/x/safari.py` (run it with no arguments for usage). Run it in the background; one run at a time.
 
-Handle: **@nulljosh1**. As of 2026-11-24 he's signed in to x.com in Safari on Dad's Mac. Open background tabs (`osascript … make new tab at end of tabs`), act by tab id, and close your tabs afterwards.
+## What a tweet looks like (Joshua, 2026-12-18)
+- **Short.** One or two plain sentences on what the app does, about 120 characters. No thread.
+- **Always a picture:** the 16:9 card from `/publish` (`cards.py`), or a GIF. Four raw phone screenshots get cropped badly.
+- **Link the website** (`https://<app>.jaybulb.com`), not the App Store.
+- **No prices.** Every app is going free with a 3-day trial, then Pro, and old prices go stale in the feed.
+- Use the name people will see on the store. Look at each screenshot first: some still show an old name or private numbers.
+- Pace: all of them in a day when he says so, 45 s apart (the script does this). Free accounts get 50 posts and 200 replies a day, split into half-hour windows. Otherwise 2 a day, hours apart: posts from one account compete with each other.
+- Never the same text twice.
 
-## Sign-in
-`x.com/home` loads the timeline = signed in. If a login form appears, Joshua types; never enter his password.
+## Style (how indie developers post, researched 2026-12-18)
+- First line says the annoyance or what it does. Blank line. One more line. Link last, in the post itself: newer data shows no real penalty for links.
+- Change the shape from post to post. Shapes that fit: "X is a [plain thing] that [one thing]." / "[What bugged me]. X does [one thing]." / "[App] now does [new thing]."
+- Only use "I" stories that are true and written down somewhere (his launch kits). Never make one up.
+- Small updates after a launch count as posts too. With few followers, useful replies to other people matter more than launches.
+- None of this is proven for tiny accounts. After 10 posts, compare views and drop the weakest shape.
 
-## Read
-In a background tab, `https://x.com/nulljosh1` → `get_page_text` for recent posts with views, likes and reposts. Per-post numbers are at `https://x.com/nulljosh1/status/<id>/analytics`. No API key; don't scrape in loops.
+## Run
+1. `safari.py list`: what is live, and which posts have no picture.
+2. `safari.py post FILE.json [app ...]` (the current set is `~/.local/share/x-post/tweets.json`): `{"app": {"text": "...", "image": "/abs/card.jpg"}}`. It skips apps already in the log or on the profile.
+3. Stale post? Post the new one first, then `backup ID` (read what it lists), then `delete ID`. X can't edit old posts. Ask before deleting anything he didn't call stale.
+4. Write `Post: <url> (YYYY-MM-DD)` in the app's `launch/x.md`, commit and push.
 
-## Post
-- Draft: `<app>/launch/x.md` (thread lines `1/`, `2/`…; a `Post:` line means it already went out).
-- Single post: open `https://x.com/intent/post?text=<urlenc>` in a background tab, then click **Post** (Joshua said: when he's signed in, clicking buttons is my job). For threads, post 1/, then reply to it with 2/ and so on.
-- At most one app per day, no reposting the same text. Use info@jaybulb.com if an email is needed, never the personal one.
-- Afterwards, write `Post: <url> (YYYY-MM-DD)` at the top of x.md and commit/push the app repo.
+## Good to know
+- Auto mode can block a bulk post or delete. Don't split it up to get around that: show him the command and ask.
+- **x.com draws nothing in a hidden tab.** The page stays blank and looks signed out. The script brings its own tab to the front of his one window. Never open extra windows.
+- It stops at the first surprise. Read the last line, check the profile, then rerun; the log keeps it from posting twice.
+- Attaching a picture hides the link's preview card, so the card carries the name and the line.
+- Public check without signing in: `https://cdn.syndication.twimg.com/tweet-result?id=<id>&token=a`. "Forbidden" there doesn't mean deleted.
+- Never type his password. `post.py` (API) has no keys in Keychain and `xpost.py` (headless Chrome) isn't signed in. The keys in joshuatree's GitHub secrets are the release bot's: never use them here.
 
 ## Product Hunt via X
-PH's "Sign in with X" goes to /duplicate-account because his PH account is email-based; PH emails a login link to his iCloud address. Joshua opens that link. Never click "create a new account".
+PH's "Sign in with X" goes to /duplicate-account because his PH account is email-based. Never click "create a new account".

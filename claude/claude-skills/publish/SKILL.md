@@ -1,0 +1,39 @@
+---
+name: publish
+description: Get apps in front of people on X, Product Hunt and Reddit in one run — work out which live App Store apps are missing or stale on each, make a picture card per app, post or refresh, then check every link. Use for /publish, "post all our apps", "post it everywhere", "cross-platform", "promote the new version", "refresh the old posts", or after an app goes live or gets renamed. One channel only: /x, /producthunt, /reddit. App Store state and reviews: /distribution.
+---
+
+# /publish [app ...]
+
+No app named = every live App Store app. Each channel's rules are in its own skill; read `/x`, `/producthunt` and `/reddit` before touching that channel.
+
+## 1. Truth
+- Live apps: `asc apps list`, then `https://itunes.apple.com/lookup?country=ca&id=<ids>`. No result means not live, so don't post it.
+- The lookup has the current name, description and screenshots. Its price can lag, so use `asc pricing current --app ID`.
+- Old drafts (`launch/x.md`, `launch/reddit/`) are often out of date. Check every claim against the store.
+
+## 2. What's missing or stale
+- X: `safari.py list`. Product Hunt: `/my/products`, then `ph_audit.py`. Reddit: `/user/<name>/submitted.json`.
+- Stale = old name, old price, dead link, a feature that's gone, or no picture.
+
+## 3. Cards and copy
+- `cards.py` here renders one 1600x900 card per app (icon, name, one line, real screenshots) with headless Chrome: `~/.local/share/xpost-venv/bin/python cards.py [app ...]`. The table in it holds each app's line, tweet, colour and screenshots. Screenshots, cards and `tweets.json` live in `~/.local/share/x-post/`.
+- **Look at every card before posting.** Seen on 2026-12-18: Patois shots said "Lexly", Kernel's site preview said "Bookrank", Cyllene's showed a list of rejections. Leave out screens with money or health numbers.
+- Short and plain, website link, no prices.
+
+## 4. Post
+1. **X**: new post with its card, then back up and delete the stale one.
+2. **Product Hunt**: fix stale pages. Launch only what isn't there; the earliest slot is tomorrow.
+3. **Reddit**: one post. Several apps means one roundup, never one post each.
+
+Work in **one Safari window with tabs**, headless where possible. Run X, Product Hunt and Reddit in separate tabs; they don't get in each other's way, but X needs to be the front tab.
+
+## 5. Check and report
+- Open each new link, check the picture is there, and check Reddit didn't remove the post.
+- Write `Post: <url> (date)` into each app's launch files, commit and push.
+- Report in one or two lines: what's up on each channel, what's left and why.
+
+## Rules
+- Posting needs Joshua's ask in this chat. "Do all of them" covers the whole run.
+- If he changes the format mid-run, stop the job first, then redo what already went out.
+- Deleting: only posts he called stale, always backed up first.

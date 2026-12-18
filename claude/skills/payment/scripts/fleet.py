@@ -4,7 +4,7 @@ import functools, json, re, subprocess, sys
 from pathlib import Path
 
 CODE = next(p for p in (Path.home() / "Documents/Josh/Code", Path.home() / "Documents/Code") if p.is_dir())
-EXEMPT = {"Temida", "Sighting", "Elah", "Blackcomb", "Plaintxt", "Doorstock", "Flamingo", "Talli", "Scrounger", "Coda", "Quotestreak"}
+EXEMPT = {"Temida", "Sighting", "Elah", "Blackcomb", "Plaintxt", "Doorstock", "Flamingo Map", "Talli", "Scrounger", "Coda", "Quotestreak"}
 # App Store name -> repo, in Joshua's order, then best candidates first. Anything new on the account prints as "no repo mapped".
 REPOS = {"Epiphany": "epiphany", "Patois": "patois", "Machaon": "machaon", "Talli": "talli", "Thinkpond": "melete",
          "Kernel": "kernel", "Notate": "echo", "Flamingo Map": "flamingo", "Nimble Answers": "nimble", "Mailbag": "mailbag", "Bugles": "bugle",

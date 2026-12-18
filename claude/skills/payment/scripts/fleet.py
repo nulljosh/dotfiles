@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Which App Store apps have the free + 3-day trial + Pro setup. Read-only."""
-import json, os, re, subprocess, sys
+import functools, json, re, subprocess, sys
 from pathlib import Path
 
 CODE = next(p for p in (Path.home() / "Documents/Josh/Code", Path.home() / "Documents/Code") if p.is_dir())
@@ -11,7 +11,6 @@ REPOS = {"Epiphany": "epiphany", "Patois": "patois", "Machaon": "machaon", "Tall
          "Eponym": "eponym", "Cyllene": "cyllene", "Keyrate": "keyrate", "Davey Design": "icelus", "Cartons": "cartons",
          "Scrounger": "scrounger", "Airwell": "airwell", "Quotestreak": "coda", "Co-Stanza": "costanza", "Conics": "pan",
          "Tocks": "tocks", "Gastown": "gastown", "Hamurapi": "hamurapi", "Atlin": "atlin", "Toroid": "toroid", "Stormy": None}
-SKIP = {".git", "node_modules", "build", "dist", "worktrees", ".wrangler", "DerivedData", "public"}
 OK_STATES = {"READY_TO_SUBMIT", "WAITING_FOR_REVIEW", "IN_REVIEW", "APPROVED"}
 
 
@@ -37,24 +36,31 @@ def store_side(app_id):
     return all(ok for ok, _ in notes), "; ".join(n for _, n in notes)
 
 
+def git(repo, *args):
+    return subprocess.run(["git", "-C", str(CODE / repo), *args], capture_output=True, text=True, timeout=60).stdout
+
+
 def code_side(repo):
-    """-> (StoreKit subscription code?, web trial days or None)"""
-    kit, trial = False, None
-    for root, dirs, files in os.walk(CODE / repo):
-        dirs[:] = [d for d in dirs if d not in SKIP]
-        for f in files:
-            if not f.endswith((".swift", ".js", ".ts", ".py", ".mjs")) or ".test." in f:
-                continue
-            try:
-                text = Path(root, f).read_text(errors="ignore")
-            except OSError:
-                continue
-            if f.endswith(".swift"):
-                kit |= "Transaction.currentEntitlements" in text and ".pro.monthly" in text
-            elif "trial_period_days" in text:
-                m = re.search(r"TRIAL_DAYS\s*=\s*(\d+)", text) or re.search(r"trial_period_days\W+(\d+)", text)
-                trial = int(m.group(1)) if m else trial
-    return kit, trial
+    """-> (StoreKit subscription code?, web trial days or None), from GitHub's main: the copy on disk can be old."""
+    git(repo, "fetch", "-q", "origin")
+    kit = bool(git(repo, "grep", "-l", "--all-match", "-e", "Transaction.currentEntitlements", "-e", r"\.pro\.monthly", "origin/HEAD", "--", "*.swift").strip())
+    if repo in shared_billing():
+        return kit, shared_billing()[repo]
+    for hit in git(repo, "grep", "-l", "trial_period_days", "origin/HEAD", "--", "*.js", "*.ts", "*.mjs", "*.py", ":!*test*").split():
+        text = git(repo, "show", hit)
+        m = re.search(r"TRIAL_DAYS\s*=\s*(\d+)", text) or re.search(r"trial_period_days\W+(\d+)", text)
+        if m:
+            return kit, int(m.group(1))
+    return kit, None
+
+
+@functools.cache
+def shared_billing():
+    """Apps sold through Epiphany's Worker -> trial days."""
+    git("epiphany", "fetch", "-q", "origin")
+    text = git("epiphany", "show", "origin/HEAD:server/api/billing.js")
+    days = int(re.search(r"TRIAL_DAYS\s*=\s*(\d+)", text).group(1))
+    return {app: days for app in re.findall(r"^  (\w+): \{ name:", text, re.M)}
 
 
 def main():

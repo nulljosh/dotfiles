@@ -25,8 +25,12 @@ def fx_to_cad(cur, cache={}):
         try:
             obs = json.load(urllib.request.urlopen(url, timeout=10))["observations"][0]
             cache[cur] = float(obs[f"FX{cur}CAD"]["v"])
-        except Exception:
-            cache[cur] = None
+        except Exception:  # the Bank of Canada lists about 25 currencies; this one has the rest
+            try:
+                req = urllib.request.Request("https://open.er-api.com/v6/latest/CAD", headers={"User-Agent": "curl/8"})
+                cache[cur] = 1 / json.load(urllib.request.urlopen(req, timeout=10))["rates"][cur]
+            except Exception:
+                cache[cur] = None
     return cache[cur]
 
 def main(argv):

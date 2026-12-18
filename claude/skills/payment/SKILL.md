@@ -39,15 +39,19 @@ An app with no web accounts gets StoreKit only. Do not invent a backend for it.
 6. **Verify.** Below. Not done until it passes.
 7. **Record.** Update the app's row in `labs/GTM.md`. **Never submit an app without Joshua's yes for that app**, and at most one a week across the fleet (why: `labs/GTM.md`). Until then stop at built, tested and products ready.
 
-## Verify with a real payment (web)
+## Verify on the web (no card)
 
-A trial checkout is $0, which never proves a card works. So every web checkout takes `trial: false`, reached at `/?pro=1&pay=now`: same page, same price, charged today. No Stripe key is needed on this Mac (making one sets off Stripe's email check, which only works in the browser that asked).
+Joshua asked for tests instead of paying each time (2026-12-18). Both must pass:
 
-1. **Probe the webhook.** A forged signature must get 400:
-   `curl -s -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' -H 'stripe-signature: t=1,v1=bad' -d '{}' https://<site>/api/stripe-webhook`
-2. **Send Joshua the link**, `https://<site>/?pro=1&pay=now`. It works on his phone with Apple Pay. He pays; never enter a card. He uses an ordinary account: his own has Pro already.
-3. **Check both ends.** Stripe dashboard (signed in, in Safari): payment succeeded, subscription active, webhook event delivered. The app: that account shows Pro.
-4. **Undo, after he has seen it work.** Refund the payment and cancel the subscription in the dashboard, then confirm Pro is gone. Stripe keeps its fee.
+1. **The whole purchase, on the real code.** `node test/pay.mjs` in `jaybulb-api` signs up, checks out, pays, unlocks, refunds and locks every app in `billing.js`, both plans, against a stand-in for Stripe. A new app is covered the moment it has its line in both files.
+2. **The live site, up to the card form.** `uv run --with playwright python3 ~/.claude/skills/payment/scripts/pay_live.py <app>` opens the real Stripe page with an ordinary account (`~/.config/payment-test.json`) and checks the price, what is due today and the free days. Stripe shows Canadian dollars here: CA$2.98 for US$1.99.
+
+Also probe the webhook; a forged signature must get 400:
+`curl -s -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' -H 'stripe-signature: t=1,v1=bad' -d '{}' https://epiphany.jaybulb.com/api/stripe-webhook`
+
+A real charge is only needed when the shared billing itself changes, or for an app with its own Stripe code. Real charges passed on Epiphany and Patois on 2026-12-18. If one is needed, send Joshua `https://<site>/?pay=now`; he pays, never enter a card, never take his card number. Check it, refund it, cancel it.
+
+`before` in `pro.js` is the moment Pro went live, never a later date: accounts that count as early can't pay.
 
 ## Verify in the app (StoreKit)
 
@@ -55,6 +59,6 @@ Sandbox or TestFlight purchase: no real money, same code. Check: trial offered, 
 
 ## Under /loop
 
-One app per turn. End the loop when every app in `fleet.py` is `ready`, or when only Joshua-only items are left (a test payment, a submission slot); list those once. An app waiting only on him does not block the next one.
+One app per turn. End the loop when every app in `fleet.py` is `ready`, or when only Joshua-only items are left (a submission slot); list those once. An app waiting only on him does not block the next one.
 
 Deeper Stripe reference: `stripe-payments`.

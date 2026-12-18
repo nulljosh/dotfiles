@@ -66,3 +66,12 @@ Sandbox or TestFlight purchase: no real money, same code. Check: trial offered, 
 One app per turn. End the loop when every app in `fleet.py` is `ready`, or when only Joshua-only items are left (a submission slot); list those once. An app waiting only on him does not block the next one.
 
 Deeper Stripe reference: `stripe-payments`.
+
+## Gotchas from the 18-app run (2026-12-18)
+
+- Branch `<repo>-pro`. When its run passes: `scripts/getpic.sh <repo> <run id>`, look at the picture, then `scripts/ship.sh <repo> <pr> <yearly id> <monthly id>`.
+- `a || (await b)` does not compile: use `if !a { guard await b else { return } }`. Xcode 15 here accepts it, GitHub does not.
+- If `plans.sh` reports fewer trials than the other plan, Apple timed out on one country. Compare the two lists and add it alone (`--territory XKS` for Kosovo).
+- The review note must say where Get Pro really is. Write it after the button is placed, or fix it with `asc subscriptions update --review-note`.
+- Pages sites: `wrangler pages deploy --branch=main`. From a detached worktree it otherwise goes to a preview address and looks like it worked.
+- Taking an old purchase off sale: `asc api POST /v1/inAppPurchaseAvailabilities --confirm` with an empty country list; save the old list first.

@@ -38,8 +38,10 @@ final class ProStore: ObservableObject {
     /// The last answer, for code that can't wait for the main actor.
     nonisolated static var lastKnown: Bool { UserDefaults.standard.bool(forKey: "pro.last") }
 
-    /// A Mac copy from GitHub, Homebrew or Xcode has no App Store to buy from, so everything in it is on.
+    /// A Mac copy from GitHub, Homebrew or Xcode has no App Store to buy from, so everything in it is on. So is
+    /// everything before iOS 17 and macOS 14, where Apple's plans screen does not exist.
     static let canSell: Bool = {
+        guard #available(iOS 17, macOS 14, *) else { return false }
         #if os(macOS)
         return Bundle.main.appStoreReceiptURL.map { FileManager.default.fileExists(atPath: $0.path) } ?? false
         #else
@@ -84,6 +86,7 @@ final class ProStore: ObservableObject {
 }
 
 /// Apple draws the plans, the trial line, Restore and the terms.
+@available(iOS 17, macOS 14, *)
 struct ProPlansView: View {
     @ObservedObject var pro = ProStore.shared
     @Environment(\.dismiss) private var dismiss
@@ -143,8 +146,15 @@ struct ProRow: View {
         } else {
             Button("Get \(pro.plan.name)") { showingPlans = true }
                 .accessibilityIdentifier("get-pro")
-                .sheet(isPresented: $showingPlans) { ProPlansView() }   // on the button: on a Section it closes itself
+                .proPlans($showingPlans)   // on the button: on a Section it closes itself
         }
+    }
+}
+
+extension View {
+    /// The plans as a sheet.
+    func proPlans(_ shown: Binding<Bool>) -> some View {
+        sheet(isPresented: shown) { if #available(iOS 17, macOS 14, *) { ProPlansView() } }
     }
 }
 

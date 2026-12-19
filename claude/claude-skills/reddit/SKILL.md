@@ -26,6 +26,7 @@ In a background tab: `fetch('/user/<name>/about.json').then(r=>r.json())` → ka
 - "No reply" with a missing fact: look it up in the app's code, write the reply into the drafts file, then post it.
 - Anything about price or money: ask Joshua or check the live store first, never old notes, and show him the text before posting (2026-12-19: a reply wrongly said most apps are free).
 - Nothing to say back: upvote with `/api/vote` (`id`, `dir=1`, `uh`). Fix a posted reply with `/api/editusertext`, `thing_id=t1_<id>`.
+- bot.py reads only the inbox, so it misses questions asked under another commenter. Also read the full thread (`/comments/<id>.json`). Safari needs a window open first.
 - Needs Safari signed in to old.reddit.com. Run by hand, never on a schedule.
 
 ## Post

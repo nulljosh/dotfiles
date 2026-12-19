@@ -34,6 +34,9 @@ REN.update({
 'doorstock':dict(name='Doorstock',tagline='Offline inventory and job tracking for garage door techs',site='https://doorstock.jaybulb.com',desc='Doorstock tracks parts, low-stock alerts and jobs from lead to paid for garage door installers and small trade contractors. No account, no sign-in, no network requests. Everything stays on your device.',logo=None),
 })
 REN['plaintxt-2']=dict(name='Plain',tagline='A text editor. Open a file, type, save.',site='https://plain.jaybulb.com',desc="Open a file, type, save. That's the whole app. Plain reads and writes text, Markdown and code files in place, with line, word and character counts and light syntax colouring. No account, no tracking.",logo=None)
+REN['joshua-tree']=dict(name='Joshua Tree',tagline='A whole computer built from scratch, now on a Raspberry Pi',site='https://joshuatree.jaybulb.com',desc="An operating system written from the boot code up: its own kernel, desktop and apps, with no Linux underneath. Boot it in a browser tab or flash it onto a Raspberry Pi 4, and talk to Samantha, the assistant built in. Open source.",logo=None)
+REN['turing-3']=dict(name='Turing',tagline='Samantha, a small private AI that lives on your Mac',site='https://turing.jaybulb.com',desc="Samantha is a small, private AI that runs on your Mac. She opens apps, sets reminders, finds files and reads your notes. Anything that writes, sends or deletes waits for your yes. Open source.",logo=None)
+PRICING.update({'joshua-tree':'free','turing-3':'free'})
 PRICING.update({'co-stanza':'free','keyrate':'free','elah':'free','temida':'free','mailbag':'free'})
 def set_logo(url):
     r=ph.js("(function(){var bs=[...document.querySelectorAll('button')].filter(b=>b.innerText.trim()=='Paste a URL');bs[0].click();return 'c'})()",5)

@@ -61,6 +61,13 @@ Run `assets/PaywallTests.swift`, a UI test that buys in the real app from the ap
 
 Sandbox or TestFlight purchase: no real money, same code. Check: trial offered, buy unlocks, relaunch keeps it, restore works, expiry locks, an old build's user stays unlocked. A real App Store buy is only possible once the version is live, so do that then and note it as pending until it is done.
 
+## Get a version ready for Apple
+
+1. `scripts/store-ready.py <app>` lists what would get the draft rejected: no Terms link, no word about Pro, old review notes, no demo account. Fix the store text in the repo too. A demo account from before Pro existed has Pro free, so the reviewer never sees the plans: make a new one.
+2. Copy `assets/store.yml` to `.github/workflows/`, set its env lines (`folder|scheme`), push to the branch `store`. GitHub builds iPhone and Mac unsigned.
+3. `gh run download <run> -n store -D <in>`, then `scripts/store-sign.py <in> <out>` signs both on this Mac. It makes missing profiles itself. It doesn't upload or submit.
+4. Upload with `asc builds upload`, attach, submit. One app a week.
+
 ## Under /loop
 
 One app per turn. End the loop when every app in `fleet.py` is `ready`, or when only Joshua-only items are left (a submission slot); list those once. An app waiting only on him does not block the next one.
@@ -79,3 +86,5 @@ Deeper Stripe reference: `stripe-payments`.
 - Open-Meteo's free service does not allow apps with subscriptions. Use MET Norway (send a User-Agent that names the app).
 - Look for a tint on whatever screen holds Get Pro. The sheet inherits it: Gastown's white title-screen tint made the links and the buy button white on white. Open the plans from outside the tinted part, with the app's own `.tint`.
 - On a screen with a running scene (SpriteKit), taps time out in CI. Stop the scene under `-calm` and tap by position from `app.snapshot()` (copy `gastown/UITests/PaywallTests.swift`).
+- A UI test reads every SpriteKit node on screen, hidden or not, so a tile map behind the menu makes each look take a minute (Gastown). Leave the scene out when the test launches the app. `.accessibilityHidden` does not help.
+- A Mac app with an export button needs `files.user-selected.read-write`; with `read-only` the save panel never opens (Echo).

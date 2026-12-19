@@ -51,7 +51,7 @@ def fix(slug):
             if v is None: continue  # keep current text
             ph.setval(sel,v)
     p=PRICING.get(slug)
-    if p: ph.js("document.querySelector('input[name=pricingType][value=%s]').click();1"%p)
+    if p: ph.js("(function(){var r=document.querySelector('input[name=pricingType][value=%s]');if(!r.checked)r.click();return 1})()"%p)  # re-clicking a set price blanks it
     lg=None
     if slug in REN and REN[slug]['logo']: lg=set_logo(REN[slug]['logo']); time.sleep(3)
     ph.js("[...document.querySelectorAll('button')].find(b=>/Save changes/.test(b.innerText)).click();1"); time.sleep(4)

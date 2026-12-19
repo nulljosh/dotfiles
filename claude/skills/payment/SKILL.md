@@ -77,3 +77,5 @@ Deeper Stripe reference: `stripe-payments`.
 - Taking an old purchase off sale: `asc api POST /v1/inAppPurchaseAvailabilities --confirm` with an empty country list; save the old list first.
 - An app with accounts needs a demo account in App Store Connect before it is submitted, even when a sample works signed out. Kernel 20.2.0 was rejected (2.1a) because the reviewer met an error at sign-in and had no login to fall back on. Map Apple's sign-in errors to plain words too.
 - Open-Meteo's free service does not allow apps with subscriptions. Use MET Norway (send a User-Agent that names the app).
+- Look for a tint on whatever screen holds Get Pro. The sheet inherits it: Gastown's white title-screen tint made the links and the buy button white on white. Open the plans from outside the tinted part, with the app's own `.tint`.
+- On a screen with a running scene (SpriteKit), taps time out in CI. Stop the scene under `-calm` and tap by position from `app.snapshot()` (copy `gastown/UITests/PaywallTests.swift`).

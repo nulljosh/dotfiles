@@ -36,7 +36,7 @@ All 32 live App Store apps are on Product Hunt, so the usual job is fixing pages
 1. `ph_audit.py <slug>...` (launch skill) reads each edit page. It only reads, and it works in a background tab.
 2. Compare name, text and price with the App Store (`itunes.apple.com/lookup?id=`) and the live site. Look for old names, "no subscription", "$0.99 once" and a blank price.
 3. Put the fixes in `REN` and `PRICING` in `ph_fix.py`, run it, then **read every page back**. A save can leave the price blank.
-- A logo save blanks the price too (Joshua Tree, 2026-12-18): do text and logo first, the price last, then read back.
+- Clicking a price that is already selected blanks it on save (Joshua Tree and Turing, 2026-12-18). `ph_fix.py` now clicks only when it differs. Read back anyway.
 - Joshua Tree (`joshua-tree`) and Turing (`turing-3`) are on here as well, though not on the App Store.
 - Leave prices out of the text. One tab in his one window, never a new window.
 

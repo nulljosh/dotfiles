@@ -88,3 +88,5 @@ Deeper Stripe reference: `stripe-payments`.
 - On a screen with a running scene (SpriteKit), taps time out in CI. Stop the scene under `-calm` and tap by position from `app.snapshot()` (copy `gastown/UITests/PaywallTests.swift`).
 - A UI test reads every SpriteKit node on screen, hidden or not, so a tile map behind the menu makes each look take a minute (Gastown). Leave the scene out when the test launches the app. `.accessibilityHidden` does not help.
 - A Mac app with an export button needs `files.user-selected.read-write`; with `read-only` the save panel never opens (Echo).
+- Apple asks new apps for a screen recording that starts at launch and shows the paid part. Film it on GitHub's Mac: copy `stormy/ios/UITests/TourTests.swift` and `record.yml`. A simulator film has passed. Cut it with ffmpeg's `trim` filter (`-ss` skips the launch), then `asc review attachments-upload`. Start the tour with no saved data: Stormy's purchase tests passed with cities handed in while searching for one was broken.
+- SwiftUI: an untagged search result inside `List(selection:)` clears the pick when the search closes. Use a binding that ignores nil.

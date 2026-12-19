@@ -24,6 +24,8 @@ In a background tab: `fetch('/user/<name>/about.json').then(r=>r.json())` → ka
 - Check each draft against his earlier replies in the thread and the app's code. If an earlier reply was wrong, say so in the new one (2026-12-18: jmux and node_modules).
 - To show him a reply, open its thread on old.reddit.com (`<post link><comment id>/?context=3`), not GitHub.
 - "No reply" with a missing fact: look it up in the app's code, write the reply into the drafts file, then post it.
+- Anything about price or money: ask Joshua or check the live store first, never old notes, and show him the text before posting (2026-12-19: a reply wrongly said most apps are free).
+- Nothing to say back: upvote with `/api/vote` (`id`, `dir=1`, `uh`). Fix a posted reply with `/api/editusertext`, `thing_id=t1_<id>`.
 - Needs Safari signed in to old.reddit.com. Run by hand, never on a schedule.
 
 ## Post

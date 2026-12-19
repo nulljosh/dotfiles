@@ -22,4 +22,5 @@ for d in json.load(sys.stdin)['data']: print(d['id'], d['attributes']['productId
   asc subscriptions offers introductory create --subscription-id $id --all-territories --offer-duration THREE_DAYS --offer-mode FREE_TRIAL --number-of-periods 1 --output json >/tmp/plans.out 2>/tmp/plans.err || tail -2 /tmp/plans.err
   n=$(asc subscriptions offers introductory list --subscription-id $id --paginate --output json 2>/dev/null | grep -o '"duration":"THREE_DAYS"' | wc -l | tr -d ' ')
   echo "group $group  $product  $id  $state  trial in $n territories"
+  [ "$n" -ge 174 ] || ${0:A:h}/fill-trials.sh $id   # Apple timed out part way
 done

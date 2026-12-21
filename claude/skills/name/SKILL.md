@@ -9,7 +9,7 @@ description: Find an A+ name for a project, using Joshua's own repo names as the
 `ls ~/Documents/Josh/Code` and the first README line of each repo. The names that stuck:
 - A real place with a story: blackcomb (mountain above Whistler), gastown, elah (valley of David and Goliath), joshuatree.
 - A real person or pop-culture name: turing, costanza, duke.
-- One concrete word with a double meaning: tripwire, kernel, bugle, mailbag, cartons, tocks, scrounger, sighting.
+- One concrete word with a double meaning: kernel, bugle, mailbag, cartons, tocks, scrounger, sighting.
 The ones that got renamed away were descriptive fused compounds (Healstack, Curbfind, Litigate, Clear Clock).
 That is the pattern a new name must follow. Skip Greek and Roman gods ([[feedback-no-greek-gods]]).
 

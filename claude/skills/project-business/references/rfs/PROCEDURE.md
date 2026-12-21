@@ -5,7 +5,7 @@ description: Pull YC's current Requests for Startups through sparkjar's connecto
 
 # /rfs
 
-`/rfs` ranks. `/rfs build` ranks and then builds #1 the tripwire way.
+`/rfs` ranks. `/rfs build` ranks and then builds #1 the Trippy way.
 
 ## 1. Fetch
 
@@ -35,7 +35,7 @@ Reply TLDR-first (feedback: tldr-default). Follow-up "shorter?" means one senten
 
 ## 3. Build (only on `/rfs build` or when asked)
 
-Precedent: tripwire (2026-09-01). Recipe:
+Precedent: Trippy, then called Tripwire (2026-09-01). Recipe:
 
 1. Name it (check `gh api repos/nulljosh/<name>` is 404). One word.
 2. `~/Documents/Code/<name>`: one `worker.js`, `wrangler.toml`, `test.js` (one assert-based

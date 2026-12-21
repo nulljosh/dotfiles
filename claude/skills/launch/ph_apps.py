@@ -104,7 +104,7 @@ for _a,(_repo,_cats) in _WEB.items():
       cats=_cats,tags=[t.strip() for t in _top][:3],pricing='free',comment=kit(_a,'First comment (maker story):'),date='')
 
 # 2026-11-26: big projects, own repos. Logos for joshemon and mirage rendered from icon.svg.
-for _a,_cats in {'duke':['Games','Artificial Intelligence'],'joshemon':['Games','Retro'],'mirage':['Games','Indie Games'],'tripwire':['Developer Tools','GitHub']}.items():
+for _a,_cats in {'duke':['Games','Artificial Intelligence'],'joshemon':['Games','Retro'],'mirage':['Games','Indie Games'],'trippy':['Developer Tools','GitHub']}.items():
     _top=kit(_a,'Topics (3):').replace('\n',' ').split(',')
     APPS[_a]=dict(name=kit(_a,'Name (<=40 chars):'),tagline=kit(_a,'Tagline (<=60 chars):'),desc=kit(_a,'Description (<=260 chars):'),
       url='https://%s.jaybulb.com/?ref=ph'%_a,github='https://github.com/nulljosh/'+_a,

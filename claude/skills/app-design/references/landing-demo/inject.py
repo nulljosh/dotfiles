@@ -12,7 +12,7 @@ APPS=[
  ('Keyrate','keyrate/index.html','/app', ''),
  ('Quotestreak','quotestreak/index.html','/play.html', ''),
  ('Seamark','seamark/public/index.html','', '.hero'),
- ('Tripwire','tripwire/web/index.html','', '.hero'),
+ ('Trippy','trippy/web/index.html','', '.hero'),
  ('Voxprint','voxprint/docs/index.html','app.html', ''),
  ('Wordroot','wordroot/landing/index.html','/app', ''),
  ('Curvely','curvely/landing/index.html','/app', ''),

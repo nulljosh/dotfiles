@@ -27,5 +27,5 @@ def one(slug,path):
     ph.nav('https://www.producthunt.com/products/%s/edit'%slug); got=ready(slug)
     print('OK  ' if got==new else 'CHECK',slug,got,flush=True)
 if __name__=='__main__':
-    if not ph.js('1'): tab('https://www.producthunt.com/my/products')
+    if ph.js('1') in (None,'','NO PH TAB'): tab('https://www.producthunt.com/my/products')
     for a in sys.argv[1:]: one(*a.split('=',1))

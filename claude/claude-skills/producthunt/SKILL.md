@@ -48,3 +48,7 @@ All 32 live App Store apps are on Product Hunt, so the usual job is fixing pages
 - Background Safari tabs almost stop their timers. Drive each step with its own osascript call instead of one long loop in the page.
 - On the post, Save media, then Save changes. The media panel can stay on screen after it has saved; the header says "Changes saved". Never touch Delete launch.
 - Pricing showed blank after a save: click Free again and save once more.
+- Whole refresh in two commands (Talli, 2026-12-22), run from `dotfiles/claude/skills/launch`: `ph_logo.py <slug>=<512.png>` then `ph_gallery.py <slug> 1.png 2.png ...` for the product, and `ph_gallery.py --launch <launch slug> <logo.png> 1.png 2.png ...` for the launch post. The launch slug is in `/products/<slug>/launches/<launch slug>` and can differ (talli-2 has talli-3).
+- Never press "Paste a URL" in a background tab: it opens a prompt that blocks the page. Close that tab and open a new one.
+- On the launch post the tagline is `input[name=tagline]`, the description a textarea. The page title lags behind a save for a while.
+- The first comment goes stale too: open its menu, press Edit comment, select all, wait a second, then paste.

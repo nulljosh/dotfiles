@@ -55,6 +55,7 @@ No word given: work it out from the request and the repo. Read only the file the
 - Reference implementation: wordroot (`brand/BRAND.md`, `brand/tokens.css`, `web/index.html`).
 
 ## Landing pages
+- Show an app with real screenshots (GitHub artifact `shots`), never a drawn phone or window standing in for a screenshot.
 - "Like jmux" or "build the app into the site" means the working app window is the whole page: no headline above it, no art behind it, with the pitch, download and FAQ inside the window. Copy jmux's structure.
 - Otherwise follow `references/apple-com.md`. Copy the system, not Apple's assets.
 

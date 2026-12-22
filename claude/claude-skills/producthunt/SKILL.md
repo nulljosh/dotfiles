@@ -52,3 +52,4 @@ All 32 live App Store apps are on Product Hunt, so the usual job is fixing pages
 - Never press "Paste a URL" in a background tab: it opens a prompt that blocks the page. Close that tab and open a new one.
 - On the launch post the tagline is `input[name=tagline]`, the description a textarea. The page title lags behind a save for a while.
 - The first comment goes stale too: open its menu, press Edit comment, select all, wait a second, then paste.
+- No headless editing (2026-12-22): curl gets a 403 and the API can't write. Joshua doesn't want to see it, so open one window, minimize it at once, do every change in one batch, read it back, close it and say what was saved. The page's GitHub link is `input[name=githubUrl]`; `ph_fix.py` doesn't set it. `/posts/<slug>/edit` can answer 403 (Talli): then only the product page can be changed.

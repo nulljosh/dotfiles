@@ -24,12 +24,13 @@ def swap(slug):
     ph.js("document.querySelector('[data-test=product-edit-submit]').click();1"); time.sleep(5)
     ph.nav('https://www.producthunt.com/products/%s/edit'%slug); time.sleep(6)
     print(slug,'before',before,'after add',after,'kept',final,'saved',n(),ph.js("[...document.querySelectorAll('[data-test^=gallery-media-] img')].map(i=>i.src.split('?')[0].slice(-12)).join(',')"),flush=True)
-def add(path):
+def add(path,many=True):
     """Through the page's own file field. "Paste a URL" opens a prompt that blocks the tab when it is in the background."""
     import base64
     was=n(); b=base64.b64encode(open(path,'rb').read()).decode()
     for i in range(0,len(b),60000): ph.js("window.__b=%s'%s';1"%('' if i==0 else 'window.__b+',b[i:i+60000]))
-    ph.js("(function(){var s=atob(window.__b),u=new Uint8Array(s.length);for(var k=0;k<s.length;k++)u[k]=s.charCodeAt(k);var i=[...document.querySelectorAll('input[type=file]')].find(x=>x.multiple),d=new DataTransfer();d.items.add(new File([u],%s,{type:'image/png'}));i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}));return 1})()"%json.dumps(os.path.basename(path)))
+    ph.js("(function(){var s=atob(window.__b),u=new Uint8Array(s.length);for(var k=0;k<s.length;k++)u[k]=s.charCodeAt(k);var i=[...document.querySelectorAll('input[type=file]')].find(x=>x.multiple==%s),d=new DataTransfer();d.items.add(new File([u],%s,{type:'image/png'}));i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}));return 1})()"%('true' if many else 'false',json.dumps(os.path.basename(path))))
+    if not many: time.sleep(10); return True
     for _ in range(25):
         time.sleep(1)
         if n()>was: return True
@@ -44,8 +45,22 @@ def several(slug,paths):
     ph.js("document.querySelector('[data-test=product-edit-submit]').click();1"); time.sleep(5)
     ph.nav('https://www.producthunt.com/products/%s/edit'%slug); time.sleep(4)
     print(slug,'had',before,'now',n(),flush=True)
+def launch(slug,logo,paths):
+    """The launch post keeps its own logo and gallery. slug is the one in /products/<product>/launches/<slug>."""
+    page='https://www.producthunt.com/posts/%s/edit'%slug
+    ph.nav(page); time.sleep(4)
+    ph.js("[...document.querySelectorAll('button')].find(b=>b.getAttribute('aria-label')=='Edit gallery').click();1"); time.sleep(4)
+    before=n(); add(logo,many=False)
+    for f in paths:
+        if not add(f): print(slug,'ADD FAILED',f,'nothing saved'); return
+    for _ in range(before): ph.js("document.querySelector('[data-test=gallery-media-remove]').click();1"); time.sleep(1)
+    print(' save media',ph.click('Save media')); time.sleep(5)
+    ph.js("document.querySelector('[data-test=record-editor-save]').click();1"); time.sleep(5)
+    print(slug,'had',before,'|',ph.js("(document.body.innerText.match(/Changes saved|No changes/)||['not saved'])[0]"))
 if __name__=='__main__':
     # ph_gallery.py <slug>... for the pictures in G, or ph_gallery.py <slug> <1.png> <2.png>... for a whole gallery
-    if len(sys.argv)>2 and sys.argv[2].endswith('.png'): several(sys.argv[1],sys.argv[2:])
+    # or ph_gallery.py --launch <launch slug> <logo.png> <1.png>...
+    if sys.argv[1]=='--launch': launch(sys.argv[2],sys.argv[3],sys.argv[4:])
+    elif len(sys.argv)>2 and sys.argv[2].endswith('.png'): several(sys.argv[1],sys.argv[2:])
     else:
         for s in sys.argv[1:]: swap(s)

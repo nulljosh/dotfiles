@@ -5,7 +5,7 @@ description: Make a SwiftUI app easy to use and accessible - Dynamic Type, Voice
 
 # /ux
 
-The full rules, audit table and app order live in `~/Documents/Code/notes/notes/ios-ux-guide.md`. Read it first and tick the app off there when it's done.
+The full rules, audit table and app order live in `~/Documents/Code/notes/notes/ios-ux-guide.md` (shared iMac: `~/Documents/Josh/Code/notes/notes/ios-ux-guide.md`). Read it first and tick the app off there when it's done.
 
 ## 1. Audit the app
 ```bash

@@ -99,7 +99,7 @@ Former names select a mode inside the new owner. Use the new skill name for expl
 | repo-docs | architecture-svg, claude-md-refresh, docs-sweep, changelog-generator, roadmap-prune, wiki-refresh, project-sync |
 | code-maintenance | lint, fleet-beautify, cheap-fix, cleanup-repo, complexity-audit, improve, profiling |
 | fleet-health | progress, feature-audit, domain-audit, platform-parity-check, fleet-audit |
-| app-design | swiftui-design, vibe, vibe-sync, mobbin, icon, icon-audit, icon-creator, logo-refresh, landing-demo |
+| app-design | swiftui-design, vibe, vibe-sync, icon, icon-audit, icon-creator, logo-refresh, landing-demo |
 | homeroom-workflows | homeroom, lec-dogfood, lec-qa, lec-quiz, lec-review, pwnlingo-import |
 | project-business | money, pitch, hype-pitch, rfs |
 | pull-requests | pr-investigate, pr-bang |

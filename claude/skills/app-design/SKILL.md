@@ -14,7 +14,6 @@ Repository AGENTS.md and current user instructions take precedence over historic
 | `swiftui-design` | [Procedure](references/swiftui-design/PROCEDURE.md) |
 | `vibe` | [Procedure](references/vibe/PROCEDURE.md) |
 | `vibe-sync` | [Procedure](references/vibe-sync/PROCEDURE.md) |
-| `mobbin` | [Procedure](references/mobbin/PROCEDURE.md) |
 | `icon` | [Procedure](references/icon/PROCEDURE.md) |
 | `icon-audit` | [Procedure](references/icon-audit/PROCEDURE.md) |
 | `icon-creator` | [Procedure](references/icon-creator/PROCEDURE.md) |

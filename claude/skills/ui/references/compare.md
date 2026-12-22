@@ -9,7 +9,7 @@ Mobbin needs an account and Joshua's login is his step, so do not try it. App St
 python3 ~/.claude/skills/ui/fetch.py <scratchpad>/comp "App One" "App Two" ...
 ```
 
-Pick 8 to 12 apps: the direct rivals, the category leader, and one or two indie favourites known for design (for a news reader: Ground News, Particle, SmartNews, Yahoo News, Flipboard, Feedly, Inoreader, Reeder, NetNewsWire, Unread; for podcasts: Pocket Casts, Overcast). If Joshua is logged in to Mobbin in Chrome, its flows are a bonus, not a requirement.
+Pick 8 to 12 apps: the direct rivals, the category leader, and one or two indie favourites known for design (for a news reader: Ground News, Particle, SmartNews, Yahoo News, Flipboard, Feedly, Inoreader, Reeder, NetNewsWire, Unread; for podcasts: Pocket Casts, Overcast). If Joshua is logged in to Mobbin in Chrome, its flows are a bonus, not a requirement. Mobbin's results page and `?query=` links ignore the search term: type in the search box and read the dropdown, don't press Enter.
 
 **Mac apps:** fetch.py asks for iPhone shots (`entity=software`), which returns games or iOS apps for Mac-only names. For macOS apps query `entity=macSoftware` (same iTunes Search API, `screenshotUrls`, swap the size to `/1200x0w.jpg`) and drop results whose `trackName` isn't the app you meant. Rivals that aren't on the store (cmux, Ghostty, Warp): take the screenshots from their README with `gh api repos/<o>/<r>/readme --jq .download_url`, then curl the `docs/assets` images.
 

@@ -25,4 +25,4 @@ zsh: quote `--include='*.swift'`, and don't pass a file list as `$files` (it won
 ## 3. Verify
 `xcodegen` then `xcodebuild -scheme <App> -destination 'generic/platform=iOS Simulator' build CODE_SIGNING_ALLOWED=NO`, and grep for `BUILD SUCCEEDED` (don't use `-quiet`, it hides the result). Rerun the audit and paste before and after numbers. Say what you did not check on screen, such as AX5 layouts and VoiceOver walks.
 
-Deeper single-topic audits: `xcode-integration:accessibility-dynamic-type-specialist`, `-voiceover-specialist`, `-sufficient-contrast-specialist`. Visual polish: `/ui`, `/apple`.
+Deeper single-topic audits: `xcode-integration:accessibility-dynamic-type-specialist`, `-voiceover-specialist`, `-sufficient-contrast-specialist`. Visual polish: `/ui`.

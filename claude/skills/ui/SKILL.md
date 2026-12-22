@@ -1,58 +1,68 @@
 ---
 name: ui
-description: UI pass for SwiftUI apps and their web twins, matched to the OS the app runs on. Liquid Glass on iOS/macOS 26, the right materials on older systems (Ventura, Sonoma, Sequoia, iOS 16 to 18), plus layout, spacing, type and constraint checks. Use for /ui, /liquid-glass, "glass pass", "UI pass", "make it look native", or when a UI uses glass or materials in the wrong places.
+description: The one UI skill, for SwiftUI apps, web apps and landing pages. Polishes screens until they look native and Apple-made (8 point grid, spacing, type, controls, Liquid Glass on iOS/macOS 26 and materials on older systems), builds apple.com-style landing and product pages, and compares an app with the best similar apps from their real App Store screens, listing the gaps and looping until it is A+. No Mobbin login needed. Replaces the old /apple, /mobbin and /liquid-glass. Use for /ui, "UI pass", "glass pass", "make it look native", "make it look like an Apple app", "polish the UI", "fix the spacing", "build a landing page", "scan mobbin", "compare with similar apps", "what are competitors doing", or a UI gap pass.
 ---
 
 # /ui
 
-Make every screen look native on the OS it is running on, then tighten layout until it holds up next to Apple's own apps.
+Make it look like it shipped from Cupertino. Reductive: take things away until what is left is obviously right. Every value comes from a constraint, never from the eye.
 
-## 0. Know the OS first
-- `sw_vers -productVersion` on the Mac doing QA, and the app's deployment targets in `project.yml`.
-- **iOS/macOS 26+:** Liquid Glass (section 2 below).
-- **macOS 11 to 15, iOS 15 to 18 (Ventura is macOS 13):** no glass. Use materials: `.regularMaterial`/`.thinMaterial` (SwiftUI), `NSVisualEffectView` (.headerView, .sidebar, .menu) on AppKit, vibrancy for secondary text. Standard toolbars, sidebars and sheets already look right; don't fake glass with blur stacks.
-- Glass code must compile on old toolchains: wrap `glassEffect` and friends in `#if compiler(>=6.2)` plus `if #available(iOS 26, macOS 26, *)`, with the material as the fallback.
+## Pick the job
+| Job | Say | Read |
+|---|---|---|
+| Polish an app or web app | `/ui` | this file |
+| Glass or materials | `/ui glass` | `references/liquid-glass.md` |
+| Landing, marketing or product page | `/ui landing` | `references/apple-com.md`, whose sizes replace the web app ones below |
+| Compare with rival apps, then close the gaps | `/ui compare` | `references/compare.md` |
+
+No word given: work it out from the request and the repo. Read only the file the job needs.
+
+## The loop
+1. Screenshot the real thing in light and dark: iPhone, iPad and Mac for apps, desktop and 390 wide for the web (how: end of this file). Read every shot yourself before showing it.
+2. List what is off: misaligned controls, mixed radii, unequal gaps, crowded text, glass on content, anything decorative.
+3. Fix it with the rules below, rebuild, screenshot again. Show Joshua shots as you go (`~/.local/bin/peek`), not only at the end.
+4. One pass per release. Stop when a pass finds nothing.
+
+## Rules for every screen
+- **8 point grid.** Gaps are 4, 8, 12, 16, 24, 32, 48 and nothing else, defined once as tokens. Respect safe areas.
+- **Type:** the system font, one scale, tabular figures for numbers that change. An app that already has its own brand type keeps it; never draw or ship a new one.
+- **One control height per row.** One set of radii, never mixed.
+- **Colour:** one accent for actions and links. White and cool greys, never beige, sand, brown or purple. Colour comes from the content, the artwork and the icon.
+- **Motion:** 0.2 second eases on state, nothing decorative, honour Reduce Motion.
+- **Icon:** a full-colour scene that shares the app's palette, no text on it. The flat one-ink glyph stays as `brand/mark.svg`. Use the newest icon in the repo, not a leftover `icon.svg`.
+- **Never:** emoji in UI, borders to separate what spacing can, shadows to fake depth, two sizes where one will do.
+
+## Apps (SwiftUI)
+- **Know the OS first:** `sw_vers -productVersion` on the QA Mac and the deployment targets in `project.yml`. iOS/macOS 26 gets Liquid Glass, anything older gets materials. Both are in `references/liquid-glass.md`.
 - QA on the oldest supported OS too. On Dad's Mac (macOS 13, Xcode 15.2) see memory `reference-xcode15-dads-mac`.
+- Side margins 16 (iPhone) to 20+ (Mac, iPad). Reading column at most about 680 to 832 pt.
+- Hit targets 44 pt on iOS, 28+ pt on macOS.
+- Dynamic Type: nothing clips at the largest size. Use `@ScaledMetric`, and cap where the layout would break.
+- Windows have a sensible `defaultSize` and minimum size. Nothing jumps when content changes. Check landscape and iPad split view.
+- Every screen follows the window, not just one view: measure with a background GeometryReader, scale type and columns.
+- Check light, dark, Increase Contrast and Reduce Transparency.
+- macOS 13 gotchas: no `.newPassword` content type (14+), `SignInWithAppleButton` won't stretch (draw your own capsule, same request), a Picker inside a Menu shows an empty submenu, and a grouped `Form` looks generic, so draw settings in the app's own palette.
+- Accessibility beyond this (VoiceOver, contrast, first run) is `/ux`.
 
-## 1. Layout, every OS
-- 8 point grid; side margins 16 (iPhone) to 20+ (Mac/iPad); reading column at most ~680 to 832 pt.
-- Hit targets 44 pt on iOS, 28+ pt on macOS; one control height per row.
-- Dynamic Type / text size: nothing clips at the largest size; use `@ScaledMetric`, cap where layout would break.
-- Constraints: windows have a sensible `defaultSize` and min size on macOS; nothing jumps when content changes; safe areas respected; landscape and iPad split view checked.
-- Type: system font, one scale, tabular figures for numbers that change.
-- Light, dark, Increase Contrast and Reduce Transparency all checked.
-- Every screen follows the window (measure with a background GeometryReader, scale type and columns), not just one view. On macOS 13: no `.newPassword` content type (14+), `SignInWithAppleButton` won't stretch (draw your own capsule, same request), a Picker inside a Menu shows an empty submenu, and a grouped `Form` looks generic; draw settings in the app's own palette.
+## Web apps
+- Side margin 20, reading column about 680, padding for `env(safe-area-inset-*)`. Spacing lives in CSS variables.
+- Font stack: `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif`.
+- Scale: 34/41 large title bold, 22/28 title, 17/24 body, 15/20 subhead, 13/18 footnote. Line heights are steps of 4. Tighten large type, -0.022em at 34.
+- Controls are 48 points tall (44 minimum), capsules. Leading magnifier in search fields, a drawn chevron on pickers (`appearance: none`). Focus is a 4 point ring of the accent at 30 percent, not a thin border.
+- Radii: cards 28, grouped lists 20, controls fully round, icons 22 percent.
+- Inset grouped lists: rounded container, rows padded 12 by 16, a 1 point hairline between rows inset 16 from the start edge, no borders on rows.
+- Text is #1d1d1f on white and #f5f5f7 on black, secondary at 60 percent. Dark mode is true black with #1c1c1e grouped surfaces.
+- Reference implementation: wordroot (`brand/BRAND.md`, `brand/tokens.css`, `web/index.html`).
 
-## Liquid Glass (iOS/macOS 26)
+## Landing pages
+- "Like jmux" or "build the app into the site" means the working app window is the whole page: no headline above it, no art behind it, with the pitch, download and FAQ inside the window. Copy jmux's structure.
+- Otherwise follow `references/apple-com.md`. Copy the system, not Apple's assets.
 
-Liquid Glass is a functional layer that floats above content. Get the layer right first; the effect is the easy part.
+## Screenshots
+- **Web:** `shot.swift` here is an offscreen WKWebView with no cache, so CSS edits show. `swiftc -O ~/.claude/skills/ui/shot.swift -o <scratch>/shot` (first compile can take 10 minutes, later about 25 seconds), then `<scratch>/shot <url> <prefix> <w> <h> <dark 0|1> <maxShots> [mobileUA 1]` writes `<prefix>-N.png` per viewport.
+- Serve the repo with `python3 -m http.server 8765` (masks don't load over file://) and curl the page for a 200 first: a server started in the wrong folder screenshots a 404. Tile shots with Pillow in a scratch venv.
+- **Apps:** simulators are broken on Dad's Mac, so photograph them on GitHub's Macs. Copy turing's `.github/workflows/apps.yml`, `scripts/mac-shots.sh` and `ios/UITests/Shots.swift` (scripted answers, light and dark), then `gh run download <run> -n mac-shots`. Packages that need Swift 6.3 (mlx-swift) need `macos-26`. Start the "before" run first, it queues 5 to 15 minutes, and don't push the branch again until it ends: a push cancels it.
+- Keep QA silent: simulator audio plays on the Mac.
 
-### Read the source, not memory
-Apple's pages render with JavaScript; pull the JSON instead and read it:
-
-```sh
-for p in documentation/technologyoverviews/adopting-liquid-glass documentation/swiftui/applying-liquid-glass-to-custom-views design/human-interface-guidelines/materials; do
-  curl -s "https://developer.apple.com/tutorials/data/$p.json" -o "$(basename $p).json"; done
-```
-Extract the text from `primaryContentSections` (paragraphs, headings, code listings). Recheck when a new OS ships.
-
-### The rules (Apple's, 2025 to 2026)
-- Glass only in the functional layer: tab bars, toolbars, sidebars, sheets, floating controls, a mini player. Never on content (list rows, chips and search fields that scroll with the list, cards, backgrounds). Content uses standard materials (`.regularMaterial`, `.ultraThinMaterial`) or plain fills.
-- Standard components get glass for free (bars, sheets, popovers, menus, toolbars). Remove custom backgrounds from them so the system effect and the scroll edge effect work.
-- Use it sparingly, on the most important controls. Never stack glass on glass.
-- Regular glass by default. Clear glass only over rich media (photos, artwork, video), with a 35 percent dark dimming layer when the media is bright.
-- Tint sparingly, for prominence; colors need light, dark and increased-contrast variants.
-- Several custom glass views together go in one `GlassEffectContainer(spacing:)`; morph them with `glassEffectID(_:in:)` and a `@Namespace`; merge shapes with `glassEffectUnion`.
-- Apply `glassEffect` after other appearance modifiers. Shapes concentric with their container: `ConcentricRectangle(corners: .concentric(minimum:), isUniform: true)`.
-- Buttons: `.buttonStyle(.glass)` and `.glassProminent` instead of hand-made glass. Interactive custom glass: `.regular.interactive()`.
-- Toolbars: group related items, `ToolbarSpacer` between groups, icons over text, never text and icons on one background, a label on every icon, hide the item rather than its content.
-- Tab bars: `tabBarMinimizeBehavior(.onScrollDown)` for reading apps; `tabViewBottomAccessory` for a mini player; `Tab(role: .search)` for search.
-- Bars of your own: `safeAreaBar(edge:)` so content gets the scroll edge effect beneath them.
-- Accessibility: Reduce Transparency and Increase Contrast adapt standard glass automatically; test custom glass with both. Section headers in title case.
-- Everything new is iOS 26 / macOS 26: wrap it in `if #available` with the old material as the fallback.
-
-## 3. The web twin
-Glass in CSS only for the same functional layer: `background: rgba(255,255,255,.26); backdrop-filter: blur(30px) saturate(190%) brightness(1.3)`, a 1 px bright inset top edge and a soft shadow; dark `rgba(28,28,30,.34)`. Older browsers and systems get a plain material blur. Under `@media (prefers-reduced-transparency: reduce)` make it solid (`#f2f2f7`, dark `#1c1c1e`). Content stays flat.
-
-## 4. Passes until right
-Each pass: list every glass and material use (`grep -rn "glassEffect\|Material\|backdrop-filter"`), sort each into functional or content layer, fix the misplaced ones, then screenshot light and dark on iPhone, iPad, Mac and the web (show them to Joshua with `~/.local/bin/peek`), and compare with Apple's apps (Music, Podcasts, News). One pass per release; stop when a pass finds nothing. Keep QA silent: never autoplay audio in a simulator.
+## Before saying done
+Controls in a row share a height. Every gap is on the grid. Dark mode and a phone width both look intentional. Text stays readable over a light photo and a dark photo. No console errors. Then commit, push and deploy.

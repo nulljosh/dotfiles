@@ -32,7 +32,7 @@ Update the "The numbers" section of GTM.md with the verified figure and date, th
 
 ## 4. Suggest improvements
 Pick at most 3, each tied to a number you just saw. Respect the GTM rules: every app is free or $0.99 one-time; **no subscriptions, tips, ads, tiers or price tests**. Good levers:
-- **Conversion**: page views high, downloads low → screenshots, first screenshot caption, subtitle, icon (`/mobbin` for competitor screens, `/ui`).
+- **Conversion**: page views high, downloads low → screenshots, first screenshot caption, subtitle, icon (`/ui compare` for competitor screens, then `/ui`).
 - **Discovery**: few impressions → keywords and name/subtitle (`asc metadata keywords …`, `/name`), custom product pages, in-app events (`asc web analytics sources`).
 - **Pricing: don't lead with it.** GTM forbids price tests. Free → $0.99 is a permanent call for Joshua, and at current volumes it's worth only a few dollars a month. When judging any price effect, compare equal windows right before and after against the free group, because longer baselines pick up launch spikes and fake a drop (Nov 2026, STATE.md).
 - **Unposted drafts first**: an app that sells with `launch/reddit/*.md` or `hn.md` drafts that have no `Post:` line is the top suggestion (`/launch <app> --reddit`).

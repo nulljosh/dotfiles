@@ -21,6 +21,13 @@ All-time units (first downloads), sales and proceeds per app, in USD. About 2 s 
 
 **Exact cents (needs a FINANCE key, rung 1):** yearly + monthly + daily `asc analytics sales --vendor "$ASC_VENDOR_NUMBER" --type SALES --subtype SUMMARY …` into `~/Documents/Josh/App Store/sales/`, then `python3 -I ~/.claude/skills/sales/sales_sum.py <files>` (converts to CAD). A yearly file already covers its months, so don't double count.
 
+**Downloads for one app, when the web session has expired (works now, 2026-12-22):** the API key path still works.
+```
+set -a; . ~/.config/asc.env; set +a
+asc analytics sales --vendor "$ASC_VENDOR_NUMBER" --type SALES --subtype SUMMARY --frequency DAILY --date YYYY-MM-DD --output day.gz
+```
+One file per day (MONTHLY for whole past months). In the TSV, match `Apple Identifier`; product types 1, 1F, F1 are first downloads, 3x re-downloads, 7x updates. Never add a WEEKLY file to DAILY ones: it double counts.
+
 **Stripe** (web $1 unlocks): no CLI or key on this Mac. GTM.md had zero charges ever as of 2026-09-06. Say "Stripe: unverified" unless Joshua shares the dashboard.
 
 Last run's numbers and private details live in `~/Documents/Josh/App Store/STATE.md` (outside this public repo). Read it to compare, then add a dated section.

@@ -17,7 +17,7 @@ Publish journal changes with `./scripts/deploy.sh`, verify the live post URL, th
 
 Read `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Code/wiki/CLAUDE.md` before editing the Obsidian vault. Update the entity pages for projects actually touched, using their current state and the wiki's frontmatter and `[[wikilink]]` conventions. Refresh `wiki/index.md` and `wiki/pages/_overview.md` only where the work changes their summaries or ordering. Append a concise wrap entry to `wiki/log.md`. The vault is iCloud-synced plain files; there is no git push for it.
 
-Read `~/Documents/Code/notes/CLAUDE.md` before changing `notes/notes/master.md`. Correct live status, active-project, or open-work lines that this session made stale. Preserve dated historical entries. Commit and push the notes repo if it changed. Check the touched projects' roadmaps and `~/Documents/Code/CLAUDE.md` for stale current-state claims; update and push only files that need correction. Do not sweep unrelated repos or rewrite history.
+Read `~/Documents/Code/brain/CLAUDE.md` before changing `brain/notes/master.md`. Correct live status, active-project, or open-work lines that this session made stale. Preserve dated historical entries. Commit and push the brain repo if it changed. Check the touched projects' roadmaps and `~/Documents/Code/CLAUDE.md` for stale current-state claims; update and push only files that need correction. Do not sweep unrelated repos or rewrite history.
 
 ## Finish
 

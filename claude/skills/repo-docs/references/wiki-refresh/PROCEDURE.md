@@ -15,7 +15,7 @@ Renames happen often (Brief→Casewright→Litigate, spark→sparkjar, tally→t
    - `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Code/wiki/pages/<entity>.md` — one page per app; these get updated per-ingest more reliably than the index/overview do, so **treat entity pages as more current than index.md/_overview.md when they conflict** — the index just needs to catch up to what the entity pages already say.
    - This vault is plain files synced by iCloud, not git — no commit/push step here, just save.
    - Read `wiki/CLAUDE.md` once per session if you haven't already, for the page-type schema and link conventions (`[[wikilink]]`, kebab-case filenames).
-2. **notes repo** (`~/Documents/Code/notes/notes/master.md`): `### Ship Now` checklist, `### Active Projects` table — these are the live index, not history.
+2. **brain repo** (`~/Documents/Code/brain/notes/master.md`): `### Ship Now` checklist, `### Active Projects` table — these are the live index, not history.
 3. **`~/Documents/Code/CLAUDE.md`**: repo table, `## Ship Status`, `## Stack Conventions` (inline app mentions), `## Roadmap` bullets. Per-app `CLAUDE.md` files too, if the rename touched them and wasn't caught at the time.
 
 ## Steps
@@ -25,7 +25,7 @@ Renames happen often (Brief→Casewright→Litigate, spark→sparkjar, tally→t
 4. Edit only index/current-state lines to the new name. Add a short `(renamed from X, date)` parenthetical the first time a section mentions it, so the trail isn't lost.
 5. Leave every `### Recent (...)` / `**NIGHTLY WRAP...**` paragraph and every `wiki/pages/*.md` entity's own history/changelog section untouched — those are history.
 6. Note any DNS/domain or repo-name follow-up implied by the rename (old CNAME now stale, old GitHub repo name) as a roadmap bullet if not already tracked — don't action it, just flag it.
-7. Commit + push `notes/notes/master.md` and `~/Documents/Code/CLAUDE.md` if changed. The Obsidian vault has no git remote — just save the files.
+7. Commit + push `brain/notes/master.md` and `~/Documents/Code/CLAUDE.md` if changed. The Obsidian vault has no git remote — just save the files.
 8. **ASC audit for ship-status order**: `wiki/index.md`'s Entities section is ordered most-shipped to least-shipped (see `wiki/CLAUDE.md`'s Index format section for the tier definitions). Memory files and entity pages can be stale, so for any app whose tier is unclear or hasn't been touched in a while, verify with the ASC CLI instead of guessing: `asc apps list` to find the app record, then `asc versions list --app-id <id>` (or the app's own `asc web review show` for a rejection reason) to get its real per-platform state. Re-tier and move that entry if the audit disagrees with where it currently sits. Skip apps that are pure web (no ASC record) — their tier comes from whether the site is live, not ASC.
 
 ## Rules

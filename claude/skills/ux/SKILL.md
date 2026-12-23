@@ -1,11 +1,11 @@
 ---
 name: ux
-description: Make a SwiftUI app easy to use and accessible - Dynamic Type, VoiceOver, contrast, Reduce Motion, touch targets, first-run and empty states - then verify it builds. Use for /ux, "make it accessible", "a11y pass", "make it intuitive", "Dynamic Type", "VoiceOver", or working through the app list in notes/notes/ios-ux-guide.md.
+description: Make a SwiftUI app easy to use and accessible - Dynamic Type, VoiceOver, contrast, Reduce Motion, touch targets, first-run and empty states - then verify it builds. Use for /ux, "make it accessible", "a11y pass", "make it intuitive", "Dynamic Type", "VoiceOver", or working through the app list in brain/notes/ios-ux-guide.md.
 ---
 
 # /ux
 
-The full rules, audit table and app order live in `~/Documents/Code/notes/notes/ios-ux-guide.md` (shared iMac: `~/Documents/Josh/Code/notes/notes/ios-ux-guide.md`). Read it first and tick the app off there when it's done.
+The full rules, audit table and app order live in `~/Documents/Code/brain/notes/ios-ux-guide.md` (shared iMac: `~/Documents/Josh/Code/brain/notes/ios-ux-guide.md`). Read it first and tick the app off there when it's done.
 
 ## 1. Audit the app
 ```bash

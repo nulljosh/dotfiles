@@ -1,0 +1,44 @@
+---
+name: trippy
+description: Clear everything open across Joshua's GitHub and App Store in one loop. Reads one board (issues, pull requests, red tests, the machine queue, App Store rejections), checks on the Trippy app, then merges what was read and passed, fixes what is red, unblocks what conflicts and answers what Apple turned down. Use for /trippy, "check trippy", "merge all the PRs", "fix all the tests", "why are tests red", "clear the issues", "zero issues", or as the prompt of a /loop until nothing is left. For one ranked item across every kind of work use /work; for CI speed use /ci.
+---
+
+# /trippy: down to zero
+
+Works as `/loop /trippy until all issues are resolved`. Done means: 0 open issues, 0 pull requests, 0 red main tests, 0 rejections, apart from a short list only Joshua can finish.
+
+## 1. Look (under a minute)
+- `python3 ~/.claude/skills/trippy/board.py $SCRATCH/board.json` prints the counts, every pull request by kind, red main tests and the queue. If it ends with COULD NOT READ, the board is incomplete: say so.
+- Trippy itself: is it running (`ps axo etime,command | grep '[T]rippy.app'`), and `~/Library/Application Support/Tripwire/`: `state.json` (each issue's stage and note), `apps.json` (every version Apple knows, and its message when it said no), `progress.json` (the counts over time). Its handoff is `trippy/docs/LOOP-HANDOFF.md`.
+- `ListAgents`: another session may own a repo. `cat ~/.claude/usage.json`: stop at the limit Joshua named.
+
+## 2. Order
+1. **Red main.** `gh run view <id> --log-failed`. An empty log with a job marked "cancelled" never got a Mac: `gh run rerun <id> --failed`, nothing to fix. "My Mac's macOS 15 doesn't match" means the workflow needs `macos-26`. Cloudflare error 10000 means the repo's key lacks Pages: Edit.
+2. **Green pull requests.** Read the whole diff first, every time. Then `merge.py board.json repo#1 repo#2`. It pins each to the commit you read and refuses drafts, red, unfinished and untested ones.
+3. **Red pull requests.** Compare with main first: a check that is red on both is main's problem, fix it once there.
+4. **Conflicts.** Several in one repo touching the same lines (Joshua Tree's version number, a roadmap) go into one combined branch, and the originals close when it merges.
+5. **App Store.** Rejected first, then versions stuck in PREPARE_FOR_SUBMISSION. The rules for sending are in `/distribution`.
+6. **Issues.** Check the live page or the code before doing anything: many are done already. Close one at a time with the proof, and delete its roadmap line in the same change. Never close in bulk.
+
+## 3. What to look for in a diff
+- It does what the issue asks, and "Part of" is honest about what is left. Merging a "Part of" does not close the issue.
+- "I could not run anything here" is normal for Trippy's fixes. The tests on GitHub are the proof, so check that they cover that part of the code. Duke, Stormy and Cyllene never build their apps in CI: build those first.
+- Anything visual gets looked at before it merges: no beige, no serif, no stock art.
+- Hold it, do not merge it, when it changes a price, a name, what is sent to Apple, or real account data.
+
+## 4. The machine queue
+- 20 jobs at once, 5 of them Macs, oldest first. One Joshua Tree push is about 100 jobs, so merge those together and last.
+- A rerun keeps its place in line. Cancel runs of commits that a newer one replaced. Never cancel the newest run of a branch.
+- Pull requests with only words in them need no Mac.
+
+## 5. After a merge
+Merged is not deployed. Check the live page, deploy when the workflow did not, and watch main go green. Then update the counts, the handoff, and tell Joshua in one line: issues, pull requests, red tests, rejections, each before and after.
+
+## Only Joshua
+Money, names, a sign-in with a code, a Cloudflare key, a reply to Apple that only he can stand behind. List them once at the end. Recordings are not on this list, and he should never have to sign up for anything: `record.yml` films the iPhone app on a simulator. Always tell Apple it is a simulator.
+
+## Rules
+- One background job at a time, and commands that finish in about a minute.
+- A pull request with a `claude-pr-steward` label belongs to PR Steward. Leave it alone and say so once.
+- Never sweep from the command line while the Trippy app is sweeping.
+- Auto-merge in the app stays as Joshua set it.

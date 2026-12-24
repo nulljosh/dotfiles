@@ -40,7 +40,7 @@ Merged is not deployed. Check the live page, deploy when the workflow did not, a
 Money, names, a sign-in with a code, a Cloudflare key, a reply to Apple that only he can stand behind. List them once at the end. Recordings are not on this list, and he should never have to sign up for anything: `record.yml` films the iPhone app on a simulator. Always tell Apple it is a simulator.
 
 ## Rules
-- One background job at a time, and commands that finish in about a minute.
+- One background job at a time, and commands that finish in about a minute. When Joshua says wind down, stop the subagent straight away, then save what it left unpushed.
 - A pull request with a `claude-pr-steward` label belongs to PR Steward. Leave it alone and say so once.
 - Never sweep from the command line while the Trippy app is sweeping.
 - Auto-merge in the app stays as Joshua set it.

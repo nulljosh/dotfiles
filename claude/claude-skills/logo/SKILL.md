@@ -50,3 +50,5 @@ After changing the font, copy the ttf files to `~/Library/Fonts` and rebuild eve
 - Test the site on a free port and check the page title: another session may own the usual one
 - `<img width height>` plus `aspect-ratio` needs `height:auto`
 - Try the page's main button in every colour theme
+- Wrap each site script in a function. Safari 16 loses `let` variables in a bare block. Test in an off-screen WKWebView, not only Chrome
+- No giant wordmark in the footer. Use the mark, animated

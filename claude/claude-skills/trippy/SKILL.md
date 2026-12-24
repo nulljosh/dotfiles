@@ -18,7 +18,7 @@ Works as `/loop /trippy until all issues are resolved`. Done means: 0 open issue
 3. **Red pull requests.** Compare with main first: a check that is red on both is main's problem, fix it once there.
 4. **Conflicts.** Several in one repo touching the same lines (Joshua Tree's version number, a roadmap) go into one combined branch, and the originals close when it merges.
 5. **App Store.** Rejected first, then versions stuck in PREPARE_FOR_SUBMISSION. The rules for sending are in `/distribution`.
-6. **Issues.** Check the live page or the code before doing anything: many are done already. Close one at a time with the proof, and delete its roadmap line in the same change. Never close in bulk.
+6. **Issues.** Start with the ones Trippy parked with "Its pull request is closed and the issue is still open": they need another try, not Joshua.  Check the live page or the code before doing anything: many are done already. Close one at a time with the proof, and delete its roadmap line in the same change. Never close in bulk.
 
 ## 3. What to look for in a diff
 - It does what the issue asks, and "Part of" is honest about what is left. Merging a "Part of" does not close the issue.
@@ -30,6 +30,8 @@ Works as `/loop /trippy until all issues are resolved`. Done means: 0 open issue
 - 20 jobs at once, 5 of them Macs, oldest first. One Joshua Tree push is about 100 jobs, so merge those together and last.
 - A rerun keeps its place in line. Cancel runs of commits that a newer one replaced. Never cancel the newest run of a branch.
 - Pull requests with only words in them need no Mac.
+- If one job must go first and Joshua agrees, cancel the other Mac jobs, save their run numbers in a file, and rerun them all after. A cancelled run is not a failed test.
+- A film or UI test on GitHub's Intel Macs: let the app's first start finish before the camera or the clock starts. It can take minutes.
 
 ## 5. After a merge
 Merged is not deployed. Check the live page, deploy when the workflow did not, and watch main go green. Then update the counts, the handoff, and tell Joshua in one line: issues, pull requests, red tests, rejections, each before and after.

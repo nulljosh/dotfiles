@@ -13,12 +13,12 @@ Works as `/loop /trippy until all issues are resolved`. Done means: 0 open issue
 - `ListAgents`: another session may own a repo. `cat ~/.claude/usage.json`: stop at the limit Joshua named.
 
 ## 2. Order
-1. **Red main.** `gh run view <id> --log-failed`. An empty log with a job marked "cancelled" never got a Mac: `gh run rerun <id> --failed`, nothing to fix. "My Mac's macOS 15 doesn't match" means the workflow needs `macos-26`. Cloudflare error 10000 means the repo's key lacks Pages: Edit.
+1. **Red main.** `gh run view <id> --log-failed`. An empty log with a job marked "cancelled" never got a Mac: `gh run rerun <id> --failed`, nothing to fix. "Unable to find a device" on an Intel Mac means its simulators were not ready: rerun, or boot one first with `simctl bootstatus`. "My Mac's macOS 15 doesn't match" means the workflow needs `macos-26`. Cloudflare error 10000 means the repo's key lacks Pages: Edit.
 2. **Green pull requests.** Read the whole diff first, every time. Then `merge.py board.json repo#1 repo#2`. It pins each to the commit you read and refuses drafts, red, unfinished and untested ones.
 3. **Red pull requests.** Compare with main first: a check that is red on both is main's problem, fix it once there.
 4. **Conflicts.** Several in one repo touching the same lines (Joshua Tree's version number, a roadmap) go into one combined branch, and the originals close when it merges.
 5. **App Store.** Rejected first, then versions stuck in PREPARE_FOR_SUBMISSION. The rules for sending are in `/distribution`.
-6. **Issues.** Start with the ones Trippy parked with "Its pull request is closed and the issue is still open": they need another try, not Joshua.  Check the live page or the code before doing anything: many are done already. Close one at a time with the proof, and delete its roadmap line in the same change. Never close in bulk.
+6. **Issues.** Since 2.10.0 a stuck issue in Trippy asks a question with answers to press, so nothing is "left for Joshua": answer what the code settles, and leave real choices to them. Check the live page or the code before doing anything: many are done already. Close one at a time with the proof, and delete its roadmap line in the same change. Never close in bulk.
 
 ## 3. What to look for in a diff
 - It does what the issue asks, and "Part of" is honest about what is left. Merging a "Part of" does not close the issue.
@@ -34,6 +34,7 @@ Works as `/loop /trippy until all issues are resolved`. Done means: 0 open issue
 - A film or UI test on GitHub's Intel Macs: let the app's first start finish before the camera or the clock starts. It can take minutes.
 
 ## 5. After a merge
+Close pull requests that went in through a joined one with exactly "Merged as part of #N.": Trippy reads that wording and goes on to the next part.
 Merged is not deployed. Check the live page, deploy when the workflow did not, and watch main go green. Then update the counts, the handoff, and tell Joshua in one line: issues, pull requests, red tests, rejections, each before and after.
 
 ## Only Joshua

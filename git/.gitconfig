@@ -5,7 +5,7 @@
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
 [user]
-	email = trommatic@icloud.com
+	email = 154791387+nulljosh@users.noreply.github.com
 	name = nulljosh
 [core]
 	hooksPath = /Users/joshua/.git-hooks

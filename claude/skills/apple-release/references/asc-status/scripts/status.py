@@ -3,12 +3,17 @@
 usage: status.py [--reasons]
   --reasons  also pull Resolution Center text for rejected apps with `asc web review show`
              (needs a live web session: `asc web auth status`)."""
-import json, subprocess, sys
+import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
 LIVE = {"READY_FOR_SALE", "READY_FOR_DISTRIBUTION"}
 REJECTED = {"REJECTED", "METADATA_REJECTED", "DEVELOPER_REJECTED", "INVALID_BINARY"}
-APPLE_ID = "trommatic@icloud.com"
+
+def apple_id():
+    """The Apple Account to sign in with. Kept out of here because this repo is public."""
+    f = os.path.expanduser("~/.appstoreconnect/apple-id")
+    who = os.environ.get("ASC_APPLE_ID") or (open(f).read().strip() if os.path.exists(f) else "")
+    return who or sys.exit("Put your Apple Account in ~/.appstoreconnect/apple-id, or in ASC_APPLE_ID.")
 
 def asc(*args):
     r = subprocess.run(["asc", *args], capture_output=True, text=True)
@@ -47,7 +52,7 @@ def main():
             return
         for name, aid, _ in groups["rejected"]:
             print(f"\n---- {name} ({aid})")
-            out = subprocess.run(["asc", "web", "review", "show", "--app", aid, "--apple-id", APPLE_ID],
+            out = subprocess.run(["asc", "web", "review", "show", "--app", aid, "--apple-id", apple_id()],
                                  capture_output=True, text=True)
             print("\n".join((out.stdout or out.stderr).splitlines()[:60]))
 

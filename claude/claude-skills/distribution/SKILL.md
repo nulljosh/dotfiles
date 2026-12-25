@@ -36,5 +36,7 @@ One line: **N live, N in review, N rejected, N stuck**, then the single most imp
 
 ## Rules
 - Never submit, release, cancel, remove from sale, or change availability without Joshua's yes in chat.
-- Dad's Mac has Xcode 15.2 and can't upload builds; uploads happen on Joshua's Mac. Say so instead of trying.
+- Dad's Mac has Xcode 15.2, too old to build for the store. Build on GitHub, then sign with the `payment` skill's `scripts/store-sign.py` and upload with `asc builds upload` from here (worked 2026-12-24).
+- First submission of a new app: "unfulfilled compliance requirement" went away after `asc web apps medical-device set --declared false` and turning mainland China off. Set `--demo-account-required=false` if the app has no accounts. Look at the app in a real window before submitting, not only headless.
+- A new app shows in TestFlight only after the emailed invite is accepted.
 - Keep personal details out of this repo (it's public).

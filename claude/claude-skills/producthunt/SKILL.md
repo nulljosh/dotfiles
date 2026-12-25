@@ -32,7 +32,7 @@ Joshua uses Safari. Open background tabs only (see /reddit for the osascript lin
 - **Stop before Schedule/Submit** unless Joshua has told you to launch this app. Scheduled is not live: say which one it is. Afterwards add `Post: <url> (date)` to producthunt.md, commit and push, and close the Product Hunt tabs.
 
 ## Sweep for stale pages (2026-12-18)
-All 32 live App Store apps are on Product Hunt, so the usual job is fixing pages, not launching. Slugs keep the first name: voxprint=Echo, bookrank=Kernel, curvely=Pan, inkpress=Bugle, quotestreak=Coda, plaintxt-2=Plain, wordroot=Eponym, lexly=Patois, sparkjar=Melete, nyc-survive=Gastown, blockframe=Davey, curbfind=Scrounger, healstack=Machaon, horula=Tocks, hermes-8=Cyllene, flamingo-7=Flamingo.
+All 32 live App Store apps are on Product Hunt, so the usual job is fixing pages, not launching. Slugs keep the first name: voxprint=Echo, bookrank=Kernel, curvely=Pan, inkpress=Bugle, quotestreak=Coda, plaintxt-2=Plain, wordroot=Eponym, lexly=Patois, sparkjar=Melete, nyc-survive=Gastown, blockframe=Davey, curbfind=Scrounger, healstack=Machaon, horula=Tocks, hermes-8=Cyllene, flamingo-7=Flamingo, vancouver-vice=Crimecouver.
 1. `ph_audit.py <slug>...` (launch skill) reads each edit page. It only reads, and it works in a background tab.
 2. Compare name, text and price with the App Store (`itunes.apple.com/lookup?id=`) and the live site. Look for old names, "no subscription", "$0.99 once" and a blank price.
 3. Put the fixes in `REN` and `PRICING` in `ph_fix.py`, run it, then **read every page back**. A save can leave the price blank.
@@ -53,3 +53,4 @@ All 32 live App Store apps are on Product Hunt, so the usual job is fixing pages
 - On the launch post the tagline is `input[name=tagline]`, the description a textarea. The page title lags behind a save for a while.
 - The first comment goes stale too: open its menu, press Edit comment, select all, wait a second, then paste.
 - No headless editing (2026-12-22): curl gets a 403 and the API can't write. Joshua doesn't want to see it, so open one window, minimize it at once, do every change in one batch, read it back, close it and say what was saved. The page's GitHub link is `input[name=githubUrl]`; `ph_fix.py` doesn't set it. `/posts/<slug>/edit` can answer 403 (Talli): then only the product page can be changed.
+- The pinned comment (Crimecouver, 2026-12-25): fire pointer events on `[data-test=comment-menu-button]`, click `[data-test=comment-edit-button]`, call `el.editor.commands.setContent(html, true)` on the `.ProseMirror` holding the old text, then click `[data-test=update-submit-button]`. The launch post's own fields are `input[name=name]`, `input[name=tagline]`, `textarea[name=description]`, saved with `[data-test=record-editor-save]`.

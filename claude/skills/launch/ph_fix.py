@@ -40,6 +40,8 @@ PRICING.update({'joshua-tree':'free','turing-3':'free'})
 REN['talli-2']=dict(name='Talli',tagline='See your BC disability cheque before it lands',site='https://talli.jaybulb.com',desc='Talli shows people on BC disability and income assistance when the next cheque lands, how much it is, and what they can still earn. It fills in the monthly report and finds missed benefits. Free on the web, iPhone, Mac, Watch, Android and Linux.',logo=None)
 PRICING['talli-2']='free'
 PRICING.update({'co-stanza':'free','keyrate':'free','elah':'free','temida':'free','mailbag':'free'})
+REN['vancouver-vice']=dict(name='Crimecouver',tagline="Welcome to Vancouver. Don't get caught.",site='https://vancouvervice.jaybulb.com/?ref=ph',desc='An open-world crime game set in the real Vancouver, built from its actual street map. Steal a car on Granville, lose the cops on the Burrard Bridge and watch the stars climb. Play in your browser, or get it for Mac, Windows, Linux and Android. Formerly Vancouver Vice.',logo=None)
+PRICING['vancouver-vice']='free'
 def set_logo(url):
     r=ph.js("(function(){var bs=[...document.querySelectorAll('button')].filter(b=>b.innerText.trim()=='Paste a URL');bs[0].click();return 'c'})()",5)
     if r is None: ph.sysev(url); time.sleep(5); return 'prompt'

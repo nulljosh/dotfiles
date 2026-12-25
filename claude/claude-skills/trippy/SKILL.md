@@ -41,6 +41,8 @@ Merged is not deployed. Bugle (`npx wrangler@4 pages deploy --branch main`) and 
 Money, names, a sign-in with a code, a Cloudflare key, a reply to Apple that only he can stand behind. List them once at the end. Recordings are not on this list, and he should never have to sign up for anything: `record.yml` films the iPhone app on a simulator. Always tell Apple it is a simulator.
 
 ## Rules
+- Before pushing a joined Joshua Tree branch, run `tools/checks/godfile-check.sh` too and gate the push on it with `&&`: joining small changes can push a file over its line limit. Run its emulator checks one at a time, because two at once make the app grid check fail.
+- Join `cd` and a recursive `grep` with `&&`: after a failed `cd` it searches the whole home folder.
 - One background job at a time, and commands that finish in about a minute. When Joshua says wind down, stop the subagent straight away, then save what it left unpushed.
 - A pull request with a `claude-pr-steward` label belongs to PR Steward. Leave it alone and say so once.
 - Never sweep from the command line while the Trippy app is sweeping.

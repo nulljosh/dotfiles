@@ -13,7 +13,7 @@ Works as `/loop /trippy until all issues are resolved`. Done means: 0 open issue
 - `ListAgents`: another session may own a repo. `cat ~/.claude/usage.json`: stop at the limit Joshua named.
 
 ## 2. Order
-1. **Red main.** `gh run view <id> --log-failed`. An empty log with a job marked "cancelled" never got a Mac: `gh run rerun <id> --failed`, nothing to fix. "Unable to find a device" on an Intel Mac means its simulators were not ready: rerun, or boot one first with `simctl bootstatus`. "My Mac's macOS 15 doesn't match" means the workflow needs `macos-26`. Cloudflare error 10000 means the repo's key lacks Pages: Edit.
+1. **Red main.** `gh run view <id> --log-failed`. An empty log with a job marked "cancelled" never got a Mac: `gh run rerun <id> --failed`, nothing to fix. "Unable to find a device" on an Intel Mac means its simulators were not ready: rerun, or boot one first with `simctl bootstatus`. "My Mac's macOS 15 doesn't match" means the workflow needs `macos-26`. "Failed to CreateArtifact: ENOTFOUND" or a 503 from a download is the machine's network: rerun. Cloudflare error 10000 means the repo's key lacks Pages: Edit.
 2. **Green pull requests.** Read the whole diff first, every time. Then `merge.py board.json repo#1 repo#2`. It pins each to the commit you read and refuses drafts, red, unfinished and untested ones.
 3. **Red pull requests.** Compare with main first: a check that is red on both is main's problem, fix it once there.
 4. **Conflicts.** Several in one repo touching the same lines (Joshua Tree's version number, a roadmap) go into one combined branch, and the originals close when it merges.
@@ -35,7 +35,7 @@ Works as `/loop /trippy until all issues are resolved`. Done means: 0 open issue
 
 ## 5. After a merge
 Close pull requests that went in through a joined one with exactly "Merged as part of #N.": Trippy reads that wording and goes on to the next part.
-Merged is not deployed. Check the live page, deploy when the workflow did not, and watch main go green. Then update the counts, the handoff, and tell Joshua in one line: issues, pull requests, red tests, rejections, each before and after.
+Merged is not deployed. Bugle (`npx wrangler@4 pages deploy --branch main`) and Ergot (`./deploy.sh`, 7 minutes) never deploy themselves. Check the live page, deploy when the workflow did not, and watch main go green. Then update the counts, the handoff, and tell Joshua in one line: issues, pull requests, red tests, rejections, each before and after.
 
 ## Only Joshua
 Money, names, a sign-in with a code, a Cloudflare key, a reply to Apple that only he can stand behind. List them once at the end. Recordings are not on this list, and he should never have to sign up for anything: `record.yml` films the iPhone app on a simulator. Always tell Apple it is a simulator.

@@ -63,6 +63,16 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/usage-taper.sh"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {

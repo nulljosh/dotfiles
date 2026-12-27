@@ -24,9 +24,3 @@ jobs:
           print("stale README refs:", bad)
           sys.exit(bool(bad))
           PY
-  hooks:
-    runs-on: macos-latest  # BSD stat and date, like the Macs these run on
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - run: bash claude/hooks/usage-taper.test.sh

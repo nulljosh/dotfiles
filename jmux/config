@@ -8,3 +8,4 @@ command = /bin/zsh -lc "export PATH=$HOME/.local/bin:$PATH; command -v fish >/de
 theme = Catppuccin Mocha
 font-family = Maple Mono NF
 font-size = 14
+usage-hold = off

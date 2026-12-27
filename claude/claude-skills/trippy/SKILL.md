@@ -1,13 +1,14 @@
 ---
 name: trippy
-description: Clear everything open across Joshua's GitHub and App Store in one loop. Reads one board (issues, pull requests, red tests, the machine queue, App Store rejections), checks on the Trippy app, then merges what was read and passed, fixes what is red, unblocks what conflicts and answers what Apple turned down. Use for /trippy, "check trippy", "merge all the PRs", "fix all the tests", "why are tests red", "clear the issues", "zero issues", or as the prompt of a /loop until nothing is left. For one ranked item across every kind of work use /work; for CI speed use /ci.
+description: Clear everything open across Joshua's GitHub and App Store in one loop. Reads one board (issues, pull requests, red tests, the machine queue, App Store rejections), checks on the Trippy app, then merges what was read and passed, fixes what is red, unblocks what conflicts answers what Apple turned down, and gets every app charging and listed (Product Hunt, X, Reddit). Use for /trippy, "check trippy", "merge all the PRs", "fix all the tests", "why are tests red", "clear the issues", "zero issues", "monetize the apps", "get everything on Product Hunt", or as the prompt of a /loop until nothing is left. For one ranked item across every kind of work use /work; for CI speed use /ci.
 ---
 
 # /trippy: down to zero
 
-Works as `/loop /trippy until all issues are resolved`. Done means: 0 open issues, 0 pull requests, 0 red main tests, 0 rejections, apart from a short list only Joshua can finish.
+Works as `/loop /trippy until all issues are resolved`. Done means: 0 open issues, 0 pull requests, 0 red main tests, 0 rejections, every app that should charge set up to charge, and every live app posted to Product Hunt, X and Reddit, apart from a short list only Joshua can finish.
 
 ## 1. Look (under a minute)
+- Trippy stays on in the background: Start pressed, model Claude (Automatic), pull requests on, window hidden (`open -gj -a Trippy` starts it that way). The local model is only for offline work or tiny patches.
 - `python3 ~/.claude/skills/trippy/board.py $SCRATCH/board.json` prints the counts, every pull request by kind, red main tests and the queue. If it ends with COULD NOT READ, the board is incomplete: say so.
 - Trippy itself: is it running (`ps axo etime,command | grep '[T]rippy.app'`), and `~/Library/Application Support/Tripwire/`: `state.json` (each issue's stage and note), `apps.json` (every version Apple knows, and its message when it said no), `progress.json` (the counts over time). Its handoff is `trippy/docs/LOOP-HANDOFF.md`.
 - `ListAgents`: another session may own a repo. `cat ~/.claude/usage.json`: stop at the limit Joshua named.
@@ -42,6 +43,11 @@ Close pull requests that went in through a joined one with exactly "Merged as pa
 Merged is not deployed. Bugle (`npx wrangler@4 pages deploy --branch main`) and Ergot (`./deploy.sh`, 7 minutes) never deploy themselves. Check the live page, deploy when the workflow did not, and watch main go green. Then update the counts, the handoff, and tell Joshua in one line: issues, pull requests, red tests, rejections, each before and after.
 
 - Releasing Trippy on the iMac: `export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`, and push the pictures with `git -c http.postBuffer=524288000 push` (a plain push gets HTTP 400).
+
+## 6. Money and launch
+Count these as piles too.
+- **Money.** Every app that is not free by choice: free download, 3-day trial, Pro $1.99 a month or $14.99 a year (`/payment`). Free by choice: Temida, Sighting, Elah, Blackcomb, Plain, Doorstock, Flamingo, Talli, Scrounger, Coda. Numbers come from `/money` and Trippy's Money page. Subscriptions go to Apple only with a yes, about one a week.
+- **Launch.** Check every live app against Product Hunt (`/producthunt`), X (`/x`) and Reddit (`/reddit`), or all three with `/publish`. Old names count as listed but want renaming: Horula is Tocks, Curbfind is Scrounger, Notate is Echo, Plaintxt is Plain. Prepare everything without asking. A post goes out only after a yes to that batch, and Joshua presses Schedule or Submit where the site is theirs to press. One Product Hunt launch a day.
 
 ## Only Joshua
 Money, names, a sign-in with a code, a Cloudflare key, a reply to Apple that only he can stand behind. List them once at the end. Recordings are not on this list, and he should never have to sign up for anything: `record.yml` films the iPhone app on a simulator. Always tell Apple it is a simulator.

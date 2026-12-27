@@ -12,12 +12,14 @@ Works as `/loop /trippy until all issues are resolved`. Done means: 0 open issue
 - Trippy itself: is it running (`ps axo etime,command | grep '[T]rippy.app'`), and `~/Library/Application Support/Tripwire/`: `state.json` (each issue's stage and note), `apps.json` (every version Apple knows, and its message when it said no), `progress.json` (the counts over time). Its handoff is `trippy/docs/LOOP-HANDOFF.md`.
 - `ListAgents`: another session may own a repo. `cat ~/.claude/usage.json`: stop at the limit Joshua named.
 
-## 2. Order
-1. **Red main.** `gh run view <id> --log-failed`. An empty log with a job marked "cancelled" never got a Mac: `gh run rerun <id> --failed`, nothing to fix. "Unable to find a device" on an Intel Mac means its simulators were not ready: rerun, or boot one first with `simctl bootstatus`. "My Mac's macOS 15 doesn't match" means the workflow needs `macos-26`. "Failed to CreateArtifact: ENOTFOUND" or a 503 from a download is the machine's network: rerun. Cloudflare error 10000 means the repo's key lacks Pages: Edit.
-2. **Green pull requests.** Read the whole diff first, every time. Then `merge.py board.json repo#1 repo#2`. It pins each to the commit you read and refuses drafts, red, unfinished and untested ones.
-3. **Red pull requests.** Compare with main first: a check that is red on both is main's problem, fix it once there.
-4. **Conflicts.** Several in one repo touching the same lines (Joshua Tree's version number, a roadmap) go into one combined branch, and the originals close when it merges.
-5. **App Store.** Rejected first, then versions stuck in PREPARE_FOR_SUBMISSION. The rules for sending are in `/distribution`.
+## 2. Order: smallest pile first
+Count each pile on the board and take the smallest one to zero before starting the next. One App Store rejection goes before four red tests, and those go before twenty pull requests. Issues and pull requests are always the biggest piles, so they come last, and they are never a reason to leave a small pile waiting. Two piles of the same size: take the one higher in this list. A pile that waits on a machine or on Apple does not block the next one: start it, move on, and come back.
+
+1. **App Store.** Rejected first, then versions stuck in PREPARE_FOR_SUBMISSION. The rules for sending are in `/distribution`.
+2. **Red main.** `gh run view <id> --log-failed`. An empty log with a job marked "cancelled" never got a Mac: `gh run rerun <id> --failed`, nothing to fix. "Unable to find a device" on an Intel Mac means its simulators were not ready: rerun, or boot one first with `simctl bootstatus`. "My Mac's macOS 15 doesn't match" means the workflow needs `macos-26`. "Failed to CreateArtifact: ENOTFOUND" or a 503 from a download is the machine's network: rerun. Cloudflare error 10000 means the repo's key lacks Pages: Edit.
+3. **Green pull requests.** Read the whole diff first, every time. Then `merge.py board.json repo#1 repo#2`. It pins each to the commit you read and refuses drafts, red, unfinished and untested ones.
+4. **Red pull requests.** Compare with main first: a check that is red on both is main's problem, fix it once there.
+5. **Conflicts.** Several in one repo touching the same lines (Joshua Tree's version number, a roadmap) go into one combined branch, and the originals close when it merges.
 6. **Issues.** Since 2.10.0 a stuck issue in Trippy asks a question with answers to press, so nothing is "left for Joshua": answer what the code settles, and leave real choices to them. Check the live page or the code before doing anything: many are done already. Close one at a time with the proof, and delete its roadmap line in the same change. Never close in bulk.
 
 ## 3. What to look for in a diff
@@ -32,6 +34,8 @@ Works as `/loop /trippy until all issues are resolved`. Done means: 0 open issue
 - Pull requests with only words in them need no Mac.
 - If one job must go first and Joshua agrees, cancel the other Mac jobs, save their run numbers in a file, and rerun them all after. A cancelled run is not a failed test.
 - A film or UI test on GitHub's Intel Macs: let the app's first start finish before the camera or the clock starts. It can take minutes.
+
+- Before squashing a joined pull request, check each `Fixes` line: one that was never measured or pressed (a lag, a button) becomes `Part of`.
 
 ## 5. After a merge
 Close pull requests that went in through a joined one with exactly "Merged as part of #N.": Trippy reads that wording and goes on to the next part.

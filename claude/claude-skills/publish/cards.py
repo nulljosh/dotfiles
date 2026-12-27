@@ -16,7 +16,6 @@ A={
 'keyrate':('Keyrate','Find the keys you keep missing.','Keyrate is a typing test that shows you which keys you keep missing.','#111827',s('keyrate',4,1),6830043245),
 'tocks':('Tocks','One slider, every time zone.','Tocks finds an hour that works in every city. Slide once and all the clocks move. Alarms and timers too.','#1557d0',s('tocks',1,2,3),6826916379),
 'atlin':('Atlin','Homes for rent, best deals first.','Atlin puts homes for rent on a map and shows the best deals first.','#2563eb',s('atlin',1,2,3),6824157219),
-'cyllene':('Cyllene','App Store Connect in your pocket.','Cyllene is App Store Connect on your phone. Every app, build and review in one list.','#334155',['repo/cy1.jpg','repo/cy2.jpg','repo/cy3.jpg'],6829353117),
 'hamurapi':('Hamurapi','Be king for 10 years.','Be king for 10 years. Buy land, feed your people, hope the rats stay away. A 1968 computer game, redrawn.','#9a3412',s('hamurapi',1,3,4),6819131590),
 'sighting':('Sighting','Lost and found for pets.','Lost a pet? Sighting puts them on a map your neighbours can see. No account needed.','#047857',s('sighting',2),6829546358),
 'costanza':('Co-Stanza','Poems, no pressure.','Co-Stanza is a place to publish poems. No likes, no ranking, no follower count.','#be123c',s('costanza',1,2),6829546496),

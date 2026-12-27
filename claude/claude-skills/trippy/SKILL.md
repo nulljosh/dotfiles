@@ -22,7 +22,7 @@ Works as `/loop /trippy until all issues are resolved`. Done means: 0 open issue
 
 ## 3. What to look for in a diff
 - It does what the issue asks, and "Part of" is honest about what is left. Merging a "Part of" does not close the issue.
-- "I could not run anything here" is normal for Trippy's fixes. The tests on GitHub are the proof, so check that they cover that part of the code. Duke, Stormy and Cyllene never build their apps in CI: build those first.
+- "I could not run anything here" is normal for Trippy's fixes. The tests on GitHub are the proof, so check that they cover that part of the code. Duke and Stormy never build their apps in CI: build those first.
 - Anything visual gets looked at before it merges: no beige, no serif, no stock art.
 - Hold it, do not merge it, when it changes a price, a name, what is sent to Apple, or real account data.
 

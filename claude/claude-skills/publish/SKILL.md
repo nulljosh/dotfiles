@@ -19,7 +19,7 @@ No app named = every live App Store app. Each channel's rules are in its own ski
 
 ## 3. Cards and copy
 - `cards.py` here renders one 1600x900 card per app (icon, name, one line, real screenshots) with headless Chrome: `~/.local/share/xpost-venv/bin/python cards.py [app ...]`. The table in it holds each app's line, tweet, colour and screenshots. Screenshots, cards and `tweets.json` live in `~/.local/share/x-post/`.
-- **Look at every card before posting.** Seen on 2026-12-18: Patois shots said "Lexly", Kernel's site preview said "Bookrank", Cyllene's showed a list of rejections. Leave out screens with money or health numbers.
+- **Look at every card before posting.** Seen on 2026-12-18: Patois shots said "Lexly", Kernel's site preview said "Bookrank", another showed a list of rejections. Leave out screens with money or health numbers.
 - Short and plain, website link, no prices.
 
 ## 4. Post

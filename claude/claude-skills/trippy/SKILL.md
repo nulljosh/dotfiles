@@ -41,6 +41,8 @@ Count each pile on the board and take the smallest one to zero before starting t
 Close pull requests that went in through a joined one with exactly "Merged as part of #N.": Trippy reads that wording and goes on to the next part.
 Merged is not deployed. Bugle (`npx wrangler@4 pages deploy --branch main`) and Ergot (`./deploy.sh`, 7 minutes) never deploy themselves. Check the live page, deploy when the workflow did not, and watch main go green. Then update the counts, the handoff, and tell Joshua in one line: issues, pull requests, red tests, rejections, each before and after.
 
+- Releasing Trippy on the iMac: `export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`, and push the pictures with `git -c http.postBuffer=524288000 push` (a plain push gets HTTP 400).
+
 ## Only Joshua
 Money, names, a sign-in with a code, a Cloudflare key, a reply to Apple that only he can stand behind. List them once at the end. Recordings are not on this list, and he should never have to sign up for anything: `record.yml` films the iPhone app on a simulator. Always tell Apple it is a simulator.
 

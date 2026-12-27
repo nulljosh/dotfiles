@@ -1,5 +1,6 @@
 {
   "env": {
+    "CLAUDE_AUTO_BACKGROUND_TASKS": "1",
     "CLAUDE_CODE_AUTO_BACKGROUND_TIMEOUT_MS": "5000"
   },
   "permissions": {

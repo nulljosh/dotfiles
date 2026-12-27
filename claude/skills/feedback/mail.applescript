@@ -25,12 +25,23 @@ on find(app_, n)
 	set cutoff to (current date) - n * days
 	tell application "Mail"
 		repeat with a in accounts
-			repeat with bn in {"INBOX", "Jaybulb", "All Mail"}
+			repeat with bn in {"INBOX", "Jaybulb"}
 				try
-					repeat with m in (messages of mailbox bn of a whose date received > cutoff)
-						try
-							if (subject of m contains app_) or (content of m contains app_) then set r to r & (id of m) & " | " & (date received of m as string) & " | " & (sender of m) & " | " & (subject of m) & linefeed
-						end try
+					set b to mailbox bn of a
+					set k to count of messages of b
+					if k > 80 then set k to 80 -- newest first, and one request for the lot: asking message by message takes minutes
+					set {idList, subList, fromList, whenList} to {id, subject, sender, date received} of messages 1 thru k of b
+					repeat with i from 1 to k
+						if item i of whenList > cutoff then
+							set f to item i of fromList
+							set hit to (item i of subList) contains app_
+							if not hit and f does not contain "reply" and f does not contain "notif" then
+								try
+									set hit to (content of message i of b) contains app_
+								end try
+							end if
+							if hit then set r to r & (item i of idList) & " | " & (item i of whenList as string) & " | " & f & " | " & (item i of subList) & linefeed
+						end if
 					end repeat
 				end try
 			end repeat

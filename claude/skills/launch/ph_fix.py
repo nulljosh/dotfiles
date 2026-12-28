@@ -41,6 +41,12 @@ PRICING['talli-2']='free'
 PRICING.update({'co-stanza':'free','keyrate':'free','elah':'free','temida':'free','mailbag':'free'})
 REN['vancouver-vice']=dict(name='Crimecouver',tagline="Welcome to Vancouver. Don't get caught.",site='https://vancouvervice.jaybulb.com/?ref=ph',desc='An open-world crime game set in the real Vancouver, built from its actual street map. Steal a car on Granville, lose the cops on the Burrard Bridge and watch the stars climb. Play in your browser, or get it for Mac, Windows, Linux and Android. Formerly Vancouver Vice.',logo=None)
 PRICING['vancouver-vice']='free'
+REN['airwell']=dict(name='Airwell',tagline='A quiet minute for your breath.',site='https://airwell.jaybulb.com/?ref=ph',desc='Guided breathing for iPhone and Mac. Box, 4-7-8, Relax and Coherent, or build your own. A circle sets the pace, a soft tap marks each change. Five themes and your own colours, 11 languages, no account, nothing leaves your device.',logo=None)
+REN['healstack']=dict(name='Comfrey',tagline='Track what you take, and what it does',site='https://comfrey.jaybulb.com/?ref=ph',desc='Log a dose in two taps, look up harm reduction notes, and see how sleep, heart rate and habits move over time. Reflexology maps for feet and hands too. Your data stays yours. Formerly Machaon, which is still its App Store name.',logo=None)
+REN['lexly']=dict(name='Patois',tagline='Learn the way people really talk',site='https://patois.jaybulb.com/?ref=ph',desc='Short lessons in 18 languages and 110 other courses. Hear it, say it, keep your streak. On the web, iPhone and Mac.',logo=None)
+PRICING.update({'airwell':'free_options','healstack':'free_options','lexly':'free_options'})
+REN['hermes-8']=dict(name='Cyllene',tagline='Now part of Trippy',site='https://cyllene.jaybulb.com',desc="Cyllene showed App Store Connect in one Mac window. That is now built into Trippy, which also works through your GitHub issues, fixes red builds and shows what your apps make.",logo=None)
+PRICING.update({'hermes-8':'free','jmux-2':'free','flamingo-7':'free','trippy':'free'})
 def set_logo(url):
     r=ph.js("(function(){var bs=[...document.querySelectorAll('button')].filter(b=>b.innerText.trim()=='Paste a URL');bs[0].click();return 'c'})()",5)
     if r is None: ph.sysev(url); time.sleep(5); return 'prompt'

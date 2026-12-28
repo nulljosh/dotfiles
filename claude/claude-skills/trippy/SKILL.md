@@ -17,16 +17,16 @@ Works as `/loop /trippy until all issues are resolved`. Done means: 0 open issue
 Count each pile on the board and take the smallest one to zero before starting the next. One App Store rejection goes before four red tests, and those go before twenty pull requests. Issues and pull requests are always the biggest piles, so they come last, and they are never a reason to leave a small pile waiting. Two piles of the same size: take the one higher in this list. A pile that waits on a machine or on Apple does not block the next one: start it, move on, and come back.
 
 1. **App Store.** Rejected first, then versions stuck in PREPARE_FOR_SUBMISSION. The rules for sending are in `/distribution`.
-2. **Red main.** `gh run view <id> --log-failed`. An empty log with a job marked "cancelled" never got a Mac: `gh run rerun <id> --failed`, nothing to fix. "Unable to find a device" on an Intel Mac means its simulators were not ready: rerun, or boot one first with `simctl bootstatus`. "My Mac's macOS 15 doesn't match" means the workflow needs `macos-26`. "Failed to CreateArtifact: ENOTFOUND" or a 503 from a download is the machine's network: rerun. Cloudflare error 10000 means the repo's key lacks Pages: Edit.
-3. **Green pull requests.** Read the whole diff first, every time. Then `merge.py board.json repo#1 repo#2`. It pins each to the commit you read and refuses drafts, red, unfinished and untested ones.
-4. **Red pull requests.** Compare with main first: a check that is red on both is main's problem, fix it once there.
-5. **Conflicts.** Several in one repo touching the same lines (Joshua Tree's version number, a roadmap) go into one combined branch, and the originals close when it merges.
+2. **Red main.** `gh run view <id> --log-failed`. An empty log with a job marked "cancelled" never got a Mac: `gh run rerun <id> --failed`, nothing to fix. "Timed out waiting for AX loaded notification" is the simulator not starting: rerun. "Unable to find a device" on an Intel Mac means its simulators were not ready: rerun, or boot one first with `simctl bootstatus`. "My Mac's macOS 15 doesn't match" means the workflow needs `macos-26`. "Failed to CreateArtifact: ENOTFOUND" or a 503 from a download is the machine's network: rerun. Cloudflare error 10000 means the repo's key lacks Pages: Edit.
+3. **Green pull requests.** Read the whole diff first, every time. Two that do the same job mean the issue was filed twice (same title, same minute): keep the better one, join both halves when they touch the same lines, and close the twin issue through the API with `state_reason=duplicate` (`gh issue close` has no such reason). Then `merge.py board.json repo#1 repo#2`. It pins each to the commit you read and refuses drafts, red, unfinished and untested ones.
+4. **Red pull requests.** Compare with main first: a check that is red on both is main's problem, fix it once there. "Timed out while evaluating UI query" or "main thread busy for 30.0s" on an Intel Mac is the test, not the machine: make it read the whole screen in a loop (`try? app.snapshot()`), as the `PaywallTests` in Patois and Epiphany do. A rerun only hides it.
+5. **Conflicts.** Several in one repo touching the same lines (Joshua Tree's version number, a roadmap) go into one combined branch, and the originals close when it merges. A conflict in a one-paragraph changelog (Kernel): merge it one sentence per line with `git merge-file`. Before resolving a pile, check whether a joined pull request already holds the others.
 6. **Issues.** Since 2.10.0 a stuck issue in Trippy asks a question with answers to press, so nothing is "left for Joshua": answer what the code settles, and leave real choices to them. Check the live page or the code before doing anything: many are done already. Close one at a time with the proof, and delete its roadmap line in the same change. Never close in bulk.
 
 ## 3. What to look for in a diff
 - It does what the issue asks, and "Part of" is honest about what is left. Merging a "Part of" does not close the issue.
 - "I could not run anything here" is normal for Trippy's fixes. The tests on GitHub are the proof, so check that they cover that part of the code. Duke and Stormy never build their apps in CI: build those first.
-- Anything visual gets looked at before it merges: no beige, no serif, no stock art.
+- Anything visual gets looked at before it merges: no beige, no serif, no stock art. Where the repo has UI tests (Patois, Epiphany, Tocks, Trippy), add one that reaches the screen, checks the claim and takes a picture; the pictures come down as the run's `shots` or `mac`.
 - Hold it, do not merge it, when it changes a price, a name, what is sent to Apple, or real account data.
 
 ## 4. The machine queue
@@ -55,6 +55,7 @@ Money, names, a sign-in with a code, a Cloudflare key, a reply to Apple that onl
 ## Rules
 - Before pushing a joined Joshua Tree branch, run `tools/checks/godfile-check.sh` too and gate the push on it with `&&`: joining small changes can push a file over its line limit. Run its emulator checks one at a time, because two at once make the app grid check fail.
 - Join `cd` and a recursive `grep` with `&&`: after a failed `cd` it searches the whole home folder.
+- `gh api graphql --paginate` only moves on when the variable is called `$endCursor`; any other name asks for page one forever. zsh does not split `$var`, so loop over run ids with `while read`.
 - One background job at a time, and commands that finish in about a minute. When Joshua says wind down, stop the subagent straight away, then save what it left unpushed.
 - A pull request with a `claude-pr-steward` label belongs to PR Steward. Leave it alone and say so once.
 - Never sweep from the command line while the Trippy app is sweeping.

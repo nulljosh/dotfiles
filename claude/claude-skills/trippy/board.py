@@ -43,7 +43,7 @@ def runs(r):
     red, seen = [], set()
     d = gh(f"repos/{OWNER}/{n}/actions/runs?branch={b}&per_page=40&exclude_pull_requests=true") or {}
     for x in d.get("workflow_runs", []):          # newest first: the last finished run of each workflow counts
-        if x["status"] != "completed" or x["name"] in seen or x["conclusion"] in ("skipped", "cancelled"): continue
+        if x["status"] != "completed" or " - Update #" in x["name"] or x["name"] in seen or x["conclusion"] in ("skipped", "cancelled"): continue
         seen.add(x["name"])
         if x["conclusion"] != "success": red.append(dict(repo=n, flow=x["name"], why=x["conclusion"], id=x["id"], at=x["created_at"], event=x["event"]))
     q = [dict(repo=n, flow=x["name"], branch=x["head_branch"], state=s, at=x["created_at"], id=x["id"])

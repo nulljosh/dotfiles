@@ -37,6 +37,9 @@ Count each pile on the board and take the smallest one to zero before starting t
 - A film or UI test on GitHub's Intel Macs: let the app's first start finish before the camera or the clock starts. It can take minutes.
 
 - Before squashing a joined pull request, check each `Fixes` line: one that was never measured or pressed (a lag, a button) becomes `Part of`.
+- A failed UI test is read from its screen recording before anything is rerun (`gh run download` the pictures into a new empty folder, make a sheet of frames). On 2026-12-28 that showed a real Patois bug (Check hidden under the tab bar) and a lost tap on a permission alert.
+- On a slow simulator, tap a permission alert until it is gone, and reopen the app when the test store says "Subscription Unavailable".
+- When the Apple silicon line is empty (jobs cancelled unstarted after 90 minutes), move the job to `macos-26-intel`.
 
 ## 5. After a merge
 Close pull requests that went in through a joined one with exactly "Merged as part of #N.": Trippy reads that wording and goes on to the next part.

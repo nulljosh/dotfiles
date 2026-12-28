@@ -131,3 +131,12 @@ APPS['flamingo']=dict(name='Flamingo',tagline=kit('flamingo','Tagline (<=60 char
   gallery=[RAW+'flamingo/main/launch/gallery/'+g for g in ['01-map.png','02-hundred.png','03-together.png','04-search.png','05-phone.png']],
   cats=['Games','Maps and GPS'],tags=['Games','Maps','Open Source'],pricing='free',
   comment=kit('flamingo','First comment (maker story):'),date='Dec 16')
+
+# 2026-12-28: Ho Ho Horde, the one live app that had no page
+_h='https://raw.githubusercontent.com/nulljosh/hohohorde/6f88cde8770af97a6341ea6a4e7eca9440ecbed6/'
+APPS['hohohorde']=dict(name='Ho Ho Horde',tagline='Light twelve houses before midnight on Christmas Eve',
+  desc='A Christmas survivors game made out of all my other games. Your weapons fire by themselves, you choose where to stand, and behind every door is fifteen seconds of a different game. Free, in your browser or on iPhone.',
+  url='https://hohohorde.jaybulb.com/?ref=ph',github='https://github.com/nulljosh/hohohorde',
+  logo=_h+'launch/icon-1024.png',gallery=[_h+'docs/steam/shot_%d.png'%i for i in range(1,7)],
+  cats=['Games'],tags=['Games','Open Source','Indie Games'],pricing='free',date='Dec 29',
+  comment="Hi, I'm Josh. I made this out of all my other games. It is Christmas Eve in Gastown and every window is dark. Light twelve houses before midnight, and behind each door is fifteen seconds of something else I've built: bricks, snake, a 1968 kingdom game and more. The whole game is one C file with no libraries. It runs in your browser with nothing to install. Tell me which door you liked best.")

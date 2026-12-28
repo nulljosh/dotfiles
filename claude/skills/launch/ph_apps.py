@@ -140,3 +140,42 @@ APPS['hohohorde']=dict(name='Ho Ho Horde',tagline='Light twelve houses before mi
   logo=_h+'launch/icon-1024.png',gallery=[_h+'docs/steam/shot_%d.png'%i for i in range(1,7)],
   cats=['Games'],tags=['Games','Open Source','Indie Games'],pricing='free',date='Dec 29',
   comment="Hi, I'm Josh. I made this out of all my other games. It is Christmas Eve in Gastown and every window is dark. Light twelve houses before midnight, and behind each door is fifteen seconds of something else I've built: bricks, snake, a 1968 kingdom game and more. The whole game is one C file with no libraries. It runs in your browser with nothing to install. Tell me which door you liked best.")
+
+# 2026-12-28: finishes the old "Noema" draft under its new name
+eg=sections('ergot/launch/producthunt.md')
+def esec(h): return eg.split('\n'+h,1)[1].split('\n',1)[1].split('\n\n',1)[0].strip() if h!='First comment' else eg.split('First comment (maker story):\n',1)[1].split('\n\nPricing line:')[0].strip()
+APPS['ergot']=dict(name='Ergot',tagline=esec('Tagline'),desc=esec('Description'),
+  url='https://ergot.jaybulb.com/?ref=ph',github='https://github.com/nulljosh/ergot',
+  logo=RAW+'ergot/main/brand/icon-1024.png',gallery=[RAW+'ergot/main/launch/gallery/0%d-site.png'%i for i in (1,2,3)],
+  cats=['Education','Science'],tags=['Education','Open Source','Science'],pricing='free',
+  comment=esec('First comment'),date='Jan 6')
+
+# 2026-12-28: finishes the old "Weather" draft under its new name
+st=sections('stormy/launch/producthunt.md')
+def ssec(h): return st.split('\n'+h,1)[1].split('\n',1)[1].split('\n\n',1)[0].strip()
+APPS['stormy']=dict(name='Stormy',tagline=ssec('Tagline'),desc=ssec('Description'),
+  url='https://stormy.jaybulb.com/?ref=ph',github='https://github.com/nulljosh/stormy',
+  logo=RAW+'stormy/main/brand/icon-1024.png',gallery=[RAW+'stormy/main/launch/gallery/0%d-forecast.png'%i for i in (1,2,3)],
+  cats=['Weather','Productivity'],tags=['Weather','Productivity','Web App'],pricing='free',
+  comment=st.split('First comment (maker story):\n',1)[1].split('\n\nPricing line:')[0].strip(),date='Jan 7')
+
+# 2026-12-28: the two games
+APPS['lantern-jack']=dict(name='Lantern Jack',tagline='Survive ten minutes, beat the boss, let the sun out',
+  desc='A small survivors game. You move, your weapons fire on their own and the crowd keeps growing. Three fields, five heroes, seven weapons that can evolve. Free in the browser and on Mac, Windows and Linux. No ads, no account.',
+  url='https://lanternjack.jaybulb.com/?ref=ph',github='https://github.com/nulljosh/lantern-jack',
+  logo=RAW+'lantern-jack/main/docs/brand/icon-1024.png',gallery=[RAW+'lantern-jack/main/'+p for p in ('site/img/field.png','site/img/marsh.png','docs/brand/social.png')],
+  cats=['Games'],tags=['Games','Indie Games','Open Source'],pricing='free',
+  comment="Hi, I'm Josh. Lantern Jack is a small survivors game. You only steer, your weapons do the firing, and a run lasts ten minutes.\n\nPick one of five heroes and fight through the Field, the Marsh or the Orchard. Get a weapon to level 5 while you own its partner and it can evolve. Then face the boss.\n\nThe first time you press Play there is a one minute lesson. It works with keys, a game pad or a finger. It was inspired by Alex Sagherian and it is open source under Apache 2.0.\n\nTell me which hero you win with, and where it feels too easy or too hard.",date='Jan 8')
+APPS['ringtails']=dict(name='Ringtails',tagline="A party game for 1 to 8 in somebody else's house",
+  desc='Run, jump and shove through quick games, back to back, until one of you is dancing on the podium. 1 to 8 players as a raccoon, a penguin, a duck and more. Keyboard, gamepads or phone. Bots fill empty seats. Free in the browser, nothing to install.',
+  url='https://ringtails.jaybulb.com/?ref=ph',github='https://github.com/nulljosh/ringtails',
+  logo=RAW+'ringtails/main/godot/assets/ios_icon.png',gallery=[RAW+'ringtails/main/'+p for p in ('docs/ringtails.jpg','launch/gallery/rumble.jpg','launch/gallery/snacks.jpg','launch/gallery/hero.jpg')],
+  cats=['Games'],tags=['Games','Indie Games','Web App'],pricing='free',
+  comment="Hi, I'm Josh. Ringtails is a party game for the couch: eight animals, a house that isn't theirs, and a string of quick games like Table Rumble, Crumbly Floor and Mop Spin.\n\nBetween games you all run down a hallway with three doors, and the door with the most animals at it picks what comes next. Knocked out? You can still throw pies.\n\nEverybody plays at once, on a keyboard, gamepads or a phone held sideways, and bots take the empty seats. It is free and runs in the browser.\n\nTell me which game your group asks for twice.",date='Jan 12')
+
+APPS['bedtime']=dict(name='Bedtime',tagline='Run the house until everyone is asleep',
+  desc="A small pixel game. Your daughter is the moon in Friday's play, she tells you on Monday, and there is no moon suit. Three kids, two tiny dogs and about thirteen hours a day, five days. Free in your browser.",
+  url='https://bedtime.jaybulb.com/?ref=ph',github='https://github.com/nulljosh/bedtime',
+  logo=RAW+'bedtime/main/docs/icon.png',gallery=[RAW+'bedtime/main/'+p for p in ('site/og.png','launch/gallery/01-play.png','launch/gallery/02-play.png','launch/gallery/03-play.png')],
+  cats=['Games'],tags=['Games','Indie Games','Web App'],pricing='free',
+  comment="Hi, I'm Josh. Bedtime is a small game about running a house. Tap a place or a child and you run there. Yellow bubbles are errands, white bubbles are children, and the children do not care about the yellow ones.\n\nFive days, each with something new: a school run, the dog, rain, a power cut, and then the play. The code draws every pixel itself and there are no libraries. It is free, open source and plays in the browser.\n\nTell me which day got you.",date='Jan 13')

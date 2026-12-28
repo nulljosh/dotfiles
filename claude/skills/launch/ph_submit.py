@@ -151,7 +151,7 @@ def run(key):
     # pricing
     click('Add pricing',False); time.sleep(2); js("var r=document.querySelector('[role=dialog] input[value=%s],dialog input[value=%s]');r&&r.click();1"%(a['pricing'],a['pricing'])); time.sleep(1); js("(function(){var d=document.querySelector('[role=dialog],dialog');var b=[...d.querySelectorAll('button')].find(x=>x.innerText.trim()=='Done');b&&b.click();return 1})()"); time.sleep(2)
     # tags
-    click('Add launch tags',False); time.sleep(2); print(' tags',pick(a['tags'])); click('Done'); time.sleep(2)
+    click('Add launch tags',False); time.sleep(5); print(' tags',pick(a['tags'])); click('Done'); time.sleep(2)
     # comment
     c=json.dumps(a['comment'])
     js("(function(){var e=document.querySelector('[contenteditable=true]');e.focus();document.execCommand('selectAll');document.execCommand('insertText',false,%s);return 1})()"%c); time.sleep(2)

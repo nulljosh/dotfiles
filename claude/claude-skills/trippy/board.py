@@ -45,8 +45,6 @@ def runs(r):
     for x in d.get("workflow_runs", []):          # newest first: the last finished run of each workflow counts
         if x["status"] != "completed" or " - Update #" in x["name"] or x["name"] in seen or x["conclusion"] in ("skipped", "cancelled"): continue
         seen.add(x["name"])
-        # A Dependabot update that failed is stale once no alert is open: the fix went in another way.
-        if x["event"] == "dynamic" and x["conclusion"] != "success" and gh(f"repos/{OWNER}/{n}/dependabot/alerts?state=open&per_page=1") == []: continue
         if x["conclusion"] != "success": red.append(dict(repo=n, flow=x["name"], why=x["conclusion"], id=x["id"], at=x["created_at"], event=x["event"]))
     q = [dict(repo=n, flow=x["name"], branch=x["head_branch"], state=s, at=x["created_at"], id=x["id"])
          for s in ("queued", "in_progress") for x in (gh(f"repos/{OWNER}/{n}/actions/runs?status={s}&per_page=50") or {}).get("workflow_runs", [])]

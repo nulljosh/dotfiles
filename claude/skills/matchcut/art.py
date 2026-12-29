@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 cmd, P = sys.argv[1], sys.argv[2]; os.makedirs(P, exist_ok=True); J = P + "/pool.json"
 pool = json.load(open(J)) if os.path.exists(J) else {}
-M = P + "/marks.json"; marks = json.load(open(M)) if os.path.exists(M) else {"skip": [], "used": {}}   # apart from the pool, so a pick can run while an add does
+M = P + "/marks.json"; marks = json.load(open(M)) if os.path.exists(M) else {"skip": [], "by": {}}   # apart from the pool, so a pick can run while an add does
 save = lambda: json.dump(marks, open(M, "w"), indent=1)
 def curl(*a): time.sleep(.15); return subprocess.run(["curl", "-sSf", "--retry", "2", *a], capture_output=True, check=True).stdout
 def wall(c):   # a corner of plain grey is a studio wall, not the work
@@ -46,11 +46,12 @@ if cmd == "add":
 elif cmd == "skip":
     marks["skip"] = sorted({*marks["skip"], *sys.argv[3:]}); save(); print(len(set(pool) - set(marks["skip"])), "left to pick from")
 else:
+    app = os.path.basename(os.path.normpath(sys.argv[3])); marks["by"] = {i: a for i, a in marks.get("by", {}).items() if a != app}
     d, acc = sys.argv[3], sys.argv[4].lstrip("#"); rnd = random.Random(sys.argv[5] if len(sys.argv) > 5 else d)
     h = colorsys.rgb_to_hsv(*(int(acc[k:k + 2], 16) / 255 for k in (0, 2, 4)))[0]; off = lambda a, b: min(abs(a - b), 1 - abs(a - b))
-    ids = [i for i in pool if i not in marks["skip"]]; score = lambda i: pool[i]["sat"] * 1.8 + rnd.random() * .35 - marks["used"].get(i, 0) * .25
+    ids = [i for i in pool if i not in marks["skip"] and marks.setdefault("by", {}).get(i, app) == app]; score = lambda i: pool[i]["sat"] * 1.8 + rnd.random() * .35
     near = sorted((i for i in ids if off(pool[i]["hue"], h) < .09), key=score, reverse=True)[:6]; rest = sorted((i for i in ids if i not in near), key=score, reverse=True)[:20 - len(near)]
     L = sorted(near + rest, key=lambda i: pool[i]["light"]); rnd.shuffle(slow := L[4:]); art = slow[:13] + L[:4][::-1] + slow[13:]        # the last four before the app are the darkest, so eight cuts a second never flash
     shutil.rmtree(d + "/art", ignore_errors=True); os.makedirs(d + "/art")
-    for i in art: shutil.copy("%s/%s.jpg" % (P, i), d + "/art"); marks["used"][i] = marks["used"].get(i, 0) + 1
+    for i in art: shutil.copy("%s/%s.jpg" % (P, i), d + "/art"); marks["by"][i] = app
     save(); open(d + "/credits.md", "w").write("Pictures: Cleveland Museum of Art, Open Access (CC0)\n\n" + "".join("- [%(title)s](%(url)s), %(date)s\n" % pool[i] for i in art)); print(json.dumps(art))

@@ -18,7 +18,7 @@ Write `film.json` with name, url, master (the icon SVG), empty hero, art and sho
 
 ## 2. The pictures
 One shared pool, `~/Documents/Code/launch/promo/_art`, of public domain (CC0) glass, textiles, prints and paintings. Run with `uv run -q --with pillow --with numpy python art.py`:
-- `pick POOL DIR "#accent" SEED` copies 20 to the app, some near its colour, the least used first, the darkest just before the app opens. It prints the `art` list for `film.json`.
+- `pick POOL DIR "#accent" SEED` copies 20 to the app, some near its colour, never one another app already has, the darkest just before the app opens. It prints the `art` list for `film.json`.
 - `add POOL 7 "query" ...` grows it, slowly and one at a time. Look at `sheet-*.jpg` and `skip` anything with a studio wall, a portrait or half a person (two faces fight), no colour, or anything sacred: scripture, a prayer niche, a god, a crucifixion. A cartoon face goes on top of it.
 
 ## 3. The app
@@ -29,7 +29,7 @@ Whole answers in frame, no focus ring, no model or vendor names if a screen can 
 Three cards, 2 to 3 words each, all the same shape ("No ads." "No account." "No internet."). Each must be true today: check the README. No price, no rating.
 
 ## 4. The music
-`uv run -q --with numpy python score.py DIR/music.m4a KEY TUNE`: KEY from -5 to 5, TUNE 0 to 2. Do not give two apps the same pair in a row.
+`uv run -q --with numpy python score.py DIR/music.m4a APPNAME` (add `--tick` for a clock app). The name picks the key, mode, chords, lead voice, drums and melody. Read the line it prints: if another app got the same voice and drums, pass a variant name such as `name2`. Never reuse another app's music or pictures.
 
 ## 5. Look, then render
 `node film.mjs DIR --sheet` and `--sheet --tall`, read them, fix, repeat. Then without `--sheet`: `explore.mp4` and `ad.mp4`, about a minute each.

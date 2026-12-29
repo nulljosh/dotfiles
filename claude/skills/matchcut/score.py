@@ -1,14 +1,29 @@
 #!/usr/bin/env python3
-"""The music: one piece in 120 to the minute, so every beat is half a second and every cut in film.mjs sits on one.
+"""The music: one piece per app, in 120 to the minute, so every beat is half a second and every cut in film.mjs sits on one.
 Everything is made here from sums of sines and noise (the voices come from Joshua Tree's tools/film/score.py), so there is nothing to credit.
-Usage: score.py out.m4a [semitones up or down] [melody 0-2] [--tick]   (numpy and ffmpeg)"""
-import subprocess, sys, tempfile, wave
+Usage: score.py out.m4a APPNAME [--tick]
+The name picks the key, mode, chords, lead voice, drums and melody, so no two apps sound alike. The beat grid is the same for all.   (numpy and ffmpeg)"""
+import subprocess, sys, tempfile, wave, zlib
 import numpy as np
 
 RATE, BEAT, SECS, TAU = 48000, .5, 31, 2 * np.pi
 NAMES = {"C": 0, "C#": 1, "D": 2, "D#": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#": 8, "A": 9, "A#": 10, "B": 11}
-ARGS = [a for a in sys.argv[2:] if a != "--tick"]; KEY, TUNE, TICK = int((ARGS + [0])[0]), int((ARGS + [0, 0])[1]), "--tick" in sys.argv
-hz = lambda s: 440 * 2 ** ((12 * (int(s[-1]) + 1) + NAMES[s[:-1]] - 69 + KEY) / 12)
+SEED, TICK = sys.argv[2].lower(), "--tick" in sys.argv
+R = np.random.default_rng(zlib.crc32(SEED.encode())); pick = lambda l: l[int(R.integers(len(l)))]
+MAJOR, MINOR, DORIAN, LYDIAN = (0, 2, 4, 5, 7, 9, 11), (0, 2, 3, 5, 7, 8, 10), (0, 2, 3, 5, 7, 9, 10), (0, 2, 4, 6, 7, 9, 11)
+S, P = pick(((MAJOR, (0, 4, 5, 3)), (MAJOR, (0, 5, 3, 4)), (MINOR, (0, 5, 2, 6)), (DORIAN, (0, 3, 0, 6)), (LYDIAN, (0, 1, 5, 1)), (MINOR, (0, 3, 6, 4)), (MAJOR, (3, 4, 2, 5))))
+VOICE = pick(("marimba", "glass", "musicbox", "nylon", "reed", "tine"))
+STYLE = pick(("backbeat", "four", "half", "broken"))
+KEY = int(R.integers(-5, 6))
+# (overtone, loudness, how fast it dies), attack
+VOICES = {"marimba": (((1, 1, 5.5), (3.93, .2, 17), (9.2, .07, 42), (2, .22, 8)), .0025), "glass": (((1, .7, 2.2), (1.003, .4, 2.2), (2.76, .35, 4), (5.4, .15, 9)), .004),
+          "musicbox": (((1, 1, 4), (2, .4, 7), (6.27, .22, 14)), .0015), "nylon": (((1, 1, 4), (2, .5, 7), (3, .33, 10), (4, .2, 14), (5, .12, 18)), .003),
+          "reed": (((1, 1, 1.8), (3, .3, 2.4), (5, .14, 3), (2.003, .15, 2)), .022), "tine": (((1, .8, 3), (1.006, .35, 3), (7, .12, 20), (2, .2, 6), (4, .1, 10)), .003)}
+hz = lambda m: 440 * 2 ** ((m + KEY - 69) / 12)
+note = lambda d: 62 + S[d % 7] + 12 * (d // 7)                       # the d-th step of the scale, from D4
+low_root = lambda r: note(r) - (12 if note(r) > 66 else 0)
+chord = lambda r: [note(r + k) - note(r) + low_root(r) for k in (0, 2, 4, 7)]
+deep = lambda r: low_root(r) - 24
 rng = np.random.default_rng(1010)
 n = SECS * RATE
 bus = {k: np.zeros((n, 2)) for k in ("pluck", "pad", "bass", "drum", "tick")}
@@ -29,10 +44,10 @@ def low(x, f, k=2):
     F = np.fft.rfft(x, axis=0); q = np.fft.rfftfreq(len(x), 1 / RATE); q = q if x.ndim == 1 else q[:, None]; return np.fft.irfft(F / (1 + (q / f) ** (2 * k)) ** .5, len(x), axis=0)
 
 
-def mallet(beat, note, vol, pan=0, bright=.6, ring=1.1):
-    f, t = hz(note), np.arange(int(ring * RATE)) / RATE
-    s = np.sin(TAU * f * t) * np.exp(-t * 5.5 / ring) + bright * .34 * np.sin(TAU * 3.93 * f * t) * np.exp(-t * 17) + bright * .12 * np.sin(TAU * 9.2 * f * t) * np.exp(-t * 42) + .22 * np.sin(TAU * 2 * f * t) * np.exp(-t * 8 / ring)
-    put("pluck", beat, s * shape(len(t), .0025, .3), vol, pan)
+def mallet(beat, m, vol, pan=0, bright=.6, ring=1.1):
+    f, t = hz(m), np.arange(int(ring * RATE)) / RATE; parts, attack = VOICES[VOICE]
+    s = sum(a * (bright * 1.6 if r > 1.5 else 1) * np.sin(TAU * r * f * t) * np.exp(-t * d / ring) for r, a, d in parts)
+    put("pluck", beat, s * shape(len(t), attack, .3), vol * .9, pan)
 
 
 def bass(beat, note, vol, beats):
@@ -63,46 +78,52 @@ def tick(beat, vol):   # the escapement: a click and the case it sits in. Tick o
     put("tick", beat, s * shape(len(t), .0008, .03), vol, -.12 if beat % 2 == 0 else .12)
 
 
-CH = {"D": ("D", "D4 F#4 A4 D5"), "Bm": ("B", "D4 F#4 B4 D5"), "G": ("G", "D4 G4 B4 D5"), "A": ("A", "E4 A4 C#5 E5")}
-deep = lambda r: r + ("2" if r == "D" else "1")
-RUN = [0, 2, 1, 3, 2, 1, 0, 2, 3, 1, 2, 0, 1, 3, 2, 1]
-up = lambda notes: [c[:-1] + str(int(c[-1]) + 1) for c in notes]
+RUN, PLAYS = R.integers(0, 4, 16), R.random(16) < .85; PLAYS[0] = True
+KICKS, SNAPS = {"backbeat": ((0, 1.5), (1,)), "four": ((0, 1), (.5, 1.5)), "half": ((0,), (2,)), "broken": ((0, .75, 2.5), (1, 3))}[STYLE]
 
 
-def groove(at, chord, beats, vol, full):
-    root, notes = CH[chord][0], CH[chord][1].split(); hi = up(notes)
-    for i in range(int(beats * 2)): mallet(at + i / 2, (hi if i % 4 == 0 else notes)[RUN[i % 16]], vol * (1.3 if i % 4 == 0 else .8), .5 * np.sin(i * 1.7), .8)
+def groove(at, r, beats, vol, full):
+    notes = chord(r)
+    for i in range(int(beats * 2)):
+        if PLAYS[i % 16]: mallet(at + i / 2, notes[RUN[i % 16]] + (12 if i % 4 == 0 else 0), vol * (1.3 if i % 4 == 0 else .8), .5 * np.sin(i * 1.7), .8)
     pad(at, notes, .22 if full else .14, beats, .12, .5)
-    for k in np.arange(0, beats, 2):
-        kick(at + k, .9); bass(at + k, deep(root), .44, 1.4)
-        if full: snap(at + k + 1, .5); kick(at + k + 1.5, .55); bass(at + k + 1.5, deep(root), .30, .5)
+    bar = 4 if STYLE in ("half", "broken") else 2
+    for k in np.arange(0, beats, bar):
+        for j, o in enumerate(KICKS):
+            if o < beats - k and (full or j == 0): kick(at + k + o, .9 if j == 0 else .55); bass(at + k + o, deep(r), .44 if j == 0 else .30, 1.4 if j == 0 else .5)
+        for o in SNAPS:
+            if full and o < beats - k: snap(at + k + o, .5 if STYLE != "four" else .28)
 
 
-TUNES = (((28, "A5", 1.6), (29.5, "F#5", 1.2), (30.5, "E5", 1.2), (31, "F#5", 1.4), (32, "D6", 1.6), (33.5, "B5", 1.2), (34, "A5", 1.6), (35.5, "F#5", 1.2), (36, "B5", 1.6), (37.5, "A5", 1.2), (38, "G5", 1.6), (39, "F#5", 1.2), (39.5, "E5", 1.2)),
- ((28, "F#5", 1.2), (28.5, "A5", 1.2), (29, "D6", 1.8), (30.5, "C#6", 1), (31, "A5", 1.6), (32, "F#5", 1.2), (32.5, "B5", 1.2), (33, "D6", 1.8), (34.5, "C#6", 1), (35, "B5", 1.6), (36, "G5", 1.2), (36.5, "B5", 1.2), (37, "D6", 1.8), (38.5, "B5", 1), (39, "A5", 1.6)),
- ((28, "D6", 1.8), (29, "C#6", 1.2), (30, "A5", 1.8), (32, "B5", 1.8), (33, "A5", 1.2), (34, "F#5", 1.8), (36, "G5", 1.2), (37, "A5", 1.2), (38, "B5", 1.2), (39, "C#6", 1.6)))
 ART = [0, 2, 4, 6, 8, 9, 10, 11, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.25, 15.5, 15.75]          # one note to a picture, climbing
-CLIMB = "D4 A4 F#4 B4 A4 D5 B4 E5 D5 F#5 E5 A5 F#5 B5 A5 B5 C#6 E6".split()
+ZIG = pick(((0, 4, 2), (0, 2, 1, 3), (0, 4, 1, 5), (0, -1, 2, 1), (0, 7, 4)))
 if TICK:
     for i in range(62): tick(i, .50 if i < 16 or 22 <= i < 28 or i >= 47 else .22)
-for i, (b, c) in enumerate(zip(ART, CLIMB)): mallet(b, c, .26 + .008 * i, .4 * (-1) ** i, .5 + .02 * i, 1.6 if b < 8 else 1.1)
-pad(0, ["D3", "A3"], .13, 8, 2); pad(8, ["B2", "F#3", "D4"], .16, 4, .8); pad(12, ["A2", "E3", "C#4"], .20, 4, .6, .3)
+for i, b in enumerate(ART): mallet(b, note(round(i * .7) + ZIG[i % len(ZIG)]), .26 + .008 * i, .4 * (-1) ** i, .5 + .02 * i, 1.6 if b < 8 else 1.1)
+pad(0, [note(0) - 12, note(4) - 12], .13, 8, 2); pad(8, [m - 12 for m in chord(P[2])[:3]], .16, 4, .8); pad(12, [m - 12 for m in chord(P[3])[:3]], .20, 4, .6, .3)
 for b in (8, 10, 12, 13, 14, 15): kick(b, .35 + .05 * (b - 8))
-groove(16, "D", 4, .20, False); groove(20, "G", 2, .20, False)
-for k, (root, notes) in enumerate((("B", "D4 F#4 B4"), ("G", "D4 G4 B4"), ("A", "E4 A4 C#5"))):  # a hit for each card
-    at = 22 + 2 * k; kick(at, .95); bass(at, deep(root), .46, 1.7); pad(at, notes.split(), .22, 1, .02, .5)
-    for j, c in enumerate(notes.split()): mallet(at + .02 * j, c, .30, .3 * (j - 1), .8, 1.6)
+groove(16, P[0], 4, .20, False); groove(20, P[1], 2, .20, False)
+for k, r in enumerate(P[1:]):  # a hit for each card
+    at = 22 + 2 * k; kick(at, .95); bass(at, deep(r), .46, 1.7); pad(at, chord(r)[:3], .22, 1, .02, .5)
+    for j, m in enumerate(chord(r)[:3]): mallet(at + .02 * j, m, .30, .3 * (j - 1), .8, 1.6)
 for i in range(4): snap(27 + i / 4, .10 + .06 * i)
-for at, c in ((28, "D"), (32, "Bm"), (36, "G")): groove(at, c, 4, .17, True)
-for a, c, r in TUNES[TUNE % 3]:
-    mallet(a, c, .40, .1, .9, r + .4); mallet(a, c[:-1] + str(int(c[-1]) - 1), .16, -.1, .5, r + .4)
-for i in range(8): mallet(40 + i / 2, "A5 E5 C#6 A5 E6 C#6 A6 E6".split()[i], .30 + .01 * i, .5 * (-1) ** i, .9); kick(40 + i / 2, .5 + .04 * i) if i % 2 == 0 else snap(40 + i / 2, .35)
-for i in range(12): mallet(44 + i / 4, "D5 F#5 A5 D6 E5 G5 B5 E6 F#5 A5 C#6 E6".split()[i], .30 + .012 * i, .5 * (-1) ** i, 1); snap(44 + i / 4, .14 + .035 * i)
-pad(40, ["A2", "E3", "A3", "C#4"], .26, 7, 2.5, .12); bass(40, "A1", .36, 3.9); bass(44, "A1", .42, 2.8)
-kick(48, 1.1); bass(48, "D2", .55, 8); pad(48, ["D3", "A3", "D4", "F#4", "A4"], .34, 9, .02, 5)       # the icon; then only the tick
-for j, c in enumerate("D4 A4 D5 F#5 A5 D6".split()): mallet(48 + .03 * j, c, .32, .15 * (j - 2.5), .8, 3)
-for a, c in ((52, "A5"), (53, "F#5"), (54, "E5"), (56, "D5")): mallet(a, c, .24, .1, .5, 2.4)
-for j, c in enumerate("D4 F#4 A4 E5".split()): mallet(60 + .04 * j, c, .17, .2 * (j - 1.5), .4, 3)
+MOTIF = pick((((0, 1.5, 2.5, 3), (0, 1, 2)), ((0, .5, 1, 2.5), (0, 1.5, 3)), ((0, 2, 3, 3.5), (.5, 1, 2)), ((0, 1, 1.5, 2, 3.5), (0, 2.5, 3)), ((.5, 1.5, 3), (0, 1, 2, 3.5))))
+where = 3
+for bar, at in enumerate((28, 32, 36)):
+    groove(at, P[bar], 4, .17, True)
+    tones = sorted(chord(P[bar]) + [m + 12 for m in chord(P[bar])])
+    for o in MOTIF[bar % 2]:
+        where = int(np.clip(where + pick((-2, -1, 1, 2)), 1, len(tones) - 1))
+        mallet(at + o, tones[where] + 12, .40, .1, .9, 1.6); mallet(at + o, tones[where], .16, -.1, .5, 1.6)
+last = sorted(chord(P[3]) + [m + 12 for m in chord(P[3])])
+for i in range(8): mallet(40 + i / 2, last[i] + 12, .30 + .01 * i, .5 * (-1) ** i, .9); kick(40 + i / 2, .5 + .04 * i) if i % 2 == 0 else snap(40 + i / 2, .35)
+for i in range(12): mallet(44 + i / 4, last[(i % 4) + i // 4 * 2], .30 + .012 * i, .5 * (-1) ** i, 1); snap(44 + i / 4, .14 + .035 * i)
+pad(40, [m - 12 for m in chord(P[3])], .26, 7, 2.5, .12); bass(40, deep(P[3]), .36, 3.9); bass(44, deep(P[3]), .42, 2.8)
+home = [note(0) - 12, note(4) - 12, note(0), note(2), note(4)]
+kick(48, 1.1); bass(48, deep(0), .55, 8); pad(48, home, .34, 9, .02, 5)       # the icon; then only the tail
+for j, m in enumerate((note(0), note(4), note(7), note(9), note(11), note(14))): mallet(48 + .03 * j, m, .32, .15 * (j - 2.5), .8, 3)
+for a, d in zip((52, 53, 54, 56), pick(((4, 2, 1, 0), (2, 4, 6, 7), (7, 4, 5, 7), (9, 8, 6, 7)))): mallet(a, note(d) + 12, .24, .1, .5, 2.4)
+for j, d in enumerate((0, 2, 4, 8)): mallet(60 + .04 * j, note(d), .17, .2 * (j - 1.5), .4, 3)
 
 echo = bus["pluck"].copy()
 for k, g in ((1, .26), (2, .12)): d = int(k * .75 * BEAT * RATE); echo[d:] += g * low(bus["pluck"], 2600)[:-d, ::(-1) ** k]
@@ -117,4 +138,4 @@ with tempfile.NamedTemporaryFile(suffix=".wav") as f:
     with wave.open(f.name, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(RATE); w.writeframes((s * 32767).astype("<i2").tobytes())
     gain = float(subprocess.run(["ffmpeg", "-hide_banner", "-i", f.name, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr.rsplit("I:", 1)[1].split()[0])
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f.name, "-af", "volume=%.2fdB,alimiter=limit=0.8:level=disabled" % (-16 - gain), "-ar", str(RATE), "-c:a", "aac", "-b:a", "192k", sys.argv[1]], check=True)
-print("score %.1f s, %.1f LUFS before the gain" % (SECS, gain))
+print("score %s: %s, %s drums, chords %s, key %+d, %.1f LUFS before the gain" % (SEED, VOICE, STYLE, P, KEY, gain))

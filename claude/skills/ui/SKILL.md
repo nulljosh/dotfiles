@@ -66,4 +66,6 @@ No word given: work it out from the request and the repo. Read only the file the
 - Keep QA silent: simulator audio plays on the Mac.
 
 ## Before saying done
+Pages with moving canvases: count frames at 4x CPU slowdown (CDP `Emulation.setCPUThrottlingRate`). Draw dithered canvases with one `putImageData`, not a `fillRect` per dot, and pause what is off screen (Chudflare's home page ran at 16 fps after passing every other check).
+
 Controls in a row share a height. Every gap is on the grid. Dark mode and a phone width both look intentional. Text stays readable over a light photo and a dark photo. No console errors. Then commit, push and deploy.

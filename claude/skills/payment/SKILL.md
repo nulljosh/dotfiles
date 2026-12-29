@@ -14,6 +14,11 @@ description: Give an App Store app the standard paid setup (free download, 3-day
 - Anyone who had the app before the paid version keeps everything.
 - Stay free: Temida, Sighting, Elah, Blackcomb, Plaintxt, Doorstock, Flamingo, Talli, Scrounger, Coda (the last four: decided 2026-12-18).
 
+## Paywall copy worth testing (from saved posts, 2026-12-28)
+
+- Before the plans, one screen on how the trial works: free today, the day it charges, how to cancel. Promise a reminder only if the app really sends one.
+- One main button ("Try free"), other plans one tap away. Price, period and renewal terms stay readable beside it (3.1.2).
+
 ## Joshua's own account has Pro everywhere
 
 - Apps with accounts: the server's one `isPro` gate returns true for emails in the `ADMIN_EMAILS` secret, as `epiphany/server/api/gates.js` does. Never put the address in code, docs or the app.

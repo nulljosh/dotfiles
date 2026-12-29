@@ -58,7 +58,8 @@ Missing live URL → stop and report; don't launch a dead page.
    head), reusing the PH tagline/description. Generate `og.png` from the first gallery image if
    absent. Deploy per `[[feedback_deploy_target_cloudflare_first]]`.
 4. **App Store listing sanity** (only if an ASC ID exists): `asc versions list --app <id> --output json` → newest version, then `asc validate --app <id> --version <v> --output json`;
-   subtitle + promotional text present, ≥3 screenshots per device family, keywords ≤100 chars.
+   subtitle + promotional text present, ≥3 screenshots per device family, keywords ≤100 chars. Keywords never repeat a word
+   from the name or subtitle (Apple already indexes those), no plurals of each other, no spaces after commas, and use most of the 100.
    Report gaps; fix promotionalText via `asc localizations update --id` (see
    `[[reference_asc_promotional_text_live]]`). Never touch price or availability here.
 5. **README badge**: `python3 <skill-dir>/badge.py <app> [<url>]`. Reads the `Post:` line in

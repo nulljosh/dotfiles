@@ -1,0 +1,55 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#000;overflow:hidden}svg{position:absolute;inset:0}text{font-family:-apple-system,"SF Pro Display",system-ui;text-anchor:middle}#face{filter:drop-shadow(0 0 16px rgba(255,248,225,.75))}</style>
+<svg id=s><defs><clipPath id=tile><rect width=1024 height=1024 rx=230 /></clipPath>
+<mask id=m maskUnits=userSpaceOnUse x=-200 y=-200 width=1424 height=1424><g id=hero clip-path=url(#tile)></g></mask>
+<mask id=iris maskUnits=userSpaceOnUse x=0 y=0 width=1920 height=1920><g id=irisg></g></mask>
+<filter id=drop x=-30% y=-30% width=160% height=160%><feGaussianBlur stdDeviation=34 /></filter><filter id=soft x=-30% y=-30% width=160% height=160%><feGaussianBlur stdDeviation=26 /></filter></defs>
+<rect id=bg width=1920 height=1920 />
+<g id=body><g id=fill mask=url(#m)></g><g id=self clip-path=url(#tile)></g><g id=face clip-path=url(#tile)></g></g>
+<g id=stage></g>
+<text id=card font-size=132 font-weight=600 fill=#fff letter-spacing=-2.5></text>
+<g id=icon><rect id=ish rx=100 filter=url(#drop) /><g id=ig clip-path=url(#tile)></g></g>
+<g id=name><text id=nm font-size=104 font-weight=600 fill=#1d1d1f letter-spacing=-2></text><text id=url font-size=34 fill=#6e6e73></text></g></svg>
+<script>
+const S=__SPEC__,W=__W__,H=__H__,V=H>W,CX=W/2,CY=H/2,$=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg'
+const c01=t=>Math.max(0,Math.min(1,t)),ease=t=>(t=c01(t),t*t*(3-2*t)),io=t=>(t=c01(t),t<.5?4*t**3:1-(-2*t+2)**3/2),mix=(a,b,p)=>a+(b-a)*p
+$('s').setAttribute('width',W);$('s').setAttribute('height',H);$('s').setAttribute('viewBox',`0 0 ${W} ${H}`)
+const kids=[...new DOMParser().parseFromString(S.svg,'image/svg+xml').documentElement.children]
+for(const e of kids)if(e.tagName==='defs')$('s').append(document.importNode(e,true));else $('ig').append(document.importNode(e,true))
+// the icon's own parts, counted from 0 without <defs>: hero parts become the white shape of a mask, face parts stay on top of every picture
+const parts=[...$('ig').children]
+const white=e=>{e.querySelectorAll('[filter]').forEach(x=>x.remove());for(const x of [e,...e.querySelectorAll('*')]){for(const a of ['fill','stroke'])if(x.getAttribute(a)&&x.getAttribute(a)!=='none')x.setAttribute(a,'#fff');x.removeAttribute('opacity');x.removeAttribute('filter');if(!x.getAttribute('fill')&&x===e&&e.tagName!=='g')x.setAttribute('fill','#fff')}return e}
+for(const i of S.hero)$('hero').append(white(parts[i].cloneNode(true)))
+for(const i of S.hero)$('self').append(parts[i].cloneNode(true))
+for(const i of S.face||[])$('face').append(parts[i].cloneNode(true))
+const K=(V?1000:920)/1024,box=$('hero').getBBox(),hx=(Math.max(0,box.x)+Math.min(1024,box.x+box.width))/2,hy=(Math.max(0,box.y)+Math.min(1024,box.y+box.height))/2,side=Math.max(Math.min(1024,box.width),Math.min(1024,box.height))+8
+const home=`translate(${CX-512*K} ${CY-512*K}) scale(${K})`;$('body').setAttribute('transform',home)
+const img=(id,href,x,y,w,h,more='')=>`<image id="${id}" href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" ${more}/>`
+$('fill').innerHTML=S.art.map(a=>img('a'+a,'art/'+a+'.jpg',hx-side/2,hy-side/2,side,side,'visibility="hidden"')).join('')+`<rect id=dim x=-200 y=-200 width=1424 height=1424 fill="${S.accent}" />`
+// a screen fills the frame when it is the frame's shape; otherwise it is a card on the icon's own sky, and the camera travels down it
+const bgPart=parts[0].cloneNode(true),fillRef=(bgPart.getAttribute('fill')||'').match(/#([^)]+)/)
+const pad=fillRef&&(()=>{const g=document.getElementById(fillRef[1]).cloneNode(true);g.id='sky';g.setAttribute('gradientUnits','userSpaceOnUse');const d=g.tagName[0]==='l'?{x1:0,y1:0,x2:1,y2:0}:{cx:.5,cy:.5,r:.5};for(const a in d){const v=g.getAttribute(a),n=v==null?d[a]:v.endsWith('%')?parseFloat(v)/100:+v;g.setAttribute(a,n*(a.startsWith('x')||a==='cx'?W:a==='r'?Math.max(W,H):H))}$('s').querySelector('defs').append(g);return 'url(#sky)'})()||bgPart.getAttribute('fill')||'#000'
+$('stage').innerHTML=S.shots.map((s,i)=>{const r=s.w/s.h,fr=W/H,full=Math.abs(r/fr-1)<.12||s.full;let w,h;if(full){w=Math.max(W,H*r);h=w/r}else if(r<fr){w=V?W*.86:s.w<s.h?W*.42:W*.62;h=w/r;if(h<H*.8){h=H*.86;w=h*r}}else{w=V?W*.94:W*.84;h=w/r}
+ Object.assign(s,{full,W:w,H:h});return `<g id="st${i}" visibility="hidden"><rect width="${W}" height="${H}" fill="${pad}"/><g id="sg${i}">${full?'':`<rect x="${-w/2+10}" y="${-h/2+26}" width="${w-20}" height="${h-20}" rx="50" fill="#000" opacity=".38" filter="url(#soft)"/>`}<clipPath id="sc${i}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${full?0:s.w<s.h?w*.085:18}"/></clipPath><image href="shot/${i}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" preserveAspectRatio="none" clip-path="url(#sc${i})"/></g></g>`}).join('')
+$('nm').textContent=S.name;$('url').textContent=S.url;for(const [i,x,y] of [['card',CX,CY+42],['nm',CX,CY+(V?400:328)],['url',CX,CY+(V?474:394)]]){$(i).setAttribute('x',x);$(i).setAttribute('y',y)}
+$('irisg').innerHTML=`<g transform="${home}"><use href="#hero"/></g>`;const ICX=CX+(hx-512)*K,ICY=CY+((S.iris??hy)-512)*K
+$('card').setAttribute('font-size',Math.min(132,(W*.86)/Math.max(...S.cards.map(x=>x.length))/.52))
+const show=(id,v)=>$(id).setAttribute('visibility',v?'visible':'hidden'),op=(id,v)=>$(id).setAttribute('opacity',v)
+const PLAN=__PLAN__   // [start, end, kind, which]
+let last=null
+function draw(t){
+ const p=PLAN.find(x=>t>=x[0]-1e-6&&t<x[1]-1e-6)||PLAN.at(-1),[a,b,kind,which]=p,u=t-a,q=u/(b-a)
+ document.querySelectorAll('#fill image,#stage>g').forEach(e=>e.setAttribute('visibility','hidden'))
+ const inBody=['dark','art','self','iris'].includes(kind);show('body',inBody);show('dim',kind==='dark');show('self',kind==='self');op('dim',.30);show('card',kind==='card');show('icon',kind==='icon');show('name',kind==='icon');$('bg').setAttribute('fill',kind==='icon'?'#fff':'#000');$('stage').removeAttribute('mask');op('face',1)
+ // the face blinks now and then, always between cuts
+ const bl=[.62,3.55,23.78].reduce((m,x)=>Math.min(m,Math.abs(t-x)/.09),1);const f=$('face');if(S.face?.length&&S.blink){const fy=S.blink;f.firstElementChild&&f.querySelectorAll(':scope>[data-eye]').forEach(e=>e.setAttribute('transform',`translate(0 ${fy}) scale(1 ${Math.max(.06,bl)}) translate(0 ${-fy})`))}
+ if(kind==='art')show('a'+which,1)
+ if(kind==='iris'||kind==='shot'){const s=S.shots[which];show('st'+which,1);const over=Math.max(0,s.H-H*.86),e=io((u-(kind==='iris'?1.1:.15))/((b-a)-(kind==='iris'?1.3:.35))),y=s.full?0:over/2-over*Math.min(1,(s.pan??1))*e,z=1+.035*q
+  $('sg'+which).setAttribute('transform',`translate(${CX} ${CY+y}) scale(${z})`)
+  if(kind==='iris'){const g=c01((u-.35)/.85),k=mix(1,1,0)*Math.exp(Math.log(26)*g*g*g);if(g<1){$('stage').setAttribute('mask','url(#iris)');$('irisg').setAttribute('transform',`translate(${ICX} ${ICY}) scale(${k}) translate(${-ICX} ${-ICY})`)}op('face',1-ease(g*2.2));$('fill').setAttribute('visibility','hidden')}else $('fill').removeAttribute('visibility')}
+ if(kind==='card'){const e=ease((u+.03)/.22);$('card').textContent=S.cards[which];op('card',e);$('card').setAttribute('transform',`translate(0 ${14*(1-e)})`)}
+ if(kind==='icon'){const e=io((u-.7)/1.6),k=mix(K,V?.56:.46,e),cy=CY-130*e;$('ig').setAttribute('transform',`translate(${CX-512*k} ${cy-512*k}) scale(${k})`);const sh={x:CX-512*k+14,y:cy-512*k+34,width:1024*k-28,height:1024*k-28,rx:230*k,fill:'#000',opacity:.24};for(const x in sh)$('ish').setAttribute(x,sh[x])
+  const w=ease((u-2.2)/.7);op('name',w);$('name').setAttribute('transform',`translate(0 ${16*(1-w)})`);op('url',ease((u-3)/.7))}
+}
+if(S.blink)(S.eyes||S.face||[]).forEach(i=>{const n=(S.face||[]).indexOf(i);n>=0&&$('face').children[n].setAttribute('data-eye','')})
+window.ready=Promise.all([...document.querySelectorAll('image')].map(e=>{const i=new Image();i.src=e.getAttribute('href');return i.decode()}));draw(0)
+</script>

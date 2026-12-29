@@ -36,9 +36,9 @@ for r in "${repos[@]}"; do
   [ -n "$out" ] && echo "$(printf '%-10s' OK) $n: $out"
 done
 
-# 3. GitHub repos not cloned locally
+# 3. GitHub repos not cloned locally (matched by folder name or origin, so renamed folders do not reclone)
 missing=$(comm -23 <(gh repo list $OWNER --limit 300 --no-archived --source --json name -q '.[].name' | sort) \
-                    <(ls "$ROOT" | sort))
+                    <( { ls "$ROOT"; for r in "$ROOT" "$ROOT"/*; do git -C "$r" remote get-url origin 2>/dev/null; done | sed -n 's#.*[:/]'"$OWNER"'/##p' | sed 's#\.git$##'; } | sort -u))
 for m in $missing; do
   if [ $CLONE = 1 ]; then git clone -q "https://github.com/$OWNER/$m.git" "$ROOT/$m" && echo "CLONED    $m"
   else echo "MISSING   $m (on GitHub, not local — rerun with --clone)"; fi

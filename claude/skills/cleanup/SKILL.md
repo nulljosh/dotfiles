@@ -28,6 +28,10 @@ When the disk is 100% full, Bash itself fails with `ENOSPC ... mkdir /private/tm
 
 Why it happens (2026-09-21): free space sat around 10 GB and swap lives in the same APFS container, so one heavy local LLM or training job balloons swap and takes the disk to zero. Prevention is headroom, not a daemon: keep 20+ GB free. The LaCie is gone (2026-11-11, now his dad's); there is no external drive until he buys a new one, so never suggest moving data off the internal disk. Steam and Epic in Application Support are dangling symlinks to it. Second tier safe caches (never `uv cache clean`, other sessions run live envs from it): `~/Library/Caches/org.swift.swiftpm`, `~/.gradle/caches`, `~/.cache/mole`. Simulator runtimes are hidden disk images (`xcrun simctl runtime list`), watchOS alone is 9 GB.
 
+A staged macOS beta update can hold tens of GB that `du` cannot see (2026-12-01: an MSUPrepareUpdate snapshot plus a 22GB Preboot volume, about 60GB the Data volume reports as used). Restarting to install it frees that space, so check `diskutil apfs list` before deleting anything else.
+
+In zsh, `rm -rf ~/.Trash/*` aborts the whole command line with "no matches found" when Trash is already empty, so nothing after it runs. Put it last, or guard it with `setopt nullglob` or `rm -rf ~/.Trash/* 2>/dev/null; true`.
+
 ## Full mode (only when quick mode isn't enough)
 
 1. **Mole deep clean** (brew, `mole` or `mo` on PATH): `mole clean --dry-run` to preview. NO `--yes` flag, NO headless mode — it blocks on a TTY prompt. Tell the user to run it in a terminal themselves.

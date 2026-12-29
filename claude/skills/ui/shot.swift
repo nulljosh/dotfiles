@@ -1,4 +1,5 @@
 // usage: shot <url> <outprefix> <width> <height> <dark 0|1> <maxShots> [mobileUA 0|1]
+// env: SHOT_JS runs at document start (e.g. set localStorage to skip a first-run tour); SHOT_SCALE=2 for retina pixels; SHOT_WAIT=<seconds> before the first shot (default 2)
 import Cocoa
 import WebKit
 
@@ -16,11 +17,21 @@ class D: NSObject, WKNavigationDelegate {
   var total: CGFloat = 0
   func start() {
     let cfg = WKWebViewConfiguration(); cfg.websiteDataStore = .nonPersistent()
+    if let js = ProcessInfo.processInfo.environment["SHOT_JS"] {
+      cfg.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+    }
     web = WKWebView(frame: NSRect(x: 0, y: 0, width: w, height: h), configuration: cfg)
     let sel = NSSelectorFromString("_setWindowOcclusionDetectionEnabled:")
     if web.responds(to: sel) {
       typealias F = @convention(c) (AnyObject, Selector, Bool) -> Void
       let f = unsafeBitCast(web.method(for: sel), to: F.self); f(web, sel, false)
+    }
+    if let sc = ProcessInfo.processInfo.environment["SHOT_SCALE"], let f = Double(sc) {
+      let ss = NSSelectorFromString("_setOverrideDeviceScaleFactor:")
+      if web.responds(to: ss) {
+        typealias G = @convention(c) (AnyObject, Selector, CGFloat) -> Void
+        let g = unsafeBitCast(web.method(for: ss), to: G.self); g(web, ss, CGFloat(f))
+      }
     }
     if mobile { web.customUserAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1" }
     web.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
@@ -32,7 +43,8 @@ class D: NSObject, WKNavigationDelegate {
     web.load(URLRequest(url: url))
   }
   func webView(_ v: WKWebView, didFinish n: WKNavigation!) {
-    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+    let wait = Double(ProcessInfo.processInfo.environment["SHOT_WAIT"] ?? "") ?? 2.0
+    DispatchQueue.main.asyncAfter(deadline: .now() + wait) {
       v.evaluateJavaScript("document.documentElement.scrollHeight") { r, _ in
         self.total = CGFloat((r as? NSNumber)?.doubleValue ?? Double(h))
         self.shot(0)
@@ -57,5 +69,5 @@ class D: NSObject, WKNavigationDelegate {
 }
 let d = D()
 d.start()
-DispatchQueue.main.asyncAfter(deadline: .now() + 90) { print("timeout"); exit(1) }
+DispatchQueue.main.asyncAfter(deadline: .now() + 150) { print("timeout"); exit(1) }
 app.run()

@@ -1,6 +1,6 @@
 ---
 name: twilio
-description: Check and reload the Twilio balance that runs Secretary (Millie's phone number). Opens the billing page in its own Safari tab, reads the balance and auto-recharge state, gets Joshua to the Pay button, then verifies the new balance. Use for /twilio, "reload twilio", "top up twilio", "twilio balance", "auto-recharge failed", or when a Millie call or text fails for lack of funds.
+description: Check and reload the Twilio balance that runs Millie (the phone number that answers for Joshua, formerly Secretary). Opens the billing page in its own Safari tab, reads the balance and auto-recharge state, gets Joshua to the Pay button, then verifies the new balance. Use for /twilio, "reload twilio", "top up twilio", "twilio balance", "auto-recharge failed", or when a Millie call or text fails for lack of funds.
 ---
 
 # /twilio
@@ -21,9 +21,9 @@ Claude opens pages, reads balances and checks results. Joshua signs in, types an
 7. Close the tab you opened.
 
 ## Is there enough to call?
-A five minute call is about 25 cents and a text about a cent (`secretary/docs/USAGE.md`). A low balance is not an empty one: if a few dollars are left, calls still work. Say so once and drop the top-up unless he wants it.
+A five minute call is about 25 cents and a text about a cent (`millie/docs/USAGE.md`). A low balance is not an empty one: if a few dollars are left, calls still work. Say so once and drop the top-up unless he wants it.
 
 ## Notes
 - This repo is public. Keep balances, card digits, the account SID and tokens out of it.
-- The auth token lives only as a Worker secret in `secretary`, which can't be read back. There is no local Twilio key, so the balance comes from the console.
-- Calls go through `secretary/scripts/call.sh`. Reloading funds never authorizes a call or an order.
+- The auth token lives only as a Worker secret (the Worker is still named `secretary`), which can't be read back. There is no local Twilio key, so the balance comes from the console.
+- Calls go through `millie/scripts/call.sh`. Reloading funds never authorizes a call or an order.

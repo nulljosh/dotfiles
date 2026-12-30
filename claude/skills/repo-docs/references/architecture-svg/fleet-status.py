@@ -11,7 +11,7 @@ IDS = {"bookrank": 6792376485, "blockframe": 6794988951, "curbfind": 6809031662,
        "bcgd": 6791106082, "epiphany": 6779522175, "healstack": 6785764864, "inkpress": 6787759999,
        "lexly": 6783501611, "litigate": 6787857503, "madobe": 6809355192, "nyc": 6782618198,
        "nimble": 6807858746, "plain": 6809841903, "quotestreak": 6804394619, "sidewise": 6806028670,
-       "siftbox": 6811141466, "sparkjar": 6785162492, "talli": 6782366555, "toroid": 6806324937,
+       "siftbox": 6811141466, "sparkjar": 6785162492, "talli": 6782366555, "sockeye": 6806324937,
        "notate": 6782604262, "windgate": 6810806058, "wordroot": 6794988021}
 LIVE = {"READY_FOR_SALE", "READY_FOR_DISTRIBUTION"}
 REJECTED = {"REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}

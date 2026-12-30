@@ -10,7 +10,7 @@ REPOS = {"Epiphany": "epiphany", "Patois": "patois", "Machaon": "comfrey", "Tall
          "Kernel": "kernel", "Notate": "echo", "Flamingo Map": "flamingo", "Nimble Answers": "nimble", "Mailbag": "mailbag", "Bugles": "bugle",
          "Eponym": "eponym", "Keyrate": "keyrate", "Davey Design": "icelus", "Cartons": "cartons",
          "Scrounger": "scrounger", "Airwell": "airwell", "Quotestreak": "coda", "Co-Stanza": "costanza", "Conics": "pan",
-         "Tocks": "tocks", "Gastown": "gastown", "Hamurapi": "hamurapi", "Atlin": "atlin", "Toroid": "toroid", "Stormy": None}
+         "Tocks": "tocks", "Gastown": "gastown", "Hamurapi": "hamurapi", "Atlin": "atlin", "Toroid": "sockeye", "Sockeye": "sockeye", "Stormy": None}
 OK_STATES = {"READY_TO_SUBMIT", "WAITING_FOR_REVIEW", "IN_REVIEW", "APPROVED"}
 
 

@@ -19,7 +19,7 @@ A={
 'hamurapi':('Hamurapi','Be king for 10 years.','Be king for 10 years. Buy land, feed your people, hope the rats stay away. A 1968 computer game, redrawn.','#9a3412',s('hamurapi',1,3,4),6819131590),
 'sighting':('Sighting','Lost and found for pets.','Lost a pet? Sighting puts them on a map your neighbours can see. No account needed.','#047857',s('sighting',2),6829546358),
 'costanza':('Co-Stanza','Poems, no pressure.','Co-Stanza is a place to publish poems. No likes, no ranking, no follower count.','#be123c',s('costanza',1,2),6829546496),
-'toroid':('Toroid','The Game of Life, without edges.',"Conway's Game of Life on a board with no edges. Draw a few cells and watch what happens.",'#0369a1',s('toroid',2,3,4),6806324937),
+'toroid':('Sockeye','The Game of Life, without edges.',"Conway's Game of Life on a board with no edges. Draw a few cells and watch what happens.",'#0369a1',s('toroid',2,3,4),6806324937),
 'cartons':('Cartons','Days until it shows up.','Cartons tells you one thing: how many days until your package shows up.','#6b3f1d',s('cartons',1),6825115360),
 'doorstock':('Doorstock',"What's on the truck.","Doorstock is for garage door techs: what's on the truck, what's running low and what's booked this week.",'#0f766e',s('doorstock',1,2,3),6791106082),
 'scrounger':('Scrounger','Classifieds as one photo grid.','Scrounger turns local classifieds into one photo grid. Search 700 cities.','#3f3f46',['repo/sccrop.png'],6809031662),

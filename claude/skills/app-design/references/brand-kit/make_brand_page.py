@@ -4,7 +4,7 @@
 usage: make_brand_page.py <repo> <served-dir> <Name> "<h1>" "<mark title>" "<mark copy>" "<cta href>" "<cta label>"
 
 Reads <repo>/brand/tokens.css for --accent, --accent-light, --accent-deep. Copies icon-1024.png, mark.svg and
-tokens.css next to the page when the served dir is not the repo root. Toroid's /brand is the reference look.
+tokens.css next to the page when the served dir is not the repo root. Sockeye's /brand is the reference look.
 """
 import html, os, re, shutil, sys
 

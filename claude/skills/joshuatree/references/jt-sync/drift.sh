@@ -17,7 +17,7 @@ hikko melete
 curbfind scrounger
 windgate airwell
 hamurabi hamurapi
-toroid toroid
+toroid sockeye
 keyrate keyrate
 clock tocks
 weather_pi stormy

@@ -18,19 +18,17 @@ func better(_ a: Asset, _ b: Asset) -> Bool {
     return a.date < b.date
 }
 
-// Candidates share a hash or were shot within 10s; `same` confirms. Each member is checked
+// Candidates have a close hash or were shot within 10s; `same` confirms. Each member is checked
 // against the group's first picture, so groups can't chain A~B~C into unrelated shots.
+// ponytail: compares every photo to every group, fine to ~50k photos; a BK-tree after that.
 func group(_ assets: [Asset], same: (Asset, Asset) -> Bool) -> [[Asset]] {
-    var groups: [[Asset]] = [], byHash: [UInt64: [Int]] = [:], recent: [Int] = []
+    var groups: [[Asset]] = []
     for a in assets.sorted(by: { $0.date < $1.date }) {
-        recent.removeAll { a.date.timeIntervalSince(groups[$0].last!.date) > 10 }
-        if let i = ((byHash[a.hash] ?? []) + recent).first(where: { same(groups[$0][0], a) }) {
-            groups[i].append(a)
-        } else {
-            byHash[a.hash, default: []].append(groups.count)
-            recent.append(groups.count)
-            groups.append([a])
+        let i = groups.firstIndex { g in
+            let near = (g[0].hash ^ a.hash).nonzeroBitCount <= 8 || a.date.timeIntervalSince(g.last!.date) <= 10
+            return near && same(g[0], a)
         }
+        if let i { groups[i].append(a) } else { groups.append([a]) }
     }
     return groups.filter { $0.count > 1 }.map { $0.sorted(by: better) }
 }
@@ -167,7 +165,7 @@ func selftest() {
     func a(_ id: String, _ t: Double, hash: UInt64, width: Int = 10, fav: Bool = false) -> Asset {
         Asset(id: id, date: Date(timeIntervalSince1970: t), width: width, height: 10, favorite: fav, screenshot: false, hash: hash)
     }
-    let all = [a("old", 0, hash: 1), a("big", 9999, hash: 1, width: 99), a("burst", 5, hash: 2), a("other", 50000, hash: 3)]
+    let all = [a("old", 0, hash: 0xFF0000), a("big", 9999, hash: 0xFF0001, width: 99), a("burst", 5, hash: 0xFFFFFFFFFF), a("other", 50000, hash: 0xFFFFFFFFFFFFFF00)]
     precondition(group(all, same: { _, _ in true }).map { $0.map(\.id) } == [["big", "old", "burst"]])
     precondition(group(all, same: { _, _ in false }).isEmpty)
     precondition(better(a("f", 1, hash: 0, fav: true), a("b", 0, hash: 0, width: 99)))

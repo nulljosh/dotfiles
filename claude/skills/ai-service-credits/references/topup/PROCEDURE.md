@@ -13,7 +13,7 @@ Claude never pays. It gets Joshua to the Pay button with the balance checked and
 
 | Service | What it funds | Check | Page |
 |---|---|---|---|
-| Higgsfield developer API | `HIGGSFIELD_API_KEY` renders: Seedance, Soul portraits, loop.sh, render.sh | `~/.claude/skills/character-creator/scripts/spend.sh` (ledger estimate, no balance API) | https://open.higgsfield.ai/billing |
+| Higgsfield developer API | `HIGGSFIELD_API_KEY` renders: Seedance, Soul portraits, loop.sh, render.sh | `~/.agents/skills/character-creator/scripts/spend.sh` (ledger estimate, no balance API) | https://open.higgsfield.ai/billing |
 | Higgsfield app | `higgsfield` CLI jobs | `higgsfield account status` | https://higgsfield.ai (Billing in the account menu) |
 | ElevenLabs | voice lines, clones | `curl -s https://api.elevenlabs.io/v1/user/subscription -H "xi-api-key: $ELEVENLABS_VOICE_KEY"` (needs user_read on the key) | https://elevenlabs.io/app/subscription |
 

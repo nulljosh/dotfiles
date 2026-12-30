@@ -13,7 +13,7 @@ Run this in the background (it takes a few minutes for ~30 apps), then reply wit
 total downloads, and only the apps that earned money. TLDR. Note Apple data trails 1-2 days.
 
 ```bash
-d=$(mktemp -d /private/tmp/Codex-501/income.XXXX) && cd $d && end=$(date -v-1d +%Y-%m-%d) && \
+d=$(mktemp -d) && cd $d && end=$(date -v-1d +%Y-%m-%d) && \
 for id in $(asc apps list --output json | python3 -c "import json,sys;[print(a['id']) for a in json.load(sys.stdin)['data']]"); do
   asc web analytics overview --app $id --start 2025-06-01 --end $end --output json > ov_$id.json 2>&1
 done; python3 - <<'E'

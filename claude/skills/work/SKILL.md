@@ -7,7 +7,7 @@ description: Pick up the most important open work across every repo. Rebuilds th
 
 The queue is rebuilt every run. Never trust an old list: open threads go stale and roadmaps hold work no session wrote down.
 
-1. **Usage first.** `cat ~/.claude/usage.json`. Stop at the limit the user gave (default: 90% of the 5-hour window or 75% of the week).
+1. **Usage first.** `~/.claude/scripts/usage.sh`. Stop at the limit the user gave (default: 90% of the 5-hour window or 75% of the week).
 2. **Gather** (about a minute, read-only): `~/.claude/skills/work/gather.sh > $SCRATCH/queue.txt`. Then read memory's `project-open-threads.md`.
 3. **Prune.** Drop anything done, past its date or superseded (check the repo or `gh` before dropping, not memory alone). Fix open-threads in place when an entry is dead.
 4. **Rank**, top first:

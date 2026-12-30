@@ -32,7 +32,7 @@ Report any `pending:true`, expired agreement, or bank/tax status that isn't Acti
 One line: **App Store proceeds, paid out vs owed, invoices, any blocker**. If there's a blocker, that is the line.
 
 ## 5. Suggest
-At most 3, ranked by dollars: fix a blocker first; then a region stuck under its threshold (nothing to do, just know it); then sales levers from `/sales`. Keep the GTM rules (free or $0.99 one-time, no subscriptions/tips/ads/tiers/price tests).
+At most 3, ranked by dollars: fix a blocker first; then a region stuck under its threshold (nothing to do, just know it); then sales levers from `/sales`. Follow the pricing rules in `GTM.md`.
 Tax notes worth flagging, not filing: keep monthly finance reports for the T2125/self-employment return; GST/HST registration becomes mandatory past $30,000 CAD in four quarters.
 
 ## Rules

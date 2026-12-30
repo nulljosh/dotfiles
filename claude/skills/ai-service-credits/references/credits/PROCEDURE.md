@@ -15,7 +15,7 @@ if "tier" not in s: print("ElevenLabs: key lacks user_read"); sys.exit()
 lim,used,tier,r=s["character_limit"],s["character_count"],s["tier"],s["next_character_count_reset_unix"]
 print(f"ElevenLabs: {lim-used:,} of {lim:,} credits left ({tier}), resets {d.date.fromtimestamp(r)}")'
 higgsfield account status 2>&1 | sed 's/^[^ ]* — /Higgsfield app (CLI, MCP): /'
-bash ~/.claude/skills/character-creator/scripts/spend.sh 2>&1 | sed 's/^Higgsfield: /Higgsfield API (pay as you go): /'
+bash ~/.agents/skills/character-creator/scripts/spend.sh 2>&1 | sed 's/^Higgsfield: /Higgsfield API (pay as you go): /'
 ```
 
 Never print the key or the account email.

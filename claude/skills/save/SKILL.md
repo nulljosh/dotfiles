@@ -41,7 +41,7 @@ One command to log the work so far everywhere. This is a checkpoint, not an endi
    - Bullet style, no frontmatter, no emojis (see notes/CLAUDE.md).
    - Commit + push.
 
-5. **Stale-memory check** — for each repo touched this session, grep `~/.claude/projects/-Users-joshua/memory/project_*.md` for a matching memory file. If this session's commits change status the memory records (version bump, submission, ship, fix, or code the memory describes as removed/added that a commit touches again), edit that memory file directly to correct it — update the stale claim, keep the `**Why:**`/`**How to apply:**` structure intact, note what changed. Then list it in the TLDR as "memory fixed: <file>".
+5. **Stale-memory check** — for each repo touched this session, grep `~/.claude/projects/-Users-joshua-Documents-Code/memory/*.md` for a matching memory file. If this session's commits change status the memory records (version bump, submission, ship, fix, or code the memory describes as removed/added that a commit touches again), edit that memory file directly to correct it — update the stale claim, keep the `**Why:**`/`**How to apply:**` structure intact, note what changed. Then list it in the TLDR as "memory fixed: <file>".
 
 5b. **Loop handoff** — if a `/loop` is live this session, or a touched repo already has one, rewrite that repo's `docs/LOOP-HANDOFF.md` (create it if missing). Joshua Tree's is the reference, copy its shape: H1 `<Name> loop handoff (<date>, <time of day>)`, then `## What the loop is`, `## Where things stand`, `## Next, in order`, `## Restart prompt` with the full `/loop ...` prompt in a code fence, ready to paste. Current state only, no history, house voice, no em dashes. Make sure the repo's `CLAUDE.md` has a `## The loop` section pointing at it. Commit with that repo's checkpoint commit, staged by exact path. TLDR line: "loop: <repo>/docs/LOOP-HANDOFF.md" or "loop: none live".
 
@@ -56,4 +56,4 @@ One command to log the work so far everywhere. This is a checkpoint, not an endi
 - Don't invent work — only what git shows for this window.
 
 ## Usage awareness
-If usage is high going into a wrap, still do steps 1-2 (journal is the durable record) but trim the vault, master.md and roadmap-prune work to repos actually touched this session — skip the fleet-wide entity-page pass across untouched apps. Trimming means fewer pages, never zero: the step 3 gate still has to pass. Memory-fix check (step 6) stays scoped to touched repos already, so it's cheap regardless.
+If usage is high going into a wrap, still do steps 1-2 (journal is the durable record) but trim the vault, master.md and roadmap-prune work to repos actually touched this session — skip the fleet-wide entity-page pass across untouched apps. Trimming means fewer pages, never zero: the step 3 gate still has to pass. Memory-fix check (step 5) stays scoped to touched repos already, so it's cheap regardless.

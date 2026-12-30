@@ -5,7 +5,7 @@ description: Sync every app under ~/Documents/Code to full language support + ac
 
 # /languages — language support + accessibility sync
 
-1. **Audit**: `python3 ~/.Codex/skills/languages/audit.py` (add `--json` for machine output). One row per project. Paste the table.
+1. **Audit**: `python3 ~/.agents/skills/languages/audit.py` (add `--json` for machine output). One row per project. Paste the table.
 
    Columns: `i18n` = master/src-i18n/inline-object/NONE · `coverage` = % translated per locale · `wired` = html/jsx files using `data-i18n` or `t()` · `swiftLit` = hardcoded `Text("…")` · `xcs` = String Catalog exists · then a11y counts (files missing `<html lang>`, `<img>` without alt, icon-only buttons without aria-label, unlabeled inputs, `user-scalable=no`, no `<main>`, `outline:none` without `:focus-visible`, animations without `prefers-reduced-motion`) · `sfimg`/`axlbl` = SF Symbol images vs `.accessibilityLabel/Hidden` calls in Swift.
 

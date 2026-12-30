@@ -35,4 +35,4 @@ with the best and its weak axis named. Rounds run in one turn; no wakeups needed
 One line: the pick, its grade, the one-line story, the runner-up. Rename nothing until Joshua says lock it,
 then run `/rename <old> <new>`.
 
-Check `~/.claude/usage.json` before starting; skip the gh searches past 90% on the 7-day meter.
+Run `~/.claude/scripts/usage.sh` before starting; skip the gh searches past 90% on `weekly_all`.

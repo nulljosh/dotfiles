@@ -94,7 +94,7 @@ git commit -m "v{NEW_VERSION}: {one-line summary from changelog}
 
 {bullet changelog}
 
-Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+{attribution lines for this session}"
 git push
 ```
 

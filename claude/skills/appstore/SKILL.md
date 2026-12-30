@@ -24,7 +24,7 @@ Report one line of results, then at most 3 next steps. Stay headless: Joshua use
 📣 <best seller> has no PH/Reddit post
 Next: 1) … 2) … 3) …
 ```
-Next steps follow the GTM rules: free or $0.99 one-time, no subscriptions/ads/tiers, one store submission a week. Never change a price, availability, submission or agreement without Joshua's yes.
+Next steps follow the pricing rules in `GTM.md`, and at most one store submission a week. Never change a price, availability, submission or agreement without Joshua's yes.
 
 ## Later
 Bring these numbers into Joshua's own apps. `all_apps.py --json` is the data shape to feed them.

@@ -5,7 +5,7 @@ description: Tidy a repo's root so GitHub shows a short clean file list. Loose m
 Tidy the repo named in `$ARGUMENTS` (a folder under `~/Documents/Code`), or the current repo if none is named. Do it yourself, no subagents.
 
 **The shape**
-- Root keeps only: `README.md`, `CLAUDE.md` (and the `AGENTS.md` symlink to it), `LICENSE`, `roadmap.md` (`/work` reads it there), `icon.svg`, build and deploy config that tools need at the root (`wrangler.toml`, `package.json`, `project.yml`, `Makefile` and the like), and the code entry points the README tells people to run.
+- Root keeps only: `README.md`, `CLAUDE.md`, `LICENSE`, `roadmap.md` (`/work` reads it there), `icon.svg`, build and deploy config that tools need at the root (`wrangler.toml`, `package.json`, `project.yml`, `Makefile` and the like), and the code entry points the README tells people to run.
 - `SECURITY.md` goes to `.github/`. GitHub still finds it there.
 - Every other markdown file goes to `docs/` (WHITEPAPER, PRIVACY, MONEY, GTM, handoffs, notes).
 - Loose images go to `screenshots/` or `brand/`, loose scripts to `scripts/`, launch post drafts to `launch/`.

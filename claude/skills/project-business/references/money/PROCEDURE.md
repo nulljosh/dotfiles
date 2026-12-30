@@ -12,7 +12,7 @@ Default job: say how THIS project makes money, write it down, and ask about what
 1. **Find the project.** Root of the cwd repo. Read its `MONEY.md`, `README.md`, `CLAUDE.md`, `roadmap.md`, and its row in `~/Documents/Code/GTM.md` (grep the name in the app table, the pricing table and the ASC ledger).
 2. **Check the real state, never memory.** App Store price: `asc pricing current --app <ASC id>`. Web rail: grep for Stripe in the repo. Running costs: grep for paid APIs (ElevenLabs, Workers AI, Resend, Anthropic) and any caps on them. Hardware: only for Joshua Tree, see `/jt-monetization`.
 3. **Write the plan** in this shape, short, house voice, no em dashes, no emojis:
-   - **Price and rail**: what a customer pays and where. House rule: every app is free or $1. Stripe $1 on web, App Store $0.99 on iPhone and Mac, paid upfront is a full unlock, no IAP on top, no tips, subscriptions or tiers.
+   - **Price and rail**: what a customer pays and where. House rule: the pricing rules in `GTM.md` (free download, 3-day trial, then Pro; some apps stay free). Stripe on web, StoreKit on iPhone and Mac.
    - **What is actually sold**: the one thing the dollar pays for. If it is content someone else owns, say so and name the risk.
    - **Cost to serve**: per-user and monthly worst case, and the cap that bounds it.
    - **Where we are**: dated lines of what shipped that moves money.

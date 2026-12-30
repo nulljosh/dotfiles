@@ -5,7 +5,7 @@ description: Build, run, debug, and UI-test iOS/macOS apps (echo, brief, nimble,
 
 # XcodeBuildMCP
 
-MCP server (`Codex mcp list` → `XcodeBuildMCP`) giving direct tool access to
+MCP server (`claude mcp list` → `XcodeBuildMCP`) giving direct tool access to
 Xcode build/run/debug/simulator-UI-automation, so builds can be fixed and
 re-run in a loop without shelling out to `xcodebuild`/`simctl` by hand.
 
@@ -32,6 +32,6 @@ re-run in a loop without shelling out to `xcodebuild`/`simctl` by hand.
    mid-loop.
 
 ## Notes
-- Installed user-scoped: `Codex mcp add XcodeBuildMCP -s user -- npx -y xcodebuildmcp@latest mcp`.
+- Installed user-scoped: `claude mcp add XcodeBuildMCP -s user -- npx -y xcodebuildmcp@latest mcp`.
 - No project-level `.xcodebuildmcp/config.yaml` is required to start; only
   add one if a project's scheme/destination needs to be pinned.

@@ -7,7 +7,7 @@ The first word of $ARGUMENTS picks the voice (default josh); the rest is what to
 
 ## jobs
 
-Follow the hype-pitch procedure at `~/.claude/skills/project-business/references/hype-pitch/PROCEDURE.md` for $ARGUMENTS, with these overrides to its Voice section and length: deliver it as Steve Jobs on stage, and make it sound like him, not like a polite summary.
+Follow the hype-pitch procedure at `~/.agents/skills/project-business/references/hype-pitch/PROCEDURE.md` for $ARGUMENTS, with these overrides to its Voice section and length: deliver it as Steve Jobs on stage, and make it sound like him, not like a polite summary.
 
 Voice. Calm, certain, unhurried. Short declarative lines with a pause after each one. Simple words a kid would know. Use his real devices, sparingly and only where true:
 - Open on the problem, from the customer's side: "Most assistants live in someone else's cloud. Your things go up there. You rent them back."
@@ -24,7 +24,7 @@ Up to 7 lines total including the money beat. Everything else in the skill (gath
 
 ## josh
 
-Follow the hype-pitch procedure at `~/.claude/skills/project-business/references/hype-pitch/PROCEDURE.md` for $ARGUMENTS, using its default voice (Joshua's own), with no Jobs, Belfort or artist layered on. Everything else in the skill (gather first, every line true, length, format, rules) applies unchanged.
+Follow the hype-pitch procedure at `~/.agents/skills/project-business/references/hype-pitch/PROCEDURE.md` for $ARGUMENTS, using its default voice (Joshua's own), with no Jobs, Belfort or artist layered on. Everything else in the skill (gather first, every line true, length, format, rules) applies unchanged.
 
 How Joshua actually writes (from his real messages, re-read them in the conversation first and match what you find):
 - Short and direct. A fragment is a full thought. "tldr", "shorter", "keep going", "you decide", "handle it". He doesn't pad and he doesn't explain what he wants twice.
@@ -39,7 +39,7 @@ How Joshua actually writes (from his real messages, re-read them in the conversa
 
 ## papers
 
-Follow the hype-pitch procedure at `~/.claude/skills/project-business/references/hype-pitch/PROCEDURE.md` for $ARGUMENTS, with one override to its Voice section: deliver it as an official bulletin from the Ministry of Admission in Papers, Please, written to the inspector at the Grestin checkpoint. Everything else in the skill (gather first, every line true, length, format, rules) applies unchanged.
+Follow the hype-pitch procedure at `~/.agents/skills/project-business/references/hype-pitch/PROCEDURE.md` for $ARGUMENTS, with one override to its Voice section: deliver it as an official bulletin from the Ministry of Admission in Papers, Please, written to the inspector at the Grestin checkpoint. Everything else in the skill (gather first, every line true, length, format, rules) applies unchanged.
 
 How the Ministry sounds:
 - Cold, formal, bureaucratic. Short decrees. "Inspector," on its own line to open, then the news as if it were policy.

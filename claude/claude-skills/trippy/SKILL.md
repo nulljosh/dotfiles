@@ -11,7 +11,7 @@ Works as `/loop /trippy until all issues are resolved`. Done means: 0 open issue
 - Trippy stays on in the background: Start pressed, model Claude (Automatic), pull requests on, window hidden (`open -gj -a Trippy` starts it that way). The local model is only for offline work or tiny patches.
 - `python3 ~/.claude/skills/trippy/board.py $SCRATCH/board.json` prints the counts, every pull request by kind, red main tests and the queue. If it ends with COULD NOT READ, the board is incomplete: say so.
 - Trippy itself: is it running (`ps axo etime,command | grep '[T]rippy.app'`), and `~/Library/Application Support/Tripwire/`: `state.json` (each issue's stage and note), `apps.json` (every version Apple knows, and its message when it said no), `progress.json` (the counts over time). Its handoff is `trippy/docs/LOOP-HANDOFF.md`.
-- `ListAgents`: another session may own a repo. `cat ~/.claude/usage.json`: stop at the limit Joshua named.
+- `ListAgents`: another session may own a repo. `~/.claude/scripts/usage.sh`: stop at the limit Joshua named.
 
 ## 2. Order: smallest pile first
 Count each pile on the board and take the smallest one to zero before starting the next. One App Store rejection goes before four red tests, and those go before twenty pull requests. Issues and pull requests are always the biggest piles, so they come last, and they are never a reason to leave a small pile waiting. Two piles of the same size: take the one higher in this list. A pile that waits on a machine or on Apple does not block the next one: start it, move on, and come back.

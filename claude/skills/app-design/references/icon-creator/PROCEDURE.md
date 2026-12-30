@@ -11,7 +11,7 @@ valid 1024x1024 no-alpha PNG straight into the target `AppIcon.appiconset/icon-1
 ## Usage
 
 ```bash
-python3 ~/.Codex/skills/icon-creator/make_icon.py "<App Name>" "<path>/AppIcon.appiconset/icon-1024.png"
+python3 ~/.agents/skills/app-design/references/icon-creator/make_icon.py "<App Name>" "<path>/AppIcon.appiconset/icon-1024.png"
 ```
 
 Then verify it's alpha-free and correctly sized (Apple rejects icons with alpha):

@@ -79,6 +79,10 @@ One app per turn. End the loop when every app in `fleet.py` is `ready`, or when 
 
 Deeper Stripe reference: `stripe-payments`.
 
+## Submitting
+
+- First subscription (Elah, 2026-12-30): `asc review submit` sends the version without the plans, and `asc web review subscriptions attach-group` can refuse them. Make one submission with `asc review submissions-create`, add the version, `asc subscriptions groups versions list` and each `asc subscriptions versions list` id with `asc review items add`, then `asc review submissions-submit`.
+
 ## Gotchas from the 18-app run (2026-12-18)
 
 - Branch `<repo>-pro`. When its run passes: `scripts/getpic.sh <repo> <run id>`, look at the picture, then `scripts/ship.sh <repo> <pr> <yearly id> <monthly id>`.

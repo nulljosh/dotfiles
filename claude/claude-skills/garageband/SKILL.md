@@ -5,7 +5,7 @@ description: Make any kind of original music in GarageBand - rock, folk, hip-hop
 
 # /garageband
 
-Tools live in the `mixtape` repo, folder `studio/` (the working copy with all the recordings is `labs/symphony`). Pick the path, then follow the rules at the end. Songs go on mixtape.jaybulb.com; films with a score are in the `matinee` repo.
+Tools live in the `studio` repo, folder `studio/` (the working copy with all the recordings is `labs/symphony`). Pick the path, then follow the rules at the end. Songs go on studio.jaybulb.com; films with a score are in its `films/` folder.
 
 | Want | Use |
 |---|---|

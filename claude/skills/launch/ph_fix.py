@@ -48,6 +48,8 @@ PRICING.update({'airwell':'free_options','healstack':'free_options','lexly':'fre
 REN['hermes-8']=dict(name='Cyllene',tagline='Now part of Trippy',site='https://cyllene.jaybulb.com',desc="Cyllene showed App Store Connect in one Mac window. That is now built into Trippy, which also works through your GitHub issues, fixes red builds and shows what your apps make.",logo=None)
 PRICING.update({'hermes-8':'free','jmux-2':'free','flamingo-7':'free','trippy':'free'})
 REN['plank']=dict(name='Plank',tagline='A compiled language you can read in an evening',site='https://plank.jaybulb.com',desc='Plank is a small compiled language that reads like Swift and is written in itself. Structs, enums, closures, lists and dicts become a native program on macOS or Linux. It lists every mistake in one run, and can prove promises about whole numbers. Open source.',logo=None)
+REN['sparkjar']=dict(name='Flint',tagline='A feed of ideas that writes new ones every day',site='https://flint.jaybulb.com/?ref=ph',desc='New ideas every day. Vote, see what is already on the App Store, and build the one nobody has. On the web, iPhone and Mac.',logo=None)
+REN['lexly']=dict(name='Patois',tagline='Learn the way people really talk',site='https://patois.jaybulb.com/?ref=ph',desc='Short lessons in 16 languages and 109 other courses. Hear it, say it, keep your streak. On the web, iPhone and Mac.',logo=None)
 def set_logo(url):
     r=ph.js("(function(){var bs=[...document.querySelectorAll('button')].filter(b=>b.innerText.trim()=='Paste a URL');bs[0].click();return 'c'})()",5)
     if r is None: ph.sysev(url); time.sleep(5); return 'prompt'

@@ -50,6 +50,7 @@ PRICING.update({'hermes-8':'free','jmux-2':'free','flamingo-7':'free','trippy':'
 REN['plank']=dict(name='Plank',tagline='A compiled language you can read in an evening',site='https://plank.jaybulb.com',desc='Plank is a small compiled language that reads like Swift and is written in itself. Structs, enums, closures, lists and dicts become a native program on macOS or Linux. It lists every mistake in one run, and can prove promises about whole numbers. Open source.',logo=None)
 REN['sparkjar']=dict(name='Flint',tagline='A feed of ideas that writes new ones every day',site='https://flint.jaybulb.com/?ref=ph',desc='New ideas every day. Vote, see what is already on the App Store, and build the one nobody has. On the web, iPhone and Mac.',logo=None)
 REN['lexly']=dict(name='Patois',tagline='Learn the way people really talk',site='https://patois.jaybulb.com/?ref=ph',desc='Short lessons in 16 languages and 109 other courses. Hear it, say it, keep your streak. On the web, iPhone and Mac.',logo=None)
+REN['toroid']=dict(name='Sockeye',tagline="Conway's Game of Life on a grid that never dies at an edge",site='https://sockeye.jaybulb.com/?ref=ph',github='https://github.com/nulljosh/sockeye',desc="Sockeye is Conway's Game of Life on a wrapping board, so gliders never hit a wall. Draw a pattern, press play, watch four rules do the rest. Web, iPhone, iPad, Mac, and a standalone Apple Watch app. No accounts, no network, no ads.",logo=None)
 def set_logo(url):
     r=ph.js("(function(){var bs=[...document.querySelectorAll('button')].filter(b=>b.innerText.trim()=='Paste a URL');bs[0].click();return 'c'})()",5)
     if r is None: ph.sysev(url); time.sleep(5); return 'prompt'
@@ -62,6 +63,7 @@ def fix(slug):
         for sel,v in [('input[name=name]',d['name']),('input[name=tagline]',d['tagline']),('input[name=websiteUrl]',d['site']),('textarea[name=description]',d['desc'])]:
             if v is None: continue  # keep current text
             ph.setval(sel,v)
+        if d.get('github'): ph.setval('input[name=githubUrl]',d['github'])
     p=PRICING.get(slug)
     if p: ph.js("(function(){var r=document.querySelector('input[name=pricingType][value=%s]');if(!r.checked)r.click();return 1})()"%p)  # re-clicking a set price blanks it
     lg=None

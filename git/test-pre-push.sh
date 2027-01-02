@@ -11,7 +11,8 @@ push() { git push origin "$@" 2>&1; }
 die() { echo "FAIL: $1"; exit 1; }
 
 echo a > a; save none; push main >/dev/null || die "a repo with no .gate should push"
-echo 'grep -q good a' > .gate; save bad
+export FAKE_API_KEY=x
+echo '[ -z "${FAKE_API_KEY:-}" ]; grep -q good a' > .gate; save bad
 echo good > a # fixed on disk, not committed
 push main >/dev/null && die "a failing commit got through behind an unsaved fix"
 save good; out=$(push main) && [[ $out == *'gate: passed'* ]] || die "a good commit was refused: $out"

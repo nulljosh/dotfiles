@@ -1,0 +1,2 @@
+# Runs before every push (git/hooks/pre-push).
+git/test-pre-push.sh

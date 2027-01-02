@@ -53,6 +53,8 @@ GarageBand opened from MIDI plays its small starter sounds. The same Mac holds r
 | `tinny.py`, `samey.py`, `repeat.py` | Tone against real records, how much sections change, repeated bars |
 | `collect.py` | One folder per artist in `~/Documents/Josh/Songs` |
 
+- `./batch.sh <name>` builds a finished song with no GarageBand on screen; only `band:<name>` opens it. Each song leaves about 2 GB in `build/real`, so delete that song's folder once it is published
+- "did not load" on one instrument is usually a one-off: run that song again
 - One build at a time: `gb.sh` clicks GarageBand's own menus. Never start a second one, and never edit a script that is running
 - `band.py`'s drum letters are fixed (`T` is tambourine); an unknown letter stops the song
 - A bass stops at low E. Check notes `song.py` calls out of range

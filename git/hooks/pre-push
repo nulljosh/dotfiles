@@ -1,0 +1,32 @@
+#!/bin/bash
+# The push gate: a repo with a `.gate` file (shell, the fast half of its CI) can't push a commit that fails it.
+# It tests the pushed commit in a throwaway checkout, not the working folder, so unsaved edits can't hide a failure.
+# A pass is remembered by tree, so pushing the same code again is instant. No .gate, no check.
+# Skip once: git push --no-verify.
+# ponytail: receipts are plain files, unsigned. CI still runs everything; sign them if this ever replaces CI.
+unset $(git rev-parse --local-env-vars) # git sets these for hooks, and they'd point the tests' own git at this repo
+top=$(git rev-parse --show-toplevel) || exit 1
+receipts=$(cd "$top" && cd "$(git rev-parse --git-common-dir)" && pwd)/gate
+cd "$top" || exit 1
+
+while read -r _ sha _ _; do
+  [[ $sha =~ ^0+$ ]] && continue # deleting a branch
+  git cat-file -e "$sha:.gate" 2>/dev/null || continue
+  tree=$(git rev-parse "$sha^{tree}") || exit 1
+  [ -e "$receipts/$tree" ] && { echo "gate: already passed" >&2; continue; }
+
+  tmp=$(mktemp -d) || exit 1
+  trap 'git worktree remove --force "$tmp/src" 2>/dev/null; rm -rf "$tmp"' EXIT
+  git worktree add -q --detach "$tmp/src" "$sha^{commit}" || exit 1
+  [ -d node_modules ] && [ ! -e "$tmp/src/node_modules" ] && ln -s "$top/node_modules" "$tmp/src/node_modules"
+  start=$SECONDS
+  if ! (cd "$tmp/src" && bash -eo pipefail .gate) >"$tmp/log" 2>&1 </dev/null; then
+    mkdir -p "$receipts" && cp "$tmp/log" "$receipts/last-failure.log"
+    tail -40 "$tmp/log" >&2
+    echo "gate: ${sha:0:9} failed, not pushed. Fix it and push again. Full log: $receipts/last-failure.log" >&2
+    exit 1
+  fi
+  mkdir -p "$receipts" && touch "$receipts/$tree"
+  echo "gate: passed in $((SECONDS - start))s" >&2
+  git worktree remove --force "$tmp/src"; rm -rf "$tmp"
+done

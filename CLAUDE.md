@@ -21,6 +21,7 @@ macOS shell and terminal config, installed as symlinks by `install.sh`.
 - `claude/` -> `~/.claude/` (settings, hooks, scripts, commands) and `~/CLAUDE.md`; `claude/claude-skills/` -> `~/.claude/skills/` (links into `claude/skills/`), `claude/skills/` -> `~/.agents/skills/`
 - `codex/skills/` -> `~/.codex/skills/`
 - `git/`, `zsh/.zprofile`, `zsh/.zshenv`, `fish/functions`, `fish/conf.d`, `cmux/` -> their usual homes (see `install.sh`)
+- `git/hooks/pre-push`: the push gate. A repo with a `.gate` file (shell, the fast half of its CI) can't push a commit that fails it. Test: `git/test-pre-push.sh`
 - `bin/icat`, `bin/peek` -> `~/.local/bin/`
 - `applescripts/`, `infra/`, `scaffold/`, `sketchybar/`, `vibe/`, `local-ai-stack/`, `docs/`: tools and notes, not linked
 - Moved here from `labs/dotfiles` on 2026-11-21. This repo is the only copy.

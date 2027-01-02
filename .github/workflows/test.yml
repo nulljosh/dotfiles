@@ -24,3 +24,5 @@ jobs:
           print("stale README refs:", bad)
           sys.exit(bool(bad))
           PY
+      - name: Push gate refuses red commits
+        run: git/test-pre-push.sh
